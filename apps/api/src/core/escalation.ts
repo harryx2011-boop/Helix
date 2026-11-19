@@ -1,7 +1,7 @@
 /**
  * Fetch-tier escalation.
  *
- * Three tiers, cheapest first:
+ * The rungs live in `ladder.ts`. The three every install has, cheapest first:
  *
  *   plain       ~5ms     raw HTTP, no TLS mimicry
  *   tls        ~50ms     coherent JA4 + HTTP/2 settings (helix-scrape /fetch)
@@ -20,10 +20,9 @@
  */
 
 import { detectBlock, type ResponseFacts } from './block-detection.js';
+import { TIER_ORDER, TOP_TIER, rungOf, type Tier } from './ladder.js';
 
-export type Tier = 'plain' | 'tls' | 'browser';
-
-export const TIER_ORDER: readonly Tier[] = ['plain', 'tls', 'browser'] as const;
+export { TIER_ORDER, type Tier } from './ladder.js';
 
 /** Tier names a request may carry: the ladder, `auto`, and the names v3 retired. */
 export const REQUEST_TIERS = ['auto', 'plain', 'tls', 'browser', 'lightpanda', 'chromium', 'camoufox'] as const;
@@ -36,7 +35,10 @@ export type RequestTier = (typeof REQUEST_TIERS)[number];
  * is the same rung under its old name; `lightpanda` and `camoufox` are gone,
  * so they get the browser rung and a warning instead of a 400.
  */
-export function normalizeTier(tier: RequestTier): { tier: Tier | 'auto'; warning?: string } {
+export function normalizeTier(tier: RequestTier): {
+  tier: Exclude<RequestTier, 'chromium' | 'lightpanda' | 'camoufox'>;
+  warning?: string;
+} {
   if (tier === 'chromium') return { tier: 'browser' };
   if (tier === 'lightpanda' || tier === 'camoufox') {
     return {
@@ -48,7 +50,7 @@ export function normalizeTier(tier: RequestTier): { tier: Tier | 'auto'; warning
 }
 
 /** The ceiling when a caller does not set one: the top of the ladder. */
-export const DEFAULT_MAX_TIER: Tier = 'browser';
+export const DEFAULT_MAX_TIER: Tier = TOP_TIER;
 
 export interface Capabilities {
   screenshot?: boolean;
@@ -65,7 +67,7 @@ export interface EscalationDecision {
   reason: string;
 }
 
-/** Anything visual or script-dependent needs the browser rung. */
+/** Anything visual or script-dependent needs a rung marked `fullBrowser`. */
 export function tierSupports(tier: Tier, caps: Capabilities): boolean {
   const needsBrowser =
     caps.screenshot ||
@@ -73,7 +75,7 @@ export function tierSupports(tier: Tier, caps: Capabilities): boolean {
     caps.visualLayout ||
     caps.pdfRender ||
     (caps.waitFor !== undefined && caps.waitFor > 0);
-  return needsBrowser ? tier === 'browser' : true;
+  return needsBrowser ? rungOf(tier).fullBrowser : true;
 }
 
 export function minimumViableTier(caps: Capabilities): Tier {
@@ -128,10 +130,12 @@ export interface EscalationInput {
   response: ResponseFacts;
   capabilities: Capabilities;
   maxTier?: Tier;
+  /** Whether a rung can run here (it has a runner). Default: every rung. */
+  available?: (tier: Tier) => boolean;
 }
 
 export function shouldEscalate(input: EscalationInput): EscalationDecision {
-  const { currentTier, response, capabilities, maxTier = DEFAULT_MAX_TIER } = input;
+  const { currentTier, response, capabilities, maxTier = DEFAULT_MAX_TIER, available = () => true } = input;
 
   const currentIndex = TIER_ORDER.indexOf(currentTier);
   const ceilingIndex = TIER_ORDER.indexOf(maxTier);
@@ -140,17 +144,18 @@ export function shouldEscalate(input: EscalationInput): EscalationDecision {
     return { escalate: false, reason: 'already at the maximum permitted tier' };
   }
 
-  const next = (from: number): Tier | undefined => {
+  const next = (from: number, blocked: boolean): Tier | undefined => {
     for (let i = from + 1; i <= ceilingIndex; i++) {
       const tier = TIER_ORDER[i];
-      if (tier && tierSupports(tier, capabilities)) return tier;
+      if (!tier || !tierSupports(tier, capabilities) || !available(tier)) continue;
+      if (blocked || rungOf(tier).entersOn === 'evidence') return tier;
     }
     return undefined;
   };
 
   const verdict = detectBlock(response);
   if (verdict.blocked) {
-    const nextTier = next(currentIndex);
+    const nextTier = next(currentIndex, true);
     return nextTier
       ? {
           escalate: true,
@@ -161,7 +166,7 @@ export function shouldEscalate(input: EscalationInput): EscalationDecision {
   }
 
   if (contentLooksAbsent(response.body, response.extractedText)) {
-    const nextTier = next(currentIndex);
+    const nextTier = next(currentIndex, false);
     return nextTier
       ? { escalate: true, nextTier, reason: 'content absent from raw HTML' }
       : { escalate: false, reason: 'content absent, but no higher tier is available' };

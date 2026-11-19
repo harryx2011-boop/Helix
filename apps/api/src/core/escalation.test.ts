@@ -31,12 +31,12 @@ function facts(overrides: Partial<ResponseFacts> = {}): ResponseFacts {
 const BLOCKED = facts({ statusCode: 429, body: '<html><body>Access denied</body></html>', extractedText: '' });
 
 describe('the ladder', () => {
-  it('has three rungs, browser last', () => {
-    expect(TIER_ORDER).toEqual(['plain', 'tls', 'browser']);
-    expect(DEFAULT_MAX_TIER).toBe('browser');
+  it('has five rungs; the default ceiling is the top one', () => {
+    expect(TIER_ORDER).toEqual(['plain', 'tls', 'browser', 'camoufox', 'real']);
+    expect(DEFAULT_MAX_TIER).toBe('real');
   });
 
-  it('walks every rung in order on evidence', () => {
+  it('walks every rung in order on a block', () => {
     const walked: Tier[] = ['plain'];
     let current: Tier = 'plain';
     for (let i = 0; i < TIER_ORDER.length; i++) {
@@ -45,12 +45,27 @@ describe('the ladder', () => {
       current = decision.nextTier;
       walked.push(current);
     }
-    expect(walked).toEqual(['plain', 'tls', 'browser']);
+    expect(walked).toEqual(['plain', 'tls', 'browser', 'camoufox', 'real']);
   });
 
-  it('stops at browser: nothing sits above it', () => {
-    const decision = shouldEscalate({ currentTier: 'browser', response: BLOCKED, capabilities: {} });
+  it('stops at real: nothing sits above it', () => {
+    const decision = shouldEscalate({ currentTier: 'real', response: BLOCKED, capabilities: {} });
     expect(decision.escalate).toBe(false);
+  });
+
+  it('skips a rung that cannot run here', () => {
+    const decision = shouldEscalate({
+      currentTier: 'browser',
+      response: BLOCKED,
+      capabilities: {},
+      available: (tier) => tier !== 'camoufox',
+    });
+    expect(decision.nextTier).toBe('real');
+  });
+
+  it('missing content alone does not climb above browser', () => {
+    const empty = facts({ body: '<html><body><div id="root"></div></body></html>', extractedText: '' });
+    expect(shouldEscalate({ currentTier: 'browser', response: empty, capabilities: {} }).escalate).toBe(false);
   });
 });
 

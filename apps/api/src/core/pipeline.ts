@@ -12,13 +12,13 @@ import {
 } from './escalation.js';
 import { classifyTransportError, detectBlock, type FailureReason, type ResponseFacts } from './block-detection.js';
 import { resolveFavicon } from './favicon.js';
-import { ROBOTS_DENIED_DETAIL, isStealthTier, stealthRobots, wantsChallengeRetry, type StealthRobots } from './stealth-policy.js';
+import { attemptRung, runnerFor, unappliedBrowserOptions, type RungRunners } from './rungs.js';
+import { ROBOTS_DENIED_DETAIL, isStealthTier, stealthRobots, type StealthRobots } from './stealth-policy.js';
 import type { TierMemory } from './tier-memory.js';
 import type { CookieJar } from './cookie-jar.js';
 import type { FetchClient } from '../fetch/client.js';
 import type { ExtractClient, ExtractResult } from '../extract/client.js';
-import { resolveProfileForEngine, type BrowserPool } from '../browser/pool.js';
-import { renderIdentity } from '../browser/profiles.js';
+import type { BrowserPool } from '../browser/pool.js';
 import type { RenderEngine } from '../browser/engines.js';
 import type { ScreenshotOptions, ScreenshotResult } from '../browser/screenshot.js';
 
@@ -105,6 +105,7 @@ export interface PipelineDeps {
   tierMemory?: TierMemory | undefined;
   cookieJar?: CookieJar | undefined;
   stealthRobots?: StealthRobots | undefined;
+  rungs?: RungRunners | undefined;
 }
 
 function capabilitiesFor(options: PipelineOptions): Capabilities {
@@ -177,7 +178,7 @@ function abortDetail(signal: AbortSignal): string {
   return signal.reason instanceof Error ? signal.reason.message : 'the read was cancelled';
 }
 
-interface TierAttempt {
+export interface TierAttempt {
   facts: ResponseFacts;
   profileUsed?: string | undefined;
   engineUsed?: RenderEngine | undefined;
@@ -188,160 +189,6 @@ interface TierAttempt {
   transportError?: string | undefined;
   setCookies?: string[] | undefined;
   challengeMs?: number | undefined;
-}
-
-/**
- * Whether the browser tier must run on the Playwright pool rather than
- * helix-scrape's browser: anything Scrapling's fetch cannot produce or honour
- * (an image, a PDF, scripted actions, a phone or custom viewport, dark mode, a
- * non-Chromium engine), and an operator who pointed the render tier at a remote
- * CDP browser or another default engine. Routing these to the pool keeps every
- * option honoured instead of silently dropped. A caller's profile is not one of
- * them: `/render` applies it as the pool does (`renderIdentity`).
- */
-export function needsPlaywright(options: PipelineOptions, pool?: BrowserPool): boolean {
-  return (
-    options.formats.includes('screenshot') ||
-    options.formats.includes('pdf') ||
-    (options.actions?.length ?? 0) > 0 ||
-    options.mobile === true ||
-    options.viewport !== undefined ||
-    options.darkMode === true ||
-    (options.renderEngine !== undefined && options.renderEngine !== 'chromium') ||
-    (pool !== undefined && (pool.remoteBrowser || pool.defaultEngine !== 'chromium'))
-  );
-}
-
-/** Browser-only options this request set that the tier serving it cannot apply, as warnings. */
-function unappliedBrowserOptions(options: PipelineOptions, servedBy: string): string[] {
-  const names = [
-    ...(options.stealth ? ['stealth'] : []),
-    ...(options.solveCloudflare ? ['solveCloudflare'] : []),
-  ];
-  return names.map((name) => `${name} was not applied: it needs helix-scrape's browser, and ${servedBy}.`);
-}
-
-async function attemptTier(
-  tier: Tier,
-  options: PipelineOptions,
-  deps: PipelineDeps,
-  hostIsWalled = false,
-): Promise<TierAttempt> {
-  if (tier === 'plain' || tier === 'tls') {
-    // The identity is the caller's profile; with none, helix-scrape's default,
-    // which is fixed per tier.
-    const identity = { url: options.url, proxy: options.proxy, tier, profile: options.profile };
-    const callerCookie = Object.keys(options.headers ?? {}).some((h) => h.toLowerCase() === 'cookie');
-    const jarCookie = callerCookie ? undefined : deps.cookieJar?.header(identity);
-    const result = await deps.fetchClient.fetch({
-      url: options.url,
-      impersonate: tier === 'tls',
-      profile: options.profile,
-      proxy: options.proxy,
-      headers: jarCookie ? { ...options.headers, Cookie: jarCookie } : options.headers,
-      timeoutMs: options.timeout,
-      allowPrivate: options.allowPrivate,
-      signal: options.signal,
-    });
-    deps.cookieJar?.store(identity, result.setCookies);
-
-    return {
-      facts: {
-        statusCode: result.status ?? 0,
-        headers: result.headers,
-        body: result.body ?? '',
-      },
-      setCookies: result.setCookies,
-      profileUsed: result.profileUsed,
-      transportError: result.error,
-    };
-  }
-
-  if (!needsPlaywright(options, deps.browserPool)) {
-    // helix-scrape's browser is Chromium: a profile of another family is dropped, as on the pool.
-    const resolved = resolveProfileForEngine(options.profile, 'chromium', deps.logger);
-    const renderStarted = Date.now();
-    const request = {
-      url: options.url,
-      proxy: options.proxy,
-      headers: options.headers,
-      timeoutMs: options.timeout,
-      waitMs: options.waitFor,
-      stealth: options.stealth,
-      solveCloudflare: options.solveCloudflare,
-      blockAds: options.blockAds,
-      // Skipping images, fonts and media saves most of a render's transfer; a bot
-      // wall can read the missing loads as a tell, so walled hosts get them all.
-      disableResources: !hostIsWalled,
-      allowPrivate: options.allowPrivate,
-      identity: resolved.profile && renderIdentity(resolved.profile),
-      signal: options.signal,
-    };
-    let rendered = await deps.fetchClient.render(request);
-    const firstVerdict = rendered.success
-      ? detectBlock({ statusCode: rendered.status ?? 0, headers: rendered.headers, body: rendered.body ?? '' })
-      : undefined;
-    if (wantsChallengeRetry({ solveCloudflare: options.solveCloudflare, reason: firstVerdict?.reason })) {
-      const left = options.timeout === undefined ? undefined : options.timeout - (Date.now() - renderStarted);
-      if (left === undefined || left > 0) {
-        rendered = await deps.fetchClient.render({ ...request, solveCloudflare: true, timeoutMs: left });
-      }
-    }
-    return {
-      facts: { statusCode: rendered.status ?? 0, headers: rendered.headers, body: rendered.body ?? '' },
-      finalUrl: rendered.finalUrl,
-      profileUsed: rendered.profileUsed,
-      challengeMs: rendered.challengeMs,
-      ...(resolved.warnings.length > 0 ? { warnings: resolved.warnings } : {}),
-      transportError: rendered.success ? undefined : (rendered.error ?? 'helix-scrape render failed'),
-    };
-  }
-
-  if (!deps.browserPool) {
-    return {
-      facts: { statusCode: 0, headers: {}, body: '' },
-      transportError: `tier ${tier} requested but no browser pool is configured`,
-    };
-  }
-
-  const rendered = await deps.browserPool.render({
-    url: options.url,
-    renderEngine: options.renderEngine,
-    waitFor: options.waitFor,
-    timeout: options.timeout,
-    headers: options.headers,
-    proxy: options.proxy,
-    screenshot: options.formats.includes('screenshot'),
-    screenshotOptions: options.screenshotOptions,
-    viewport: options.viewport,
-    blockAds: options.blockAds,
-    blockResources: !hostIsWalled,
-    pdf: options.formats.includes('pdf'),
-    darkMode: options.darkMode,
-    actions: options.actions,
-    mobile: options.mobile,
-    profile: options.profile,
-    allowPrivate: options.allowPrivate,
-    signal: options.signal,
-  });
-
-  return {
-    facts: {
-      statusCode: rendered.status ?? 0,
-      headers: rendered.headers,
-      body: rendered.html ?? '',
-    },
-    finalUrl: rendered.finalUrl,
-    screenshot: rendered.screenshot,
-    screenshotResult: rendered.screenshotResult,
-    profileUsed: rendered.profileUsed,
-    engineUsed: rendered.engineUsed,
-    warnings: [
-      ...unappliedBrowserOptions(options, 'this render ran on the Playwright pool'),
-      ...(rendered.warnings ?? []),
-    ],
-    transportError: rendered.error,
-  };
 }
 
 export async function runPipeline(
@@ -387,9 +234,11 @@ async function walkLadder(
     learned !== undefined &&
     TIER_ORDER.indexOf(learned) > TIER_ORDER.indexOf(tier) &&
     TIER_ORDER.indexOf(learned) <= TIER_ORDER.indexOf(maxTier) &&
-    tierSupports(learned, capabilities);
+    tierSupports(learned, capabilities) &&
+    runnerFor(learned, deps) !== undefined;
   if (startsFromMemory) tier = learned;
 
+  const available = (candidate: Tier): boolean => runnerFor(candidate, deps) !== undefined;
   let last: TierAttempt | undefined;
 
   for (let step = 0; step < TIER_ORDER.length; step++) {
@@ -438,7 +287,7 @@ async function walkLadder(
 
     tiersAttempted.push(tier);
     const attempt = await withinBudget(
-      attemptTier(
+      attemptRung(
         tier,
         remaining === undefined ? options : { ...options, timeout: remaining },
         deps,
@@ -454,7 +303,7 @@ async function walkLadder(
       const decision =
         transportReason === 'dns'
           ? { escalate: false as const, nextTier: undefined }
-          : shouldEscalate({ currentTier: tier, response: attempt.facts, capabilities, maxTier });
+          : shouldEscalate({ currentTier: tier, response: attempt.facts, capabilities, maxTier, available });
       if (decision.escalate && decision.nextTier) {
         deps.logger?.debug(
           { url: options.url, from: tier, to: decision.nextTier, reason: attempt.transportError },
@@ -524,6 +373,7 @@ async function walkLadder(
         response: wantsExtractedText ? attempt.facts : { ...attempt.facts, extractedText: undefined },
         capabilities,
         maxTier,
+        available,
       });
 
       if (!decision.escalate) {
@@ -575,6 +425,7 @@ async function walkLadder(
       response: attempt.facts,
       capabilities,
       maxTier,
+      available,
     });
 
     const retryAfter = verdict.blocked ? retryAfterSeconds(attempt.facts.headers) : undefined;

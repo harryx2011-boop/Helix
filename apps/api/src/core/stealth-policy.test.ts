@@ -73,7 +73,7 @@ describe('stealth rungs follow robots.txt (Harry, 2026-11-18, answer 8)', () => 
     expect(await new StealthRobots().allows('https://example.com/a')).toBe(true);
   });
 
-  it('S16: only the browser rung is a stealth rung; plain and tls are unchanged', () => {
+  it('S16: the browser rung is a stealth rung; plain and tls are not', () => {
     expect(isStealthTier('browser')).toBe(true);
     expect(isStealthTier('tls')).toBe(false);
     expect(isStealthTier('plain')).toBe(false);

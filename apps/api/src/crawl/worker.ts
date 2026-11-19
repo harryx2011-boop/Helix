@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { getPool } from '../db/pool.js';
 import { runPipeline, type PipelineDeps } from '../core/pipeline.js';
 import type { RequestTier } from '../core/escalation.js';
+import { RENDER_TIERS } from '../core/ladder.js';
 import { resolveProviderKeys, toClientKeys } from '../providers/resolve.js';
 import { compilePathPatterns, matchesAny, type PathMatcher } from './url.js';
 import { PersistentFrontier } from './persistent-frontier.js';
@@ -83,7 +84,6 @@ function isAbort(error: unknown): boolean {
   return typeof named?.message === 'string' && /abort/i.test(named.message);
 }
 
-const RENDER_TIERS = new Set(['browser']);
 
 function pages(count: number): string {
   return count === 1 ? '1 page was' : `${count} pages were`;

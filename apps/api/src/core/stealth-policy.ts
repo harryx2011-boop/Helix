@@ -1,12 +1,12 @@
 // Stealth rungs: robots.txt gate and the one challenge-solver retry (ADR 0006).
-import type { Tier } from './escalation.js';
+import { STEALTH_TIERS, type Tier } from './ladder.js';
 import type { FailureReason } from './block-detection.js';
 
 export interface RobotsSource {
   forUrl(url: string): Promise<{ isAllowed(url: string): boolean }>;
 }
 
-export const STEALTH_TIERS: ReadonlySet<Tier> = new Set<Tier>(['browser']);
+export { STEALTH_TIERS } from './ladder.js';
 
 export function isStealthTier(tier: Tier): boolean {
   return STEALTH_TIERS.has(tier);

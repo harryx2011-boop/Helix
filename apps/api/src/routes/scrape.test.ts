@@ -603,11 +603,29 @@ describe('POST /scrape maxAge', () => {
     expect(deps.fetchClient.fetch).toHaveBeenCalledTimes(1);
   });
 
-  it('fetches again when maxAge is absent', async () => {
+  it('fetches again when maxAge is absent and the instance has no default', async () => {
     const { app, deps } = await build();
     const url = 'https://example.com/cache-off';
     await post(app, { url, maxAge: 60_000 });
     const again = await post(app, { url });
+    expect(again.json().data.metadata.fromCache).toBe(false);
+    expect(deps.fetchClient.fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('serves a repeat request from the instance default when maxAge is absent', async () => {
+    const { app, deps } = await build({ defaultMaxAgeMs: 60_000 });
+    const url = 'https://example.com/cache-default';
+    await post(app, { url });
+    const again = await post(app, { url });
+    expect(again.json().data.metadata.fromCache).toBe(true);
+    expect(deps.fetchClient.fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('always fetches when maxAge is 0, even with an instance default', async () => {
+    const { app, deps } = await build({ defaultMaxAgeMs: 60_000 });
+    const url = 'https://example.com/cache-zero';
+    await post(app, { url });
+    const again = await post(app, { url, maxAge: 0 });
     expect(again.json().data.metadata.fromCache).toBe(false);
     expect(deps.fetchClient.fetch).toHaveBeenCalledTimes(2);
   });

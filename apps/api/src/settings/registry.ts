@@ -136,6 +136,13 @@ export const SETTINGS: readonly SettingDef[] = [
     description: 'Wall-clock budget for one search, page reads included.',
   },
   {
+    key: 'scrapeDefaultMaxAgeMs',
+    env: 'HELIX_SCRAPE_DEFAULT_MAX_AGE_MS',
+    effect: 'restart',
+    schema: z.number().int().min(0).max(86_400_000),
+    description: 'How old a cached scrape may be when a request sends no maxAge. 0 makes such requests always fetch.',
+  },
+  {
     key: 'parseMaxUploadMb',
     env: 'HELIX_PARSE_MAX_UPLOAD_MB',
     effect: 'restart',

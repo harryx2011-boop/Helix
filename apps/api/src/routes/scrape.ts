@@ -76,7 +76,7 @@ const ScrapeRequestSchema = z.object({
   extract: ExtractSchema.optional(),
   jsonOptions: ExtractSchema.optional(),
   chunk: ChunkSchema.optional(),
-  maxAge: z.number().int().min(0).max(2_592_000_000).default(0),
+  maxAge: z.number().int().min(0).max(2_592_000_000).optional(),
 });
 
 export type ScrapeRequest = z.infer<typeof ScrapeRequestSchema>;
@@ -89,6 +89,7 @@ export interface ScrapeRouteDeps {
   allowPrivateUrls?: boolean | undefined;
   resolveHost?: HostResolver | undefined;
   encryptionKey?: Buffer | undefined;
+  defaultMaxAgeMs?: number | undefined;
 }
 
 export function rejectFabricationKeywords(schema: Record<string, unknown>, path = 'extract.schema'): void {
@@ -230,7 +231,8 @@ export async function registerScrape(
       return reply.code(400).send({ error: 'invalid_request', message, field: 'proxy.url', requestId: request.id });
     }
 
-    const { maxAge, ...cacheable } = body;
+    const { maxAge: requestedMaxAge, ...cacheable } = body;
+    const maxAge = requestedMaxAge ?? deps.defaultMaxAgeMs ?? 0;
     const cacheKey = maxAge > 0 && !body.actions?.length ? JSON.stringify(cacheable) : undefined;
     const hit = cacheKey ? scrapeCache.get(cacheKey, maxAge) : undefined;
     if (hit) {
@@ -411,7 +413,7 @@ export async function registerScrape(
       warnings,
       ...(usage ? { usage } : {}),
     };
-    if (cacheKey) scrapeCache.set(cacheKey, payload);
+    if (cacheKey) scrapeCache.set(cacheKey, payload, JSON.stringify(payload).length);
     return reply.code(200).send(payload);
   });
 }

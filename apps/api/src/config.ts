@@ -85,6 +85,8 @@ const ConfigSchema = z.object({
   searchCacheTtlMs: int(60_000),
   searchMaxDurationMs: int(120_000),
 
+  scrapeDefaultMaxAgeMs: int(60_000).pipe(z.number().min(0)),
+
   resultTtlHours: int(168),
 
   parseMaxUploadMb: int(25),
@@ -162,6 +164,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     searchScrapeConcurrency: env.HELIX_SEARCH_SCRAPE_CONCURRENCY,
     searchCacheTtlMs: env.HELIX_SEARCH_CACHE_TTL_MS,
     searchMaxDurationMs: env.HELIX_SEARCH_MAX_DURATION_MS,
+    scrapeDefaultMaxAgeMs: env.HELIX_SCRAPE_DEFAULT_MAX_AGE_MS,
     resultTtlHours: env.HELIX_RESULT_TTL_HOURS,
     parseMaxUploadMb: env.HELIX_PARSE_MAX_UPLOAD_MB,
     parseMaxInflight: env.HELIX_PARSE_MAX_INFLIGHT,

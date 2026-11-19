@@ -31,6 +31,13 @@ describe('settings registry — crawl policy knobs', () => {
     }
   });
 
+  it('exposes the scrape default cache age as a restart setting where 0 turns it off', () => {
+    const def = settingDef('scrapeDefaultMaxAgeMs');
+    expect(def?.effect).toBe('restart');
+    expect(def?.schema.safeParse(0).success).toBe(true);
+    expect(def?.schema.safeParse(-1).success).toBe(false);
+  });
+
   it('refuses to write a key that is not in the registry', () => {
     expect(isEditable('databaseUrl')).toBe(false);
     expect(isEditable('crawlSessionProxyUrl')).toBe(false);

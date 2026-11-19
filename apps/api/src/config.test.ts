@@ -96,3 +96,10 @@ describe('serviceToken', () => {
     expect(loadConfig({ ...base, HELIX_SERVICE_TOKEN: '' }).serviceToken).toBeUndefined();
   });
 });
+
+describe('scrapeDefaultMaxAgeMs', () => {
+  it('lets a scrape with no maxAge reuse a result up to 60 s old unless HELIX_SCRAPE_DEFAULT_MAX_AGE_MS says otherwise', () => {
+    expect(loadConfig({ ...base }).scrapeDefaultMaxAgeMs).toBe(60_000);
+    expect(loadConfig({ ...base, HELIX_SCRAPE_DEFAULT_MAX_AGE_MS: '0' }).scrapeDefaultMaxAgeMs).toBe(0);
+  });
+});

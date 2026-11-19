@@ -321,6 +321,7 @@ await app.register(
       proxyUrl: config.proxyUrl,
       allowPrivateUrls: config.allowPrivateUrls,
       encryptionKey: providerEncryptionKey,
+      defaultMaxAgeMs: config.scrapeDefaultMaxAgeMs,
     });
     await registerParse(instance, {
       extractClient,
@@ -446,6 +447,7 @@ const settingsEnvValues: Record<string, unknown> = {
   searchScrapeConcurrency: config.searchScrapeConcurrency,
   searchCacheTtlMs: config.searchCacheTtlMs,
   searchMaxDurationMs: config.searchMaxDurationMs,
+  scrapeDefaultMaxAgeMs: config.scrapeDefaultMaxAgeMs,
   parseMaxUploadMb: config.parseMaxUploadMb,
   parseMaxInflight: config.parseMaxInflight,
   monitorMinIntervalSeconds: config.monitorMinIntervalSeconds,

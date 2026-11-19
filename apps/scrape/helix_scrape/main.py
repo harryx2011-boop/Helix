@@ -3,16 +3,26 @@ the browser tier."""
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
 from helix_scrape import __version__
 from helix_scrape.fetcher import fetch
 from helix_scrape.models import FetchRequest, FetchResponse, Health, RenderRequest, RenderResponse
 from helix_scrape.profiles import available
-from helix_scrape.render import render
+from helix_scrape.render import close_warm_browsers, render
 from helix_scrape.service_auth import require_service_token
 
-app = FastAPI(title="helix-scrape", version=__version__)
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    yield
+    await close_warm_browsers()
+
+
+app = FastAPI(title="helix-scrape", version=__version__, lifespan=lifespan)
 app.middleware("http")(require_service_token)
 
 

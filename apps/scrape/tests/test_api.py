@@ -87,3 +87,19 @@ async def test_render_needs_the_token_when_one_is_set(
 ) -> None:
     monkeypatch.setenv("HELIX_SERVICE_TOKEN", "secret-token")
     assert (await client.post("/render", json={"url": "not a url"})).status_code == 401
+
+
+async def test_s46_the_service_closes_warm_browsers_when_it_stops(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from helix_scrape import main as main_module
+
+    closed: list[bool] = []
+
+    async def close() -> None:
+        closed.append(True)
+
+    monkeypatch.setattr(main_module, "close_warm_browsers", close)
+    async with main_module.lifespan(app):
+        assert closed == []
+    assert closed == [True]

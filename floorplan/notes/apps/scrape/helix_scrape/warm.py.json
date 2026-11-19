@@ -1,0 +1,47 @@
+{
+  "$schema": "synapse-q/notes@1",
+  "file": "apps/scrape/helix_scrape/warm.py",
+  "description": "Warm headed browsers for /render: one per host stays open between renders on one shared event loop (speed plan P2 and P3, docs/specs/warm-browser.md).",
+  "notes": [
+    {
+      "id": "n1",
+      "symbol": "warm_idle_s",
+      "line": 23,
+      "offset": 0,
+      "text": "HELIX_SCRAPE_WARM_IDLE_S: seconds an unused warm browser stays open (default 120). 0 turns warm browsers off, so every render opens and closes its own browser as before.",
+      "kind": "doc"
+    },
+    {
+      "id": "n2",
+      "symbol": "BrowserLoop",
+      "line": 31,
+      "offset": 0,
+      "text": "One thread running one event loop for every warm browser, so a browser can outlive the request that opened it. A browser needs subprocess pipes, which the Selector loop uvicorn runs on Windows lacks, so on Windows this is a Proactor loop.",
+      "kind": "why"
+    },
+    {
+      "id": "n3",
+      "symbol": "WarmPool",
+      "line": 82,
+      "offset": 0,
+      "text": "Keeps at most `cap` browsers (HELIX_SCRAPE_MAX_RENDERS), closes the least recently used idle one first, closes one idle for `idle_s`, and replaces one whose launch options (the lease key) changed. Renders of one host take turns through the host lock in render.py, so a host's browser has one user at a time.",
+      "kind": "doc"
+    },
+    {
+      "id": "n4",
+      "symbol": "WarmPool._settle",
+      "line": 146,
+      "offset": 0,
+      "text": "A lease waits for any close still running for its host, so two browsers never hold one profile folder.",
+      "kind": "why"
+    },
+    {
+      "id": "n5",
+      "symbol": "WarmPool._open",
+      "line": 120,
+      "offset": 0,
+      "text": "The entry is registered before the browser opens, so a concurrent lease for another host counts it when it makes room under the cap.",
+      "kind": "why"
+    }
+  ]
+}

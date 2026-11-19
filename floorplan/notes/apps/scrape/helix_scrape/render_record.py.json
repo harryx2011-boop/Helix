@@ -1,0 +1,31 @@
+{
+  "$schema": "synapse-q/notes@1",
+  "file": "apps/scrape/helix_scrape/render_record.py",
+  "description": "What one /render saw of its page, and how a failed render is worded for the API. Moved out of render.py on 2026-11-19 with the warm browser change.",
+  "notes": [
+    {
+      "id": "n1",
+      "symbol": "LastDocument",
+      "line": 19,
+      "offset": 0,
+      "text": "Headers of the last main-frame document the page loaded. Scrapling's response pairs the first response's headers with the last one's status; after a redirect or a solved challenge that would report the 403's cf-mitigated beside a 200. Also keeps the host:port of every main-frame navigation, so a failed render blames the guard only for a refusal on the page's own path, and the guard this render used.",
+      "kind": "why"
+    },
+    {
+      "id": "n2",
+      "symbol": "describe_error",
+      "line": 66,
+      "offset": 0,
+      "text": "Only the page's own path explains a failed navigation; a refused image does not. Error text follows the /fetch contract: the API classifies it by substring.",
+      "kind": "why"
+    },
+    {
+      "id": "n3",
+      "symbol": "_scrub",
+      "line": 62,
+      "offset": 0,
+      "text": "The API reads 'unreachable', 'service' and 'fetch failed' as 'a Helix service is down'; a site error must not say them.",
+      "kind": "why"
+    }
+  ]
+}

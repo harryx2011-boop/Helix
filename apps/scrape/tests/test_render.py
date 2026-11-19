@@ -20,8 +20,10 @@ from typing import Any, ClassVar
 import pytest
 
 from helix_scrape import render as render_module
+from helix_scrape.chrome import max_renders
 from helix_scrape.models import RenderIdentity, RenderRequest, RenderResponse, Screen
-from helix_scrape.render import chromium_path, render
+from helix_scrape.render import chromium_path, close_warm_browsers, render
+from helix_scrape.warm import WarmPool, warm_idle_s
 
 
 @dataclass
@@ -37,6 +39,8 @@ class _Recorder:
     """Stands in for AsyncStealthySession and keeps the options it was opened with."""
 
     opened: ClassVar[list[dict[str, Any]]] = []
+    fetched: ClassVar[list[dict[str, Any]]] = []
+    closed: ClassVar[list[str]] = []
     page = _Page()
     delay_s = 0.0
     error: Exception | None = None
@@ -61,9 +65,14 @@ class _Recorder:
         return self
 
     async def __aexit__(self, *_: object) -> None:
+        _Recorder.closed.append(str(self._kwargs.get("user_data_dir", "")))
+
+    async def close_pages(self) -> None:
         return None
 
-    async def fetch(self, url: str) -> _Page:
+    async def fetch(self, url: str, **options: Any) -> _Page:
+        _Recorder.fetched.append(options)
+        options = {**self._kwargs, **options}
         with _Recorder._lock:
             _Recorder.active += 1
             _Recorder.peak = max(_Recorder.peak, _Recorder.active)
@@ -74,7 +83,7 @@ class _Recorder:
             with _Recorder._lock:
                 _Recorder.active -= 1
         fake = _FakeBrowserPage()
-        setup = self._kwargs.get("page_setup")
+        setup = options.get("page_setup")
         if setup is not None:
             await setup(fake)
         for target in self.navigations:
@@ -115,9 +124,17 @@ class _FakeResponse:
         self.request = type("R", (), {"resource_type": "document"})()
 
 
+class _FakeContext:
+    added: ClassVar[list[dict[str, Any]]] = []
+
+    async def add_cookies(self, cookies: list[dict[str, Any]]) -> None:
+        _FakeContext.added.extend(cookies)
+
+
 class _FakeBrowserPage:
     def __init__(self) -> None:
         self.main_frame = object()
+        self.context = _FakeContext()
         self._handlers: dict[str, list[Any]] = {}
 
     def on(self, event: str, handler: Any) -> None:
@@ -131,6 +148,9 @@ class _FakeBrowserPage:
 @pytest.fixture
 def recorder(monkeypatch: pytest.MonkeyPatch) -> Iterator[type[_Recorder]]:
     _Recorder.opened = []
+    _Recorder.fetched = []
+    _Recorder.closed = []
+    _FakeContext.added = []
     _Recorder.page = _Page()
     _Recorder.delay_s = 0.0
     _Recorder.error = None
@@ -486,10 +506,10 @@ async def test_s5_a_browser_that_never_closes_frees_its_slot_after_the_grace(
     hung = {"left": 1}
 
     class _Stuck(_Recorder):
-        async def fetch(self, url: str) -> _Page:
+        async def fetch(self, url: str, **options: Any) -> _Page:
             if hung["left"]:
                 await asyncio.sleep(10)
-            return await super().fetch(url)
+            return await super().fetch(url, **options)
 
         async def __aexit__(self, *_: object) -> None:
             if hung["left"]:
@@ -509,6 +529,14 @@ async def test_s5_a_browser_that_never_closes_frees_its_slot_after_the_grace(
 @pytest.fixture(autouse=True)
 def _headless_by_default(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("HELIX_SCRAPE_HEADED", "0")
+
+
+@pytest.fixture(autouse=True)
+def _fresh_warm_pool(monkeypatch: pytest.MonkeyPatch) -> Iterator[WarmPool]:
+    pool = WarmPool(cap=max_renders, idle_s=warm_idle_s)
+    monkeypatch.setattr(render_module, "_POOL", pool)
+    yield pool
+    render_module.BROWSERS.run(pool.close_all(), timeout_s=10)
 
 
 @pytest.fixture
@@ -604,10 +632,10 @@ class _Solving(_Recorder):
     async def _cloudflare_solver(self, page: object, _attempts: int = 0) -> None:
         await asyncio.sleep(self.nap)
 
-    async def fetch(self, url: str) -> _Page:
-        if self._kwargs["solve_cloudflare"]:
+    async def fetch(self, url: str, **options: Any) -> _Page:
+        if {**self._kwargs, **options}["solve_cloudflare"]:
             await self._cloudflare_solver(object())
-        return await super().fetch(url)
+        return await super().fetch(url, **options)
 
 
 async def test_s9_a_challenge_that_is_not_solved_in_the_budget_fails_with_the_time_spent(
@@ -853,3 +881,136 @@ def test_s9_the_response_carries_challenge_ms_only_when_there_is_one() -> None:
     assert "challenge_ms" not in RenderResponse.failure("x", 1).model_dump_json()
     solved = RenderResponse(success=True, challenge_ms=900)
     assert solved.model_dump()["challenge_ms"] == 900
+
+
+async def _render_ok(url: str, **options: Any) -> None:
+    result = await render(RenderRequest(url=url, **options))
+    assert result.success, result.error
+
+
+async def test_s35_renders_of_one_host_reuse_one_warm_browser(
+    recorder: type[_Recorder], headed: Path
+) -> None:
+    await _render_ok("https://same.example/a")
+    await _render_ok("https://same.example/b")
+    assert len(recorder.opened) == 1
+    assert recorder.closed == []
+
+
+async def test_s36_a_name_an_earlier_render_could_not_resolve_is_not_blamed_later(
+    recorder: type[_Recorder], headed: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    async def lookup(host: str, port: int) -> list[str]:
+        if host == "gone.example":
+            raise ConnectionError("name did not resolve")
+        return ["93.184.215.14"]
+
+    monkeypatch.setattr(render_module, "LOOKUP", lookup)
+    recorder.connects = ["gone.example:443"]
+    await _render_ok("https://same.example/a")
+    recorder.connects = []
+    recorder.navigations = ["https://gone.example/"]
+    recorder.error = RuntimeError("page.goto: net::ERR_TUNNEL_CONNECTION_FAILED")
+    result = await render(RenderRequest(url="https://same.example/b"))
+    assert result.error == "connection failed: net::ERR_TUNNEL_CONNECTION_FAILED"
+    assert len(recorder.opened) == 1
+
+
+async def test_s37_a_failed_render_closes_its_browser_and_the_next_opens_a_fresh_one(
+    recorder: type[_Recorder], headed: Path
+) -> None:
+    recorder.error = RuntimeError("page.goto: net::ERR_CONNECTION_RESET")
+    assert not (await render(RenderRequest(url="https://same.example/a"))).success
+    recorder.error = None
+    await _render_ok("https://same.example/b")
+    assert len(recorder.opened) == 2
+    assert len(recorder.closed) == 1
+
+
+async def test_s38_an_idle_warm_browser_closes_after_the_idle_time(
+    recorder: type[_Recorder], headed: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("HELIX_SCRAPE_WARM_IDLE_S", "0.2")
+    await _render_ok("https://same.example/a")
+    assert recorder.closed == []
+    await asyncio.sleep(0.6)
+    assert len(recorder.closed) == 1
+
+
+async def test_s39_past_the_cap_the_least_recently_used_idle_browser_closes(
+    recorder: type[_Recorder], headed: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("HELIX_SCRAPE_MAX_RENDERS", "2")
+    for host in ("one", "two", "one", "three"):
+        await _render_ok(f"https://{host}.example/")
+    assert [Path(folder).name for folder in recorder.closed] == ["two.example"]
+    assert len(recorder.opened) == 3
+
+
+async def test_s40_other_launch_options_replace_the_warm_browser(
+    recorder: type[_Recorder], headed: Path
+) -> None:
+    await _render_ok("https://same.example/a")
+    await _render_ok("https://same.example/b", proxy="http://proxy.example:8080")
+    assert len(recorder.opened) == 2
+    assert len(recorder.closed) == 1
+    assert recorder.opened[1]["proxy"] == "http://proxy.example:8080"
+
+
+async def test_s41_with_warm_browsers_off_each_render_opens_and_closes_its_own(
+    recorder: type[_Recorder], headed: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("HELIX_SCRAPE_WARM_IDLE_S", "0")
+    await _render_ok("https://same.example/a")
+    await _render_ok("https://same.example/b")
+    assert len(recorder.opened) == 2
+    assert len(recorder.closed) == 2
+
+
+async def test_s42_headless_renders_never_share_a_browser(recorder: type[_Recorder]) -> None:
+    await _render_ok("https://same.example/a")
+    await _render_ok("https://same.example/b")
+    assert len(recorder.opened) == 2
+    assert len(recorder.closed) == 2
+
+
+async def test_s43_per_request_options_reach_the_fetch_and_not_the_launch(
+    recorder: type[_Recorder], headed: Path
+) -> None:
+    await _render_ok(
+        "https://same.example/a",
+        wait_ms=750,
+        network_idle=True,
+        headers={"Accept-Language": "de-DE"},
+        cookies=[{"name": "session", "value": "s1"}],
+    )
+    launch, fetched = recorder.opened[0], recorder.fetched[0]
+    for key in ("wait", "network_idle", "extra_headers", "page_setup", "cookies", "timeout"):
+        assert key not in launch, key
+    assert fetched["wait"] == 750
+    assert fetched["network_idle"] is True
+    assert fetched["extra_headers"] == {"Accept-Language": "de-DE"}
+    assert _FakeContext.added == [
+        {"name": "session", "value": "s1", "url": "https://same.example/a"}
+    ]
+
+
+async def test_s44_a_warm_render_keeps_the_challenge_budget(
+    recorder: type[_Recorder], headed: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("HELIX_SCRAPE_CHALLENGE_BUDGET_MS", "250")
+    monkeypatch.setattr(render_module, "_session_class", lambda: _Solving)
+    result = await render(
+        RenderRequest(url="https://same.example/", solve_cloudflare=True, timeout_ms=10_000)
+    )
+    assert (result.error or "").startswith("challenge: not solved within ")
+    assert result.challenge_ms is not None and result.challenge_ms >= 250
+
+
+async def test_s46_shutdown_closes_every_warm_browser(
+    recorder: type[_Recorder], headed: Path
+) -> None:
+    await _render_ok("https://one.example/")
+    await _render_ok("https://two.example/")
+    await close_warm_browsers()
+    assert len(recorder.closed) == 2

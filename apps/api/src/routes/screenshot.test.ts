@@ -120,6 +120,21 @@ describe('POST /screenshot', () => {
     expect(body.data.screenshot).toBe('data:image/png;base64,iVBORw0KGgo=');
   });
 
+  it('takes a camoufox screenshot on the browser rung, which can capture images', async () => {
+    const instance = await build();
+
+    const response = await instance.inject({
+      method: 'POST',
+      url: '/screenshot',
+      payload: { url: 'https://example.com', tier: 'camoufox' },
+    });
+
+    expect(response.statusCode).toBe(200);
+    const body = response.json();
+    expect(body.success).toBe(true);
+    expect(body.data.metadata.tier).toBe('browser');
+  });
+
   it('never includes markdown, text or links in the response', async () => {
     const instance = await build();
 

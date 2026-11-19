@@ -111,7 +111,7 @@ export async function registerScreenshot(app: FastifyInstance, deps: ScreenshotR
       {
         url: body.url,
         formats: ['screenshot'],
-        tier: body.tier,
+        tier: body.tier === 'camoufox' ? 'browser' : body.tier,
         mobile: body.mobile,
         screenshotOptions: {
           fullPage: body.fullPage,

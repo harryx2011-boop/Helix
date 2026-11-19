@@ -375,7 +375,22 @@ describe('POST /v1/crawl', () => {
     expect(db.state.calls).toHaveLength(0);
   });
 
-  it.each(['chromium', 'lightpanda', 'camoufox'])(
+  it('estimates a camoufox crawl at the camoufox rate, not the 0.5 s fallback', async () => {
+    discoverUrls.mockResolvedValue({
+      links: Array.from({ length: 8 }, (_, i) => ({ url: `https://example.com/${i}` })),
+      truncated: false,
+    });
+    const app = await buildApp();
+    const response = await app.inject({
+      method: 'POST',
+      url: '/v1/crawl',
+      payload: { url: 'https://example.com', estimate: true, limit: 8, maxConcurrency: 1, scrapeOptions: { tier: 'camoufox' } },
+    });
+    expect(response.statusCode).toBe(200);
+    expect(response.json()).toMatchObject({ tierBreakdown: { camoufox: 8 }, estimatedSeconds: 64 });
+  });
+
+  it.each(['chromium', 'lightpanda'])(
     'estimates an old %s tier at the browser rate it now runs on',
     async (tier) => {
       discoverUrls.mockResolvedValue({

@@ -87,6 +87,9 @@ const ConfigSchema = z.object({
 
   scrapeDefaultMaxAgeMs: int(60_000).pipe(z.number().min(0)),
 
+  camoufoxPython: z.string().optional(),
+  camoufoxIdleSeconds: positiveInt(300),
+
   resultTtlHours: int(168),
 
   parseMaxUploadMb: int(25),
@@ -165,6 +168,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     searchCacheTtlMs: env.HELIX_SEARCH_CACHE_TTL_MS,
     searchMaxDurationMs: env.HELIX_SEARCH_MAX_DURATION_MS,
     scrapeDefaultMaxAgeMs: env.HELIX_SCRAPE_DEFAULT_MAX_AGE_MS,
+    camoufoxPython: env.HELIX_CAMOUFOX_PYTHON || undefined,
+    camoufoxIdleSeconds: env.HELIX_CAMOUFOX_IDLE_S,
     resultTtlHours: env.HELIX_RESULT_TTL_HOURS,
     parseMaxUploadMb: env.HELIX_PARSE_MAX_UPLOAD_MB,
     parseMaxInflight: env.HELIX_PARSE_MAX_INFLIGHT,

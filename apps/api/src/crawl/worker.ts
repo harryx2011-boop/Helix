@@ -53,7 +53,6 @@ export interface CrawlJobRequest {
   } | undefined;
   ignoreQueryParameters: boolean;
   formats: string[];
-  /** Old names (`chromium`, `lightpanda`, `camoufox`) run as `browser`. */
   tier: RequestTier;
   extractor: 'trafilatura' | 'readability' | 'auto';
   onlyMainContent: boolean;

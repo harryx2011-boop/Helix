@@ -941,11 +941,11 @@ describe('runPipeline browser tier routing', () => {
 
   it('maps a removed tier name to browser and says so', async () => {
     const fetchClient = fetchClientReturning([{ status: 200, body: ARTICLE }], ARTICLE);
-    const result = await runPipeline({ url: 'https://example.com', formats: ['markdown'], tier: 'camoufox' }, deps({ fetchClient }));
+    const result = await runPipeline({ url: 'https://example.com', formats: ['markdown'], tier: 'lightpanda' }, deps({ fetchClient }));
     expect(result.success).toBe(true);
     if (!result.success) return;
     expect(result.tier).toBe('browser');
-    expect(result.warnings?.join(' ')).toMatch(/camoufox tier was removed/);
+    expect(result.warnings?.join(' ')).toMatch(/lightpanda tier was removed/);
   });
 
   it('reports a browser failure in the transport-error shape', async () => {

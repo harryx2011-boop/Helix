@@ -10,6 +10,7 @@ const TIER_SECONDS: Record<string, number> = {
   plain: 0.3,
   tls: 0.4,
   browser: 3.0,
+  camoufox: 8.0,
 };
 
 const CHARS_PER_TOKEN = 4;
@@ -32,7 +33,6 @@ export async function estimateCrawl(body: CrawlJobRequest, deps: EstimateDeps): 
     // the estimate assumes the cheap path and says so. An estimate that
     // silently assumed the expensive path would be useless in the other
     // direction.
-    // Old names (`chromium`, `lightpanda`, `camoufox`) run as `browser`, so cost as it.
     const tier = normalizeTier(body.tier).tier;
     const assumedTier = tier === 'auto' ? 'tls' : tier;
     const perPageSeconds = TIER_SECONDS[assumedTier] ?? 0.5;

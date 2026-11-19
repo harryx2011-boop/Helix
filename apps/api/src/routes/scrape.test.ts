@@ -451,21 +451,30 @@ describe('POST /scrape engine and tier selection', () => {
     expect(res.json()).toMatchObject({ error: 'invalid_request', field: 'engine' });
   });
 
-  it('runs a removed camoufox tier as browser and says so, rather than refusing it', async () => {
+  it('runs a removed lightpanda tier as browser and says so, rather than refusing it', async () => {
     const { app, deps } = await build();
-    const res = await post(app, { url: 'https://example.com', tier: 'camoufox' });
+    const res = await post(app, { url: 'https://example.com', tier: 'lightpanda' });
     expect(res.statusCode).toBe(200);
     expect(deps.fetchClient.render).toHaveBeenCalledTimes(1);
     expect(res.json().data.metadata).toMatchObject({ tier: 'browser' });
-    expect(res.json().warnings.join(' ')).toMatch(/camoufox tier was removed/);
+    expect(res.json().warnings.join(' ')).toMatch(/lightpanda tier was removed/);
   });
 
   it('says so on a failure too', async () => {
     const challenge = '<html><body><div class="cf-browser-verification">Checking your browser before accessing</div></body></html>';
     const { app } = await build({ fetchClient: fetchClientReturning(challenge, 403) });
-    const res = await post(app, { url: 'https://example.com', tier: 'camoufox' });
+    const res = await post(app, { url: 'https://example.com', tier: 'lightpanda' });
     expect(res.json().success).toBe(false);
-    expect(res.json().warnings.join(' ')).toMatch(/camoufox tier was removed/);
+    expect(res.json().warnings.join(' ')).toMatch(/lightpanda tier was removed/);
+  });
+
+  it('S55: an explicit camoufox tier with nothing installed fails and says so', async () => {
+    const { app, deps } = await build();
+    const res = await post(app, { url: 'https://example.com', tier: 'camoufox' });
+    expect(res.statusCode).toBe(200);
+    expect(res.json().success).toBe(false);
+    expect(JSON.stringify(res.json())).toContain('tier camoufox is not installed on this instance');
+    expect(deps.fetchClient.render).not.toHaveBeenCalled();
   });
 
   it('passes stealth and solveCloudflare to the browser tier', async () => {

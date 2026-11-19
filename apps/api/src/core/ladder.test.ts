@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { LADDER, RENDER_TIERS, STEALTH_TIERS, TIER_ORDER } from './ladder.js';
 import { runPipeline, type PipelineDeps } from './pipeline.js';
-import type { RungRunner } from './rungs.js';
+import { registerRung, type RungRunner } from './rungs.js';
 import { StealthRobots } from './stealth-policy.js';
 import { TierMemory } from './tier-memory.js';
 import type { FetchClient } from '../fetch/client.js';
@@ -119,5 +119,27 @@ describe('the ladder registry (plan step B10)', () => {
     const result = await runPipeline({ ...auto, waitFor: 500 }, deps({ rungs: { camoufox: runner } }));
     expect(result.success).toBe(false);
     expect(runner.attempt).not.toHaveBeenCalled();
+  });
+});
+
+describe('the camoufox rung registration (plan step B11)', () => {
+  it('S47: a runner registered at boot serves the camoufox rung, and unregistering removes it', async () => {
+    const runner = camoufox();
+    const unregister = registerRung('camoufox', runner);
+    try {
+      const result = await runPipeline(auto, deps({}));
+      expect(result.success).toBe(true);
+      expect(result.tiersAttempted).toEqual(['tls', 'browser', 'camoufox']);
+      expect(runner.attempt).toHaveBeenCalledTimes(1);
+    } finally {
+      unregister();
+    }
+    expect((await runPipeline(auto, deps({}))).tiersAttempted).toEqual(['tls', 'browser']);
+  });
+
+  it('S55: an explicit camoufox tier with nothing installed fails and says so', async () => {
+    const result = await runPipeline({ ...auto, tier: 'camoufox' }, deps({}));
+    expect(result.success).toBe(false);
+    expect(JSON.stringify(result)).toContain('tier camoufox is not installed on this instance');
   });
 });

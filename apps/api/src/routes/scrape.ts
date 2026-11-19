@@ -54,7 +54,6 @@ const ChunkSchema = z.object({
 const ScrapeRequestSchema = z.object({
   url: z.string().url(),
   formats: z.array(z.enum(FORMATS)).min(1).default(['markdown']),
-  /** `lightpanda`, `chromium` and `camoufox` are v2 names, run as `browser`. */
   tier: z.enum(REQUEST_TIERS).default('auto'),
   /** Browser tier: canvas noise, a WebRTC lock and a search referer. Respect the site's terms and robots.txt. */
   stealth: z.boolean().default(false),

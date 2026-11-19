@@ -789,7 +789,49 @@ export class BrowserPool {
 
     const pooled = await this.#acquire(engine);
     pooled.activeContexts++;
+    try {
+      const result = await this.#renderOn(pooled.browser, pooled.identity, engine, options, warnings, started, deadline);
+      pooled.pagesServed++;
+      return result;
+    } finally {
+      pooled.activeContexts--;
+      this.#releaseWaiter();
+      void this.#maybeRecycle(pooled);
+    }
+  }
 
+  async renderConnected(
+    key: string,
+    connect: () => Promise<Browser>,
+    engine: RenderEngine,
+    options: RenderOptions,
+  ): Promise<RenderResult> {
+    const started = Date.now();
+    const deadline = started + (options.timeout ?? 30_000);
+    if (options.signal?.aborted) {
+      return { headers: {}, timingMs: 0, error: abortMessage(options.signal) };
+    }
+    let browser: Browser;
+    try {
+      browser = await this.#connection(key, connect);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'browser unreachable';
+      return { headers: {}, engineUsed: engine, timingMs: Date.now() - started, error: message };
+    }
+    return this.#renderOn(browser, undefined, engine, options, [], started, deadline);
+  }
+
+  async #renderOn(
+    browser: Browser,
+    identity: BrowserIdentity | undefined,
+    engine: RenderEngine,
+    options: RenderOptions,
+    warnings: string[],
+    started: number,
+    deadline: number,
+  ): Promise<RenderResult> {
+    const budgetMs = deadline - started;
+    const mobileApplied = options.mobile === true && supportsMobileEmulation(engine);
     let context: BrowserContext | undefined;
     let page: Page | undefined;
     let timer: NodeJS.Timeout | undefined;
@@ -802,9 +844,8 @@ export class BrowserPool {
       const resolved = resolveProfileForEngine(options.profile, engine, this.#logger);
       const profile = resolved.profile;
       warnings.push(...resolved.warnings);
-      const identity = pooled.identity;
       guard = await this.#guardFor(options.proxy, options.allowPrivate);
-      context = await pooled.browser.newContext({
+      context = await browser.newContext({
         ...(options.headers ? { extraHTTPHeaders: options.headers } : {}),
         ...proxyOption(options.proxy, guard),
         // A mobile viewport is the caller's explicit request; it wins over the
@@ -848,7 +889,6 @@ export class BrowserPool {
 
       // The page shown is the guard's own refusal; never hand it back as the site's.
       if (refusedOnPath(guard, hops)) throw new Error(REDIRECTED_PRIVATE);
-      pooled.pagesServed++;
 
       return {
         ...result,
@@ -858,7 +898,6 @@ export class BrowserPool {
         timingMs: Date.now() - started,
       };
     } catch (error) {
-      pooled.pagesServed++;
       return {
         headers: {},
         engineUsed: engine,
@@ -878,9 +917,6 @@ export class BrowserPool {
       // abortClosesPage for why it is never page.close().
       await settleWithin(context?.close().catch(() => undefined) ?? Promise.resolve(), Math.max(0, deadline - Date.now()));
       await guard?.close();
-      pooled.activeContexts--;
-      this.#releaseWaiter();
-      void this.#maybeRecycle(pooled);
     }
   }
 

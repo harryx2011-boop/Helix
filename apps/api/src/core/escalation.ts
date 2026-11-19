@@ -9,8 +9,8 @@
  *                        or the Playwright pool when the request needs a
  *                        screenshot, actions or a phone layout
  *
- * v3 dropped lightpanda and camoufox; their names, and `chromium` (the old
- * name of the browser rung), are still accepted and mapped by `normalizeTier`.
+ * v3 dropped lightpanda; its name, and `chromium` (the old name of the
+ * browser rung), are still accepted and mapped by `normalizeTier`.
  *
  * The rule that matters: escalate on EVIDENCE, never on a guess about the
  * framework a site uses. Next.js, Nuxt and SvelteKit routinely server-render
@@ -32,15 +32,15 @@ export type RequestTier = (typeof REQUEST_TIERS)[number];
  * A request's tier on the v3 ladder.
  *
  * Old names keep working (stored monitors and crawls carry them): `chromium`
- * is the same rung under its old name; `lightpanda` and `camoufox` are gone,
- * so they get the browser rung and a warning instead of a 400.
+ * is the same rung under its old name; `lightpanda` is gone, so it gets the
+ * browser rung and a warning instead of a 400.
  */
 export function normalizeTier(tier: RequestTier): {
-  tier: Exclude<RequestTier, 'chromium' | 'lightpanda' | 'camoufox'>;
+  tier: Exclude<RequestTier, 'chromium' | 'lightpanda'>;
   warning?: string;
 } {
   if (tier === 'chromium') return { tier: 'browser' };
-  if (tier === 'lightpanda' || tier === 'camoufox') {
+  if (tier === 'lightpanda') {
     return {
       tier: 'browser',
       warning: `tier: the ${tier} tier was removed in v3; the request ran on the browser tier.`,

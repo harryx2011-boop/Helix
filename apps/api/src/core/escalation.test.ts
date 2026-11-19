@@ -70,10 +70,14 @@ describe('the ladder', () => {
 });
 
 describe('old tier names', () => {
-  it.each(['lightpanda', 'camoufox'] as const)('maps the removed %s tier to browser, with a warning', (name) => {
-    const mapped = normalizeTier(name);
+  it('maps the removed lightpanda tier to browser, with a warning', () => {
+    const mapped = normalizeTier('lightpanda');
     expect(mapped.tier).toBe('browser');
-    expect(mapped.warning).toMatch(new RegExp(`${name}.*removed.*browser`));
+    expect(mapped.warning).toMatch(/lightpanda.*removed.*browser/);
+  });
+
+  it('S54: keeps camoufox as its own rung, with no warning', () => {
+    expect(normalizeTier('camoufox')).toEqual({ tier: 'camoufox' });
   });
 
   it('maps chromium, the old name of the same rung, to browser without a warning', () => {

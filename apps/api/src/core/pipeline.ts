@@ -26,7 +26,6 @@ import type { ScreenshotOptions, ScreenshotResult } from '../browser/screenshot.
 export interface PipelineOptions {
   url: string;
   formats: string[];
-  /** Old names (`chromium`, `lightpanda`, `camoufox`) are mapped to `browser`. */
   tier?: RequestTier | undefined;
   onlyMainContent?: boolean | undefined;
   includeSelectors?: string[] | undefined;

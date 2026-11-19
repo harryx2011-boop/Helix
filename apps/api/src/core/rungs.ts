@@ -169,6 +169,13 @@ const browser: RungRunner = {
 
 const RUNNERS: RungRunners = { plain: http('plain'), tls: http('tls'), browser };
 
+export function registerRung(tier: Tier, runner: RungRunner): () => void {
+  RUNNERS[tier] = runner;
+  return () => {
+    if (RUNNERS[tier] === runner) delete RUNNERS[tier];
+  };
+}
+
 export function runnerFor(tier: Tier, deps: PipelineDeps): RungRunner | undefined {
   const runner = deps.rungs?.[tier] ?? RUNNERS[tier];
   return runner?.available(deps) ? runner : undefined;

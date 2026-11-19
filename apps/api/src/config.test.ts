@@ -97,6 +97,17 @@ describe('serviceToken', () => {
   });
 });
 
+describe('camoufox', () => {
+  it('S47: finds its own Python unless HELIX_CAMOUFOX_PYTHON names one, and stops after 300 s idle', () => {
+    const defaults = loadConfig({ ...base });
+    expect(defaults.camoufoxPython).toBeUndefined();
+    expect(defaults.camoufoxIdleSeconds).toBe(300);
+    const set = loadConfig({ ...base, HELIX_CAMOUFOX_PYTHON: 'C:/py/python.exe', HELIX_CAMOUFOX_IDLE_S: '60' });
+    expect(set.camoufoxPython).toBe('C:/py/python.exe');
+    expect(set.camoufoxIdleSeconds).toBe(60);
+  });
+});
+
 describe('scrapeDefaultMaxAgeMs', () => {
   it('lets a scrape with no maxAge reuse a result up to 60 s old unless HELIX_SCRAPE_DEFAULT_MAX_AGE_MS says otherwise', () => {
     expect(loadConfig({ ...base }).scrapeDefaultMaxAgeMs).toBe(60_000);

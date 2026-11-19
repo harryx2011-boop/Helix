@@ -14,6 +14,7 @@ import { startSweeper } from './db/sweeper.js';
 import { FetchClient } from './fetch/client.js';
 import { ExtractClient } from './extract/client.js';
 import { BrowserPool } from './browser/pool.js';
+import { registerCamoufox } from './browser/camoufox.js';
 import { SessionRegistry } from './browser/sessions.js';
 import { registerHealth } from './routes/health.js';
 import { registerScrape } from './routes/scrape.js';
@@ -140,6 +141,14 @@ const browserPool = new BrowserPool({
   ...(config.remoteCdpUrl ? { remoteCdpUrl: config.remoteCdpUrl } : {}),
   logger: app.log,
 });
+
+const camoufoxReady = registerCamoufox({
+  cwd: process.cwd(),
+  python: config.camoufoxPython,
+  idleMs: config.camoufoxIdleSeconds * 1_000,
+  pool: browserPool,
+  log: app.log,
+}).catch(() => undefined);
 
 const sessions = new SessionRegistry({
   lease: (options) => browserPool.lease(options),
@@ -544,6 +553,7 @@ const shutdown = (reason: string): void => {
     await within(sessions.closeAll(), 2_000);
     await within(app.close(), 3_000);
     await closePool().catch(() => undefined);
+    await within(camoufoxReady.then((server) => server?.stop()), 3_000);
     await browserPool.close().catch(() => undefined);
     process.exit(0);
   })();

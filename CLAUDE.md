@@ -72,11 +72,13 @@ SemVer; currently **2.3.2** in the root `package.json` — the one source of tru
 
 UI work reads `DESIGN-SYSTEM.md` and `TOKENS.md` first; no raw colour, size or easing outside `TOKENS.md` (format: `~/.claude/reference/design-system-files.md`).
 
-## Cloud VM (Agent37)
+## Cloud VM (boat)
 
-Heavy work (installs, full test suites, lint, builds) runs in this project's Agent37 instance instead of on the PC. boat is retired (2026-11-18); plan `C:\devprojects\Aether\docs\plans\2026-11-18-agent37-migration.md`.
+Heavy work (installs, full test suites, lint, builds) runs in this project's boat.dev VM instead of on the PC. Harry, 2026-11-21: "work should be done in boat vms", "agent 37 vms are for composer's always on". This replaces the Agent37 section of 2026-11-18. Guide: `~/.claude/reference/boat-vms.md`; skill `aether-vm`.
 
-- Tools: the `C:\devprojects\agent37-mcp` CLI, `node C:/devprojects/agent37-mcp/src/cli.ts <action> --cwd C:\devprojects\Helix --json` (`status`, `ensure`, `run --command "..."`, `logs`, `sleep`, `usage`); a run longer than about 4 minutes uses `--background`, then `logs --job <id>`. The VM shell has `pnpm` but no `npx` (use `pnpm exec`).
-- Never send a secret, an env var or a `.env` file to the VM. Ask Harry before a new instance, a fork, a delete or a size change. Spend cap $20 per month.
+- Tools: `aether-vm.*` through `mcp__aether__call_tool` (`status`, `ensure`, `run`, `logs`, `sync`, `stop`, `cost`), or the `boat` CLI.
+- **Never use Agent37 for this repo.** Agent37 is only for Composer's always-on instance. If Harry names Agent37 for anything else, ask him which VM he means first.
+- Never send a secret, an env var or a `.env` file to the VM. Ask Harry before a new VM, a fork, a delete or a move to a smaller size.
 - A test that fails in the VM counts only after the same file fails on the PC. Walled-site scraping stays on the PC (home IP); the VM's address is a datacenter's.
-- **VM:** `helix` = `8miggdoak6`, `agent37-ubuntu`, type `vm`, 4 vCPU / 8 GB, auto-sleep 15 min, created 2026-11-18. Runs as root. Repo at `/home/node/helix/helix`: a GitHub clone plus a git bundle of unpushed commits (Mutagen sync expects the `node@` SSH user, which this template lacks). `npx` is not on its PATH: use `corepack pnpm exec`.
+- **VM:** `bx_77vgn9n6`, size `default`, 4 vCPU / 8 GB, created 2026-11-14, not synced yet. Prices and hours: `aether-vm.cost`.
+- The Agent37 instance `8miggdoak6` was deleted on 2026-11-21 on Harry's word ("create composer instance now and delete the rest"). It held a GitHub clone plus a git bundle of commits that were unpushed on 2026-11-18; anything that existed only there is gone, so check `git log` against the remote before assuming a commit is safe.

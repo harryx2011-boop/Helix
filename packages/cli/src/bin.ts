@@ -1,8 +1,9 @@
 #!/usr/bin/env node
+import { createRequire } from 'node:module';
 import { flagSet, flagValue, flagValues, parseArgs } from './args.js';
 import { DEFAULT_MCP_URL, DEFAULT_SITE_URL, runInit } from './init.js';
 
-const VERSION = '0.1.0';
+const VERSION = (createRequire(import.meta.url)('../package.json') as { version: string }).version;
 
 const HELP = `helix ${VERSION}
 
@@ -55,7 +56,7 @@ export async function main(argv: string[]): Promise<number> {
   }
 
   if (command !== 'init') {
-    console.error(`helix: unknown command "${command}". v0.1 ships \`init\` only; \`helix scrape\` and friends are deferred.`);
+    console.error(`helix: unknown command "${command}". Only \`init\` is available; \`helix scrape\` and friends are deferred.`);
     console.error(HELP);
     return 2;
   }

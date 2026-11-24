@@ -69,7 +69,7 @@ function contentFromResponse(statusCode: number, payload: string, shaped?: (body
 
 export async function registerMcp(app: FastifyInstance, deps: McpDeps = {}): Promise<void> {
   const prefix = deps.prefix ?? '/v1';
-  const version = deps.version ?? '0.1.0';
+  const version = deps.version ?? 'unknown';
   let spec = deps.spec;
   let tools: ToolDef[] | undefined;
 

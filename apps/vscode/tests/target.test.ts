@@ -29,20 +29,20 @@ describe('candidatePorts', () => {
 describe('findApi', () => {
   it('picks the desktop app when it answers', async () => {
     const fetch = healthOn({
-      7410: { status: 200, body: { status: 'ok', version: '2.3.2' } },
-      7400: { status: 200, body: { status: 'ok', version: '2.3.2' } },
+      7410: { status: 200, body: { status: 'ok', version: '1.0.0' } },
+      7400: { status: 200, body: { status: 'ok', version: '1.0.0' } },
     });
     const api = await findApi([7410, 7400], fetch);
-    expect(api).toEqual({ port: 7410, origin: 'http://127.0.0.1:7410', status: 'ok', version: '2.3.2' });
+    expect(api).toEqual({ port: 7410, origin: 'http://127.0.0.1:7410', status: 'ok', version: '1.0.0' });
   });
 
   it('falls back to the dev API when the desktop app is not running', async () => {
-    const fetch = healthOn({ 7400: { status: 200, body: { status: 'ok', version: '2.3.2' } } });
+    const fetch = healthOn({ 7400: { status: 200, body: { status: 'ok', version: '1.0.0' } } });
     expect((await findApi([7410, 7400], fetch))?.port).toBe(7400);
   });
 
   it('counts a degraded API (503) as running', async () => {
-    const fetch = healthOn({ 7410: { status: 503, body: { status: 'degraded', version: '2.3.2' } } });
+    const fetch = healthOn({ 7410: { status: 503, body: { status: 'degraded', version: '1.0.0' } } });
     expect(await findApi([7410], fetch)).toMatchObject({ port: 7410, status: 'degraded' });
   });
 
@@ -53,7 +53,7 @@ describe('findApi', () => {
   it('skips a port that answers something other than Helix', async () => {
     const fetch = healthOn({
       7410: { status: 404, body: {} },
-      7400: { status: 200, body: { status: 'ok', version: '2.3.2' } },
+      7400: { status: 200, body: { status: 'ok', version: '1.0.0' } },
     });
     expect((await findApi([7410, 7400], fetch))?.port).toBe(7400);
   });

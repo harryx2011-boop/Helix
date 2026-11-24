@@ -991,7 +991,7 @@ wheels = [
 
 [[package]]
 name = "helix-extract"
-version = "1.7.1"
+version = "1.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "anthropic" },

@@ -22,7 +22,7 @@ const { TooltipProvider } = await import('@/components/ui/tooltip');
 const connection = { baseUrl: 'http://127.0.0.1:9000', token: 't' };
 
 function installBridge(voice?: { connect: () => Promise<unknown> }) {
-  window.helixDesktop = { apiKey: 'k', adminToken: 'a', version: '2.1.0', platform: 'win32', ...(voice ? { voice } : {}) };
+  window.helixDesktop = { apiKey: 'k', adminToken: 'a', version: '1.0.0', platform: 'win32', ...(voice ? { voice } : {}) };
 }
 
 function renderButton(props: Partial<React.ComponentProps<typeof DictationButton>> = {}) {

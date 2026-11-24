@@ -39,3 +39,16 @@ describe('main exit codes', () => {
     }
   });
 });
+
+describe('--version', () => {
+  it('prints the version in package.json', async () => {
+    const { default: pkg } = await import('../package.json');
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      expect(await main(['--version'])).toBe(0);
+      expect(log).toHaveBeenCalledWith(pkg.version);
+    } finally {
+      log.mockRestore();
+    }
+  });
+});

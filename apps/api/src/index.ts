@@ -483,7 +483,7 @@ await registerSettings(app, {
   publicUrl: config.publicUrl,
 });
 
-await registerMcp(app, { prefix: '/v1', tickets, only: config.mcpTools });
+await registerMcp(app, { prefix: '/v1', tickets, only: config.mcpTools, version: API_VERSION });
 if (config.staticDir) await registerStatic(app, { dir: config.staticDir });
 
 const start = async (): Promise<void> => {

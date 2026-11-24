@@ -20,13 +20,13 @@ describe('localFetch', () => {
   it('returns status, ok, headers and a parsed JSON body', async () => {
     const origin = await serve((_req, res) => {
       res.writeHead(503, { 'content-type': 'application/json' });
-      res.end('{"status":"degraded","version":"2.3.2"}');
+      res.end('{"status":"degraded","version":"1.0.0"}');
     });
     const response = await localFetch(`${origin}/v1/health`);
     expect(response.status).toBe(503);
     expect(response.ok).toBe(false);
     expect(response.headers.get('Content-Type')).toBe('application/json');
-    expect(await response.json()).toEqual({ status: 'degraded', version: '2.3.2' });
+    expect(await response.json()).toEqual({ status: 'degraded', version: '1.0.0' });
   });
 
   it('sends the method and headers it is given', async () => {

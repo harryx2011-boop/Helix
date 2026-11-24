@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Braces } from 'lucide-react';
+import { Braces } from 'lucide-react';
 import { ENDPOINTS } from '@/lib/catalog';
 import { FrameBand } from './section-frame';
 import { AsciiNoise } from '@/components/shared/ascii-fields';
@@ -232,7 +232,6 @@ export function Capabilities() {
             className="group flex w-fit shrink-0 items-center gap-1.5 pb-1 font-mono text-[13px] font-medium text-violet transition-colors duration-150 ease-out hover:text-violet-hover"
           >
             {def.name} docs
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5" aria-hidden />
           </Link>
         </div>
 

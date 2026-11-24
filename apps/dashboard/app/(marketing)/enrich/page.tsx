@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowRight, Quote, CircleSlash, ShieldCheck, Layers } from 'lucide-react';
+import { Quote, CircleSlash, ShieldCheck, Layers } from 'lucide-react';
 import { PillButton } from '@/components/shared/pill-button';
 import { CodePanel } from '@/components/shared/code-panel';
 import { AnimatedCode } from '@/components/shared/animated-code';
@@ -94,14 +94,14 @@ const MOCK = `$ curl -X POST localhost:7400/v1/enrich \\
 }`;
 
 const FEATURES = [
-  { icon: Quote, lead: 'Every value cites the passage that states it.', body: 'The model must quote its source; the quote is checked against the fetched page and the value against the quote. A claim that fails either check is null, not a guess.', evidence: 'fields by outcome · sample run', meters: [
+  { icon: Quote, lead: 'Every value cites the passage that states it.', body: 'The model must quote its source; the quote is checked against the fetched page and the value against the quote. A claim that fails either check is null, not a guess.', evidence: 'fields by outcome, sample run', meters: [
     { label: 'grounded', value: 71, accent: true },
     { label: 'not_stated', value: 22 },
     { label: 'rejected', value: 7 },
   ] },
-  { icon: CircleSlash, lead: 'A closed set you can branch on.', body: 'not_stated, no_citation, value_not_in_citation, model_unavailable and five more. No field is ever invented to fill a column.', evidence: '"value": null · "reason": "not_stated"' },
-  { icon: Layers, lead: 'Meta tags and JSON-LD before a model.', body: 'A value a page states in its metadata is read directly and costs no tokens. Only what structure cannot answer goes to the model.', evidence: '"phase": "metadata" · "confidence": "high"' },
-  { icon: ShieldCheck, lead: 'Parked domains and placeholder pages are rejected.', body: 'Every candidate passes guardrails before it can be evidence. Each rejection is listed in sources.rejected with the rule that discarded it.', evidence: 'candidate pages · sample run', meterSize: 'thin' as const, meters: [
+  { icon: CircleSlash, lead: 'A closed set you can branch on.', body: 'not_stated, no_citation, value_not_in_citation, model_unavailable and five more. No field is ever invented to fill a column.', evidence: '"value": null, "reason": "not_stated"' },
+  { icon: Layers, lead: 'Meta tags and JSON-LD before a model.', body: 'A value a page states in its metadata is read directly and costs no tokens. Only what structure cannot answer goes to the model.', evidence: '"phase": "metadata", "confidence": "high"' },
+  { icon: ShieldCheck, lead: 'Parked domains and placeholder pages are rejected.', body: 'Every candidate passes guardrails before it can be evidence. Each rejection is listed in sources.rejected with the rule that discarded it.', evidence: 'candidate pages, sample run', meterSize: 'thin' as const, meters: [
     { label: 'used', value: 60, accent: true },
     { label: 'blocklisted', value: 20 },
     { label: 'below floor', value: 13 },
@@ -127,7 +127,7 @@ export default function EnrichPage() {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <PillButton href="/download" variant="primary">
-              Get the app <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              Get the app
             </PillButton>
             <PillButton href="/docs/api-reference" variant="secondary">
               Read the docs

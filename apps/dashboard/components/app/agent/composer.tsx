@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { ArrowUp, Link2, Loader2, Sparkles } from '@/components/icons/lucide';
+import { ArrowUp, Link2, Loader2 } from '@/components/icons/lucide';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { DictationButton, joinDictation, type DictationCaption } from './dictation-button';
 import { UrlList } from './url-list';
@@ -59,7 +59,6 @@ export function Composer({
   return (
     <div className={cn('flex flex-col gap-3', className)}>
       <div className="flex max-w-[720px] items-end gap-2 rounded-[26px] border border-border bg-card py-2 pl-4 pr-2">
-        <Sparkles aria-hidden className="mb-[9px] h-[18px] w-[18px] shrink-0 text-primary" />
         <textarea
           ref={textareaRef}
           value={value}

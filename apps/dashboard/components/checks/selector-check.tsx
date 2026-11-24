@@ -89,7 +89,7 @@ export function SelectorCheck() {
   return (
     <div className="flex flex-col gap-6">
       <p className="max-w-prose font-sans text-[15px] leading-relaxed text-m-ink/72">
-        Test a selector against a real page, then copy it straight into a scrape. The page is fetched once through{' '}
+        Test a selector against a fetched page, then copy it straight into a scrape. The page is fetched once through{' '}
         <code className="font-mono text-[13px]">/scrape</code> — a browser cannot read another site directly — and every
         keystroke after that re-matches locally.
       </p>

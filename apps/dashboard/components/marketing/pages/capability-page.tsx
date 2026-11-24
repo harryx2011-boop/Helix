@@ -1,5 +1,4 @@
 import type { LucideIcon } from 'lucide-react';
-import { ArrowRight } from 'lucide-react';
 import { PillButton } from '@/components/shared/pill-button';
 import { CodePanel } from '@/components/shared/code-panel';
 import { AnimatedCode, type AnimatedCodeMode } from '@/components/shared/animated-code';
@@ -97,11 +96,11 @@ export function CapabilityPage({ endpoint, h1, subhead, mock, features, request,
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           {isComing || def.runnable ? (
             <PillButton href="/download" variant="primary">
-              Get the app <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              Get the app
             </PillButton>
           ) : (
             <PillButton href={`/docs/${def.id}`} variant="primary">
-              Read the docs <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              Read the docs
             </PillButton>
           )}
           {def.runnable && (

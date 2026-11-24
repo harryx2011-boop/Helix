@@ -60,14 +60,14 @@ export default function ScreenshotPage() {
 │  │        │ │        │       │
 │  └────────┘ └────────┘       │
 └──────────────────────────────┘
-  png · 1440×5120 · 403 KB`,
+  png, 1440×5120, 403 KB`,
       }}
       features={[
         {
           icon: Monitor,
           lead: 'Full page, viewport or element.',
           body: 'Capture everything below the fold, just what fits, or the one component you actually needed.',
-          evidence: 'captures by scope · sample instance',
+          evidence: 'captures by scope, sample instance',
           meters: [
             { label: 'full page', value: 64, accent: true },
             { label: 'viewport', value: 24 },
@@ -78,19 +78,19 @@ export default function ScreenshotPage() {
           icon: Crop,
           lead: 'PNG, JPEG, WebP or PDF.',
           body: 'Pick the format and quality at request time; a full-page capture becomes a paginated PDF with one flag.',
-          evidence: '"format": "webp" · "quality": 82',
+          evidence: '"format": "webp", "quality": 82',
         },
         {
           icon: MoonStar,
           lead: 'Banners and ads removed.',
           body: 'Ad and consent-dialog blocking, dark-mode emulation, and a transparent background when you want one.',
-          evidence: '"blockAds": true · "darkMode": true',
+          evidence: '"blockAds": true, "darkMode": true',
         },
         {
           icon: Timer,
           lead: 'Waits for the page to stop moving.',
           body: 'Hold for a delay, a selector or network idle, so animations and lazy images are done before the shutter.',
-          evidence: '"waitFor": 500 · time to settle',
+          evidence: '"waitFor": 500, time to settle',
           meterSize: 'thin',
           meters: [
             { label: 'settled', value: 91, accent: true },

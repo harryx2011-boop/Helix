@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowRight, Braces, RefreshCw, Link, KeyRound } from 'lucide-react';
+import { Braces, RefreshCw, Link, KeyRound } from 'lucide-react';
 import { PillButton } from '@/components/shared/pill-button';
 import { CodePanel } from '@/components/shared/code-panel';
 import { AnimatedCode } from '@/components/shared/animated-code';
@@ -77,14 +77,14 @@ const MOCK = `> Every pricing plan on the page, with its name,
 → paste into jsonOptions.schema on /scrape`;
 
 const FEATURES = [
-  { icon: Braces, lead: 'A sentence in, a JSON Schema out.', body: 'The result drops straight into jsonOptions.schema on /scrape or /parse, or scrapeOptions.schema on /search.', evidence: 'outcomes · sample instance', meters: [
+  { icon: Braces, lead: 'A sentence in, a JSON Schema out.', body: 'The result drops straight into jsonOptions.schema on /scrape or /parse, or scrapeOptions.schema on /search.', evidence: 'outcomes, sample instance', meters: [
     { label: 'schema returned', value: 92, accent: true },
     { label: 'service_unavailable', value: 6 },
     { label: 'timeout', value: 2 },
   ] },
-  { icon: RefreshCw, lead: 'Send the last schema back with a change.', body: 'hint carries the previous schema; instruction says what to add or drop. The rest stays as it was.', evidence: '"hint": { … } · "instruction": "Also capture …"' },
-  { icon: Link, lead: 'Example URLs shape the fields.', body: 'Up to ten urls tell the model what the schema will run against. None of them is fetched by this call.', evidence: '"urls": [ … ] · not fetched' },
-  { icon: KeyRound, lead: 'Runs on the provider key you stored.', body: 'Anthropic, OpenAI, OpenRouter, Google, Ollama, vLLM or an OpenAI-compatible endpoint. Naming one is how a local runtime is reached.', evidence: 'tokens per design · sample instance', meterSize: 'thin' as const, meters: [
+  { icon: RefreshCw, lead: 'Send the last schema back with a change.', body: 'hint carries the previous schema; instruction says what to add or drop. The rest stays as it was.', evidence: '"hint": { … }, "instruction": "Also capture …"' },
+  { icon: Link, lead: 'Example URLs shape the fields.', body: 'Up to ten urls tell the model what the schema will run against. None of them is fetched by this call.', evidence: '"urls": [ … ], not fetched' },
+  { icon: KeyRound, lead: 'Runs on the provider key you stored.', body: 'Anthropic, OpenAI, OpenRouter, Google, Ollama, vLLM or an OpenAI-compatible endpoint. Naming one is how a local runtime is reached.', evidence: 'tokens per design, sample instance', meterSize: 'thin' as const, meters: [
     { label: 'input', value: 81, accent: true, display: '412' },
     { label: 'output', value: 19, display: '96' },
   ] },
@@ -108,7 +108,7 @@ export default function AgentPage() {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <PillButton href="/download" variant="primary">
-              Get the app <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              Get the app
             </PillButton>
             <PillButton href="/docs/api-reference" variant="secondary">
               Read the docs

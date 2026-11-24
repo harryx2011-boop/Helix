@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowRight, Layers, ListChecks, Webhook, Gauge } from 'lucide-react';
+import { Layers, ListChecks, Webhook, Gauge } from 'lucide-react';
 import { PillButton } from '@/components/shared/pill-button';
 import { CodePanel } from '@/components/shared/code-panel';
 import { AnimatedCode } from '@/components/shared/animated-code';
@@ -73,13 +73,13 @@ $ curl localhost:7400/v1/batch/scrape/0d9f7c1e-…
 { "status": "completed", "total": 3, "completed": 3, "failed": 0, "data": [ … ] }`;
 
 const FEATURES = [
-  { icon: Layers, lead: 'A crawl whose frontier you wrote.', body: 'Nothing is followed and no sitemap is read. The list may span hosts; duplicates are dropped before the job exists.', evidence: 'maxDepth: 0 · allowExternal: true' },
-  { icon: ListChecks, lead: 'One bad URL does not fail the batch.', body: 'Each item carries its own result; the job reports completed and failed counts alongside them.', evidence: 'outcomes · sample batch', meters: [
+  { icon: Layers, lead: 'A crawl whose frontier you wrote.', body: 'Nothing is followed and no sitemap is read. The list may span hosts; duplicates are dropped before the job exists.', evidence: 'maxDepth: 0, allowExternal: true' },
+  { icon: ListChecks, lead: 'One bad URL does not fail the batch.', body: 'Each item carries its own result; the job reports completed and failed counts alongside them.', evidence: 'outcomes, sample batch', meters: [
     { label: 'completed', value: 96, accent: true },
     { label: 'failed', value: 4 },
   ] },
   { icon: Webhook, lead: 'A job id in the 202, events if you want them.', body: 'Set webhook to receive started, page, completed and failed instead of polling. DELETE cancels and keeps finished results.', evidence: '"url": "/v1/batch/scrape/{jobId}"' },
-  { icon: Gauge, lead: 'Per-host politeness and robots.txt apply.', body: 'maxConcurrency caps each host, delay spaces requests, and adaptive politeness backs off on 429s. Same worker, same rules.', evidence: 'per-host concurrency · sample batch', meterSize: 'thin' as const, meters: [
+  { icon: Gauge, lead: 'Per-host politeness and robots.txt apply.', body: 'maxConcurrency caps each host, delay spaces requests, and adaptive politeness backs off on 429s. Same worker, same rules.', evidence: 'per-host concurrency, sample batch', meterSize: 'thin' as const, meters: [
     { label: 'example.com', value: 75, display: '3 / 4' },
     { label: 'other.example', value: 25, display: '1 / 4' },
     { label: 'backed off', value: 0, display: '0' },
@@ -104,7 +104,7 @@ export default function BatchPage() {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <PillButton href="/download" variant="primary">
-              Get the app <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              Get the app
             </PillButton>
             <PillButton href="/docs/api-reference" variant="secondary">
               Read the docs

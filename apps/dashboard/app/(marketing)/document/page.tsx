@@ -73,7 +73,7 @@ export default function DocumentPage() {
           icon: FileStack,
           lead: 'Every operation, one shape.',
           body: 'Parse, metadata and assess take the same file input and return the same envelope.',
-          evidence: 'operations by share · sample instance',
+          evidence: 'operations by share, sample instance',
           meters: [
             { label: 'parse', value: 77, accent: true },
             { label: 'metadata', value: 15 },
@@ -84,7 +84,7 @@ export default function DocumentPage() {
           icon: ScanEye,
           lead: 'OCR only when needed.',
           body: 'Assess reads the text layer first, so scanned pages route to OCR and the rest skip it.',
-          evidence: '"ocr": "auto"  ·  "ocrUsed": false',
+          evidence: '"ocr": "auto", "ocrUsed": false',
         },
         {
           icon: Table2,
@@ -96,7 +96,7 @@ export default function DocumentPage() {
           icon: Fingerprint,
           lead: 'Cached by content hash.',
           body: 'The same file from two mirrors is read once, whichever operation asks for it.',
-          evidence: '"fromCache": true · hit rate',
+          evidence: '"fromCache": true, hit rate',
           meterSize: 'thin',
           meters: [
             { label: 'cache hit', value: 62, accent: true },

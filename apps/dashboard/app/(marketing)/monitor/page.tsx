@@ -36,7 +36,7 @@ export default function MonitorPage() {
       subhead="Scheduled re-reads with inline diffs. Unchanged pages cost nothing and trigger nothing."
       mock={{
         chrome: 'terminal',
-        label: 'GET /v1/monitor/f2a1c6e0/history · line diff',
+        label: 'GET /v1/monitor/f2a1c6e0/history, line diff',
         code: `  ## Standard
 - $29/month, billed annually.
 + $34/month, billed annually.
@@ -45,7 +45,7 @@ export default function MonitorPage() {
   $79/month. Includes priority support.`,
       }}
       features={[
-        { icon: BellRing, lead: 'No snapshot, no webhook.', body: 'A check with no change just records that it looked.', evidence: '"stats": { "checks": 12, "changes": 0 } · outcomes', meters: [
+        { icon: BellRing, lead: 'No snapshot, no webhook.', body: 'A check with no change just records that it looked.', evidence: '"stats": { "checks": 12, "changes": 0 }, outcomes', meters: [
           { label: 'unchanged', value: 92, accent: true },
           { label: 'changed', value: 8 },
         ] },

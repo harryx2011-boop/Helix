@@ -5,7 +5,6 @@ import { FileStack, Braces, Check, Navigation, MousePointerClick, TextCursorInpu
 import { cn } from '@/lib/utils';
 import { FrameBand } from './section-frame';
 import { CodePanel } from '@/components/shared/code-panel';
-import { IconTile } from './icon-tile';
 import { CodeRain, mulberry32, useReducedMotion } from '@/components/shared/ambient';
 import { AnimatedCode, type Token } from '@/components/shared/animated-code';
 
@@ -395,11 +394,7 @@ export function HardParts() {
 
         <div data-reveal-group className="mt-10 grid grid-cols-1 overflow-hidden rounded-panel border border-m-border-muted bg-m-surface sm:grid-cols-2 lg:grid-cols-3">
           <div data-reveal-item className="min-w-0 border-b border-m-border-muted p-6 sm:border-r sm:p-8 lg:border-b-0">
-            <p className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-wide text-m-ink/48">
-              <IconTile icon={FileStack} size="sm" />
-              Docs to data
-            </p>
-            <p className="mt-3 text-[15px] leading-relaxed">
+            <p className="text-[15px] leading-relaxed">
               <span className="font-medium text-m-ink">Document parsing.</span>{' '}
               <span className="text-m-ink/64">PDF, DOCX, PPTX and XLSX come back as markdown, tables intact.</span>
             </p>
@@ -407,11 +402,7 @@ export function HardParts() {
           </div>
 
           <div data-reveal-item className="min-w-0 border-b border-m-border-muted p-6 sm:p-8 lg:border-b-0 lg:border-r">
-            <p className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-wide text-m-ink/48">
-              <IconTile icon={Braces} size="sm" />
-              Structured out
-            </p>
-            <p className="mt-3 text-[15px] leading-relaxed">
+            <p className="text-[15px] leading-relaxed">
               <span className="font-medium text-m-ink">JSON extraction.</span>{' '}
               <span className="text-m-ink/64">Send a schema or a prompt; your own model fills it from the page.</span>
             </p>
@@ -419,11 +410,7 @@ export function HardParts() {
           </div>
 
           <div data-reveal-item className="min-w-0 p-6 sm:col-span-2 sm:p-8 lg:col-span-1">
-            <p className="flex items-center gap-2 font-mono text-[12px] uppercase tracking-wide text-m-ink/48">
-              <IconTile icon={MousePointerClick} size="sm" />
-              Needs a browser
-            </p>
-            <p className="mt-3 text-[15px] leading-relaxed">
+            <p className="text-[15px] leading-relaxed">
               <span className="font-medium text-m-ink">Browser actions.</span>{' '}
               <span className="text-m-ink/64">Click, type, scroll, wait, press and extract on any page, in one request.</span>
             </p>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Server, Terminal, Puzzle, type LucideIcon } from '@/components/icons/lucide';
+import { BookOpen, Server, Terminal, Puzzle, type LucideIcon } from '@/components/icons/lucide';
 import { HeroField } from '@/components/marketing/hero-field';
 import { docsEndpointList, agentSurfaceDocs } from '@/lib/docs-content';
 import { MCP_URL, SITE_URL } from '@/lib/mode';
@@ -91,7 +91,7 @@ function DocLink({
       <h3 className="mt-3 text-[16px] font-medium leading-tight text-m-ink">{title}</h3>
       <p className="mt-1.5 flex-1 text-[14px] leading-relaxed text-m-ink/72">{body}</p>
       <span className="mt-3 inline-flex items-center gap-1 text-[13px] text-violet opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100">
-        Read more <ArrowRight className="h-3 w-3" aria-hidden />
+        Read more
       </span>
     </Link>
   );

@@ -24,7 +24,7 @@ export function AppShell({
           <TopBar onOpenMobileNav={() => setMobileOpen(true)} />
           <main className="relative isolate flex-1 overflow-y-auto overflow-x-hidden [container-type:size]">
             <div aria-hidden="true" className="pointer-events-none sticky top-0 z-[-1] h-0">
-              <AppGrid className="h-[100cqh]" sparkles={3} density={12} clusters={[{ col: 1, row: 2, size: 3 }, { col: 9, row: 5, size: 4 }]} />
+              <AppGrid className="h-[100cqh]" density={12} clusters={[{ col: 1, row: 2, size: 3 }, { col: 9, row: 5, size: 4 }]} />
             </div>
             {children}
           </main>

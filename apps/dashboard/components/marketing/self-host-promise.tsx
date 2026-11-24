@@ -28,7 +28,7 @@ const CLAIMS: Claim[] = [
     icon: PackageCheck,
     lead: 'Every tier included.',
     body: 'Stealth, TLS identity and headless Chromium ship in the self-host build, not a cloud-only add-on.',
-    evidence: '"tier": "lightpanda"  ·  200  ·  24ms',
+    evidence: '"tier": "lightpanda", 200, 24ms',
   },
   {
     id: 'keys',

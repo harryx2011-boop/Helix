@@ -43,7 +43,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
       { label: 'API Reference', href: '/docs/api-reference' },
       { label: 'Self-Host Guide', href: '/self-host' },
       { label: 'SDKs', href: '/docs/sdks' },
-      { label: 'MCP · CLI · Skills', href: '/docs/agents' },
+      { label: 'MCP, CLI and Skills', href: '/docs/agents' },
     ],
   },
   {
@@ -83,7 +83,7 @@ export function Footer() {
               A frontier utility hub you run yourself.
             </p>
             <p className="mt-3 font-mono text-[12px] text-m-ink/64">
-              Apache-2.0 · self-hosted · bring your own keys
+              Apache-2.0, self-hosted, bring your own keys
             </p>
             <div className="mt-8 hidden min-w-0 overflow-hidden sm:block">
               <AsciiHelix orientation="horizontal" cols={44} rows={9} pitch={20} seed={21} />
@@ -118,16 +118,14 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col items-start justify-between gap-3 border-t border-m-border-faint px-6 py-5 sm:flex-row sm:items-center">
-          <p className="font-mono text-[12px] text-m-ink/64">
-            Helix ·{' '}
+          <p className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[12px] text-m-ink/64">
+            Helix
             <Link href="/privacy" className="transition-colors duration-150 ease-out hover:text-m-ink">
               Privacy
-            </Link>{' '}
-            ·{' '}
+            </Link>
             <Link href="/terms" className="transition-colors duration-150 ease-out hover:text-m-ink">
               Terms
-            </Link>{' '}
-            ·{' '}
+            </Link>
             <a
               href="mailto:harryx2011@gmail.com"
               className="transition-colors duration-150 ease-out hover:text-m-ink"

@@ -1,26 +1,27 @@
 'use client';
 
-import * as React from 'react';
-import { Check, Copy } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
+import { CopyGlyph } from '@/components/shared/copy-glyph';
+import { useCopy } from '@/lib/use-copy';
 import { MCP_URL, SITE_URL } from '@/lib/mode';
 import { CONNECT_CLIENTS, cliInitCommand, mcpSnippet, type ConnectClient } from '@/lib/connect';
 
 function CopyButton({ text, label }: { text: string; label: string }) {
-  const [copied, setCopied] = React.useState(false);
-  const onCopy = React.useCallback(() => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    });
-  }, [text]);
+  const { state, copy } = useCopy();
 
   return (
-    <Button variant="ghost" size="sm" onClick={onCopy} className="gap-1.5 font-mono text-xs" aria-label={`Copy ${label}`}>
-      {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-      {copied ? 'Copied' : 'Copy'}
+    <Button
+      variant="ghost"
+      size="sm"
+      onClick={() => void copy(text)}
+      className="gap-1.5 font-mono text-xs transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97]"
+      aria-label={`Copy ${label}`}
+      title={`Copy ${label}`}
+    >
+      <CopyGlyph state={state} className="h-3.5 w-3.5" />
+      {state === 'failed' ? 'Copy failed' : state === 'copied' ? 'Copied' : 'Copy'}
     </Button>
   );
 }

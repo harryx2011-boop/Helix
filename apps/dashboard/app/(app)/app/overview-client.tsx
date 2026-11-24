@@ -10,7 +10,9 @@ import { PageFrame, FrameRow, FrameHeading, FrameCells, FrameTag } from '@/compo
 import { CharChart } from '@/components/app/char-chart';
 import { ConnectSheet } from '@/components/app/connect-sheet';
 import { HOSTED, MCP_URL, SITE_URL } from '@/lib/mode';
-import { claudeMcpAddCommand, cliInitCommand } from '@/lib/connect';
+import { cliInitCommand } from '@/lib/connect';
+import { CopyGlyph } from '@/components/shared/copy-glyph';
+import { useCopy } from '@/lib/use-copy';
 import { endpointById, PRODUCTS } from '@/lib/catalog';
 import { AsciiFluid } from '@/components/shared/ascii-fluid';
 import { AsciiNoise, AsciiOrbit } from '@/components/shared/ascii-fields';
@@ -174,7 +176,7 @@ interface IntegrationRow {
   label: string;
   description?: string;
   lines?: string[];
-  action: 'view' | 'copy';
+  action: 'view' | 'copy' | 'pick';
   href?: string;
   copyText?: string;
 }
@@ -183,17 +185,16 @@ function AgentIntegrations({ initialOpen }: { initialOpen: boolean }) {
   const { apiKey: sessionKey } = useAppSession();
   const apiKey = sessionKey ?? 'helix-YOUR_KEY';
   const [open, setOpen] = React.useState(initialOpen);
+  const { state: copyState, copy } = useCopy();
   const [copiedRow, setCopiedRow] = React.useState<string | null>(null);
 
   const cliCmd = cliInitCommand({ apiKey, mcpUrl: MCP_URL, siteUrl: SITE_URL });
-  const mcpLines = claudeMcpAddCommand({ apiKey, mcpUrl: MCP_URL });
 
   const copyRow = (id: string, text: string) => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopiedRow(id);
-      setTimeout(() => setCopiedRow(null), 1500);
-    });
+    setCopiedRow(id);
+    void copy(text);
   };
+  const rowState = (id: string) => (copiedRow === id ? copyState : 'idle');
 
   const rows: IntegrationRow[] = [
     { id: 'skill', label: 'SKILL.md', description: "Paste into your AI agent's context", action: 'view', href: '/agent-onboarding/SKILL.md' },
@@ -232,10 +233,15 @@ function AgentIntegrations({ initialOpen }: { initialOpen: boolean }) {
                     View
                   </a>
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => row.href && copyRow(row.id, row.href)}>
-                  {copiedRow === row.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                <Button variant="ghost" size="sm" aria-label="Copy SKILL.md link" title="Copy SKILL.md link" onClick={() => row.href && copyRow(row.id, row.href)}>
+                  <CopyGlyph state={rowState(row.id)} className="h-3.5 w-3.5" />
                 </Button>
               </div>
+            ) : row.action === 'pick' ? (
+              <Button variant="ghost" size="sm" className="shrink-0 gap-1.5 font-mono text-xs" onClick={() => setOpen(true)}>
+                <Plug className="h-3.5 w-3.5" aria-hidden />
+                Pick a client
+              </Button>
             ) : (
               <Button
                 variant="ghost"
@@ -243,8 +249,8 @@ function AgentIntegrations({ initialOpen }: { initialOpen: boolean }) {
                 className="shrink-0 gap-1.5 font-mono text-xs"
                 onClick={() => row.copyText && copyRow(row.id, row.copyText)}
               >
-                {copiedRow === row.id ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                Copy
+                <CopyGlyph state={rowState(row.id)} className="h-3.5 w-3.5" />
+                {rowState(row.id) === 'failed' ? 'Copy failed' : rowState(row.id) === 'copied' ? 'Copied' : 'Copy'}
               </Button>
             )}
           </div>

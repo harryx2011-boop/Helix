@@ -1,7 +1,8 @@
 'use client';
 
 import * as React from 'react';
-import { Check, Copy } from '@/components/icons/lucide';
+import { COPY_LABEL, CopyGlyph } from '@/components/shared/copy-glyph';
+import { useCopy } from '@/lib/use-copy';
 import { cn } from '@/lib/utils';
 
 interface CodePanelProps {
@@ -11,20 +12,19 @@ interface CodePanelProps {
   children: React.ReactNode;
   className?: string;
   copyText?: string;
+  onCopied?: () => void;
   lines?: number;
 }
 
 const CodePanelToneContext = React.createContext(false);
 
-export function CodePanel({ chrome, label, tabs, children, className, copyText, lines }: CodePanelProps) {
-  const [copied, setCopied] = React.useState(false);
+export function CodePanel({ chrome, label, tabs, children, className, copyText, onCopied, lines }: CodePanelProps) {
+  const { state, copy } = useCopy();
   const isTerminal = chrome === 'terminal';
 
   async function handleCopy() {
     if (!copyText) return;
-    await navigator.clipboard.writeText(copyText);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
+    if (await copy(copyText)) onCopied?.();
   }
 
   return (
@@ -61,13 +61,14 @@ export function CodePanel({ chrome, label, tabs, children, className, copyText, 
           <button
             type="button"
             onClick={handleCopy}
-            aria-label="Copy code"
+            aria-label={COPY_LABEL[state]}
+            title={COPY_LABEL[state]}
             className={cn(
-              'ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-card transition-colors duration-150 ease-out',
+              'ml-auto flex h-7 w-7 shrink-0 items-center justify-center rounded-card transition-[color,background-color,transform] duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet/40',
               isTerminal ? 'text-muted-foreground hover:bg-white/[0.06] hover:text-foreground' : 'text-m-ink/40 hover:bg-m-ink/[0.039] hover:text-m-ink',
             )}
           >
-            {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+            <CopyGlyph state={state} className="h-3.5 w-3.5" />
           </button>
         )}
       </div>

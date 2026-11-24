@@ -6,13 +6,11 @@ State of record: `context.md`. Detail for each phase: the linked plan.
 
 ## Releases
 
-- 2.3.2 (tag `v2.3.2`): current version; `main` is 70 commits past it, unreleased.
-- 2.1.0: latest published installer (2026-09-26).
-- 2.0.0 (2026-09-26): Helix became a Windows desktop app (`DESKTOP-PLAN.md`).
+- 1.0.0: current version, unreleased; no installer is published for it.
 
 ## Phases
 
-Desktop plan (`DESKTOP-PLAN.md`): Phases 0-7 are DONE. Exit test: installer 2.1.0 launches and `helix_health` answers.
+Desktop plan (`DESKTOP-PLAN.md`): Phases 0-7 are DONE. Exit test: the installer launches and `helix_health` answers.
 
 Suite plan (`2026-10-05-suite-plan.md`):
 

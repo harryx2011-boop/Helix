@@ -2,7 +2,7 @@
 
 **A frontier utility hub.** Self-hostable and bring-your-own-key. Turn web pages and documents into clean, structured, LLM-ready data — using your own models, your own proxies, your own storage.
 
-> Status: v2.3.2. The API, the dashboard and the local browser app for Windows are built. [ARCHITECTURE.md](ARCHITECTURE.md) and [openapi.yaml](openapi.yaml) are the design they follow.
+> Status: version 1.0.0. The API, the dashboard and the local browser app for Windows are built. [ARCHITECTURE.md](ARCHITECTURE.md) and [openapi.yaml](openapi.yaml) are the design they follow.
 
 ---
 

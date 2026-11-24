@@ -1,6 +1,6 @@
 # @helix/cli
 
-Connects an agent harness to a Helix instance. v0.1 is a connector only: it writes MCP configuration and your SKILL.md, and nothing else. `helix scrape <url>` and friends are deferred.
+Connects an agent harness to a Helix instance. It is a connector only: it writes MCP configuration and your SKILL.md, and nothing else. `helix scrape <url>` and friends are deferred.
 
 ```
 npx -y @helix/cli@latest init --all -k helix-…

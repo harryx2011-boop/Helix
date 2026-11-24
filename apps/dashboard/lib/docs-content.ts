@@ -199,7 +199,7 @@ export function agentSurfaceDocs(opts: { mcpUrl: string; siteUrl: string }): Rec
       sections: [
         {
           title: 'Install',
-          body: '`@helix/cli` is a connector: it detects installed agent harnesses and writes their MCP config plus your SKILL.md. v0.1 ships `init` only; `helix scrape` and friends are deferred. The package is not on npm yet; until it is, build it from a checkout with `pnpm --filter @helix/cli build` and run `node packages/cli/dist/bin.js` in place of `npx -y @helix/cli@latest`.',
+          body: '`@helix/cli` is a connector: it detects installed agent harnesses and writes their MCP config plus your SKILL.md. Only `init` is available; `helix scrape` and friends are deferred. The package is not on npm yet; until it is, build it from a checkout with `pnpm --filter @helix/cli build` and run `node packages/cli/dist/bin.js` in place of `npx -y @helix/cli@latest`.',
           code: { label: 'terminal', text: CLI_COMMAND },
         },
         {

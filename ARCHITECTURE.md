@@ -167,7 +167,7 @@ Two lessons from the research are baked in. **Retrieval-then-extract**: relevanc
 
 Semantic chunking with stable anchors, so a citation can deep-link to the passage that produced it and survive a re-crawl. Embeddings default to a local sentence-transformers model so the feature works with no keys and no cost; BYOK swaps in OpenAI, Voyage or Cohere.
 
-Sinks: Qdrant and pgvector in v0.1, behind an adapter interface. Content-hash dedup with deterministic UUID v5 point IDs derived from the URL means a re-crawl updates in place instead of duplicating vectors — the mechanism from Firecrawl's unmerged community PR #3396, shipped as a first-class, vector-store-agnostic feature.
+Sinks: Qdrant and pgvector at first, behind an adapter interface. Content-hash dedup with deterministic UUID v5 point IDs derived from the URL means a re-crawl updates in place instead of duplicating vectors — the mechanism from Firecrawl's unmerged community PR #3396, shipped as a first-class, vector-store-agnostic feature.
 
 ---
 
@@ -260,7 +260,7 @@ Monorepo, pnpm workspaces for the TS side, each non-TS service self-contained wi
 
 ## 12. Build order
 
-v0.1 is large — six endpoint families, three runtimes, a stealth layer and monitors. These milestones are sequenced by real dependency, so the tail can be cut without stranding half-built work.
+The first release is large: six endpoint families, three runtimes, a stealth layer and monitors. These milestones are sequenced by real dependency, so the tail can be cut without stranding half-built work.
 
 | # | Milestone | Contains |
 |---|---|---|

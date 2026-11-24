@@ -5,7 +5,6 @@ import { PillButton } from '@/components/shared/pill-button';
 import { HeroField } from '@/components/marketing/hero-field';
 import { GithubMark } from '@/components/marketing/github-mark';
 import { CodePanel } from '@/components/shared/code-panel';
-import { RELEASES_URL } from '@/lib/latest-release';
 
 export const metadata: Metadata = {
   title: 'Run it locally',
@@ -49,11 +48,8 @@ export default function DownloadPage() {
               <GithubMark className="h-4 w-4" />
               Get the source
             </PillButton>
-            <PillButton href={RELEASES_URL} variant="secondary">
-              Older Windows installers
-            </PillButton>
           </div>
-          <p className="mt-4 text-[14px] text-m-ink/72">Windows 10 and 11, 64-bit. The last installer was version 2.3.2.</p>
+          <p className="mt-4 text-[14px] text-m-ink/72">Windows 10 and 11, 64-bit.</p>
         </section>
       </div>
 

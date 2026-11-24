@@ -1,6 +1,6 @@
 # To Do
 
-Open work at 2.3.2 (audited 2026-10-10). Harry's five suite goals (anti-bot, `helix_image_sheet`,
+Open work (audited 2026-10-10). Harry's five suite goals (anti-bot, `helix_image_sheet`,
 `helix_data_miner`, the VS Code extension with monitor summaries, Composio sources) are tracked in
 `docs/plans/2026-10-05-suite-plan.md` and the Helix entry of `~/.claude/BACKLOG.md`. Detail lives in `context.md`.
 

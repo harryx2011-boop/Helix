@@ -1,6 +1,6 @@
 # Milestones
 
-v0.1 is large: six endpoint families, three runtimes, a stealth layer and monitors. These are sequenced by real dependency, so the tail can be cut without stranding half-built work.
+The first release is large: six endpoint families, three runtimes, a stealth layer and monitors. These are sequenced by real dependency, so the tail can be cut without stranding half-built work.
 
 Legend: ☐ not started · ◐ in progress · ☑ done
 
@@ -13,7 +13,7 @@ The shape of the thing, with nothing working yet.
 - ☑ Monorepo layout, pnpm workspace
 - ☑ `docker compose` with health-gated startup (no boot race)
 - ☑ Postgres schema: keys, jobs, tasks, documents, failures, crawl state, monitors, webhooks, chunks
-- ☑ OpenAPI spec covering every v0.1 endpoint
+- ☑ OpenAPI spec covering every first-release endpoint
 - ☑ CI: typecheck, clippy, ruff, spec lint, and a compose boot test
 - ☑ Block-detection classifier + tests
 - ☑ Fail-open rate limiter + tests
@@ -223,7 +223,7 @@ Last, because the hard part is not the loop — it is calibration and knowing wh
 
 ---
 
-## Deliberately out of scope for v0.1
+## Deliberately out of scope for the first release
 
 - Hosted accounts and stored history — Supabase was removed 2026-08-29; Clerk
   gates `/app` and every screen reads from the operator's own instance

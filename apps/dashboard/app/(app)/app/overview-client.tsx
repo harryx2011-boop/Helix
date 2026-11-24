@@ -199,7 +199,7 @@ function AgentIntegrations({ initialOpen }: { initialOpen: boolean }) {
   const rows: IntegrationRow[] = [
     { id: 'skill', label: 'SKILL.md', description: "Paste into your AI agent's context", action: 'view', href: '/agent-onboarding/SKILL.md' },
     { id: 'cli', label: 'CLI', lines: [cliCmd], action: 'copy', copyText: cliCmd },
-    { id: 'mcp', label: 'MCP', description: 'Connect an MCP client', action: 'copy', copyText: mcpLines.join('\n') },
+    { id: 'mcp', label: 'MCP', description: 'Works with any MCP client, such as Claude Code, Codex or Cursor', action: 'pick' },
   ];
 
   return (

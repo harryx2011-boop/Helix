@@ -22,8 +22,12 @@ interface LangTab {
 }
 
 const CLI_INIT_SNIPPET = 'npx -y @helix/cli@latest init --all -k helix-YOUR_KEY';
-const MCP_SNIPPET =
-  'claude mcp add --transport http helix \\\n  https://mcp.helix.dev/v1 \\\n  --header "Authorization: Bearer $HELIX_API_KEY"';
+const MCP_CLIENTS = [
+  { id: 'Claude Code', label: 'Claude Code' },
+  { id: 'Codex', label: 'Codex' },
+  { id: 'Cursor', label: 'Cursor' },
+] as const;
+type McpClient = (typeof MCP_CLIENTS)[number]['id'];
 type FetchMode = 'skill' | 'llms';
 const FETCH_SNIPPET: Record<FetchMode, string> = {
   skill: 'curl -s https://helix.dev/agent-onboarding/SKILL.md',

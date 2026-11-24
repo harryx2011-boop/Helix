@@ -70,7 +70,7 @@ export function Performance() {
       <FrameBand step="03" icon={Cpu} />
 
       <div className="relative py-16">
-        <div data-reveal className="relative mx-auto max-w-[640px] px-6 py-6 text-center">
+        <div className="relative mx-auto max-w-[640px] px-6 py-6 text-center">
           <AsciiFlow
             cols={120}
             rows={18}
@@ -90,7 +90,6 @@ export function Performance() {
         </div>
 
         <div
-          data-reveal-group
           className="mt-10 grid grid-cols-1 overflow-hidden rounded-panel border border-m-border-muted bg-m-surface shadow-card-sm sm:grid-cols-6"
         >
           <BentoCard

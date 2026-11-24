@@ -125,7 +125,7 @@ export default function AgentPage() {
       </section>
 
       <section className="mx-auto mt-20 max-w-[960px]">
-        <div data-reveal-group className="grid grid-cols-1 overflow-hidden rounded-panel border border-m-border-muted bg-m-surface shadow-card-sm sm:grid-cols-6">
+        <div className="grid grid-cols-1 overflow-hidden rounded-panel border border-m-border-muted bg-m-surface shadow-card-sm sm:grid-cols-6">
           {FEATURES.map((feature, i) => (
             <BentoCard key={i} icon={feature.icon} lead={feature.lead} body={feature.body} span={SPAN[i % SPAN.length]!}>
               {feature.meters ? (

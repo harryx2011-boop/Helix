@@ -372,7 +372,7 @@ export function HardParts() {
       <FrameBand step="02" icon={FileStack} />
 
       <div className="py-16">
-        <div data-reveal className="relative mx-auto max-w-[640px] px-6 py-6 text-center">
+        <div className="relative mx-auto max-w-[640px] px-6 py-6 text-center">
           <CodeRain
             cols={22}
             rows={6}
@@ -392,8 +392,8 @@ export function HardParts() {
           </div>
         </div>
 
-        <div data-reveal-group className="mt-10 grid grid-cols-1 overflow-hidden rounded-panel border border-m-border-muted bg-m-surface sm:grid-cols-2 lg:grid-cols-3">
-          <div data-reveal-item className="min-w-0 border-b border-m-border-muted p-6 sm:border-r sm:p-8 lg:border-b-0">
+        <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-panel border border-m-border-muted bg-m-surface sm:grid-cols-2 lg:grid-cols-3">
+          <div className="min-w-0 border-b border-m-border-muted p-6 sm:border-r sm:p-8 lg:border-b-0">
             <p className="text-[15px] leading-relaxed">
               <span className="font-medium text-m-ink">Document parsing.</span>{' '}
               <span className="text-m-ink/64">PDF, DOCX, PPTX and XLSX come back as markdown, tables intact.</span>
@@ -401,7 +401,7 @@ export function HardParts() {
             <DocParse quiet={false} />
           </div>
 
-          <div data-reveal-item className="min-w-0 border-b border-m-border-muted p-6 sm:p-8 lg:border-b-0 lg:border-r">
+          <div className="min-w-0 border-b border-m-border-muted p-6 sm:p-8 lg:border-b-0 lg:border-r">
             <p className="text-[15px] leading-relaxed">
               <span className="font-medium text-m-ink">JSON extraction.</span>{' '}
               <span className="text-m-ink/64">Send a schema or a prompt; your own model fills it from the page.</span>
@@ -409,7 +409,7 @@ export function HardParts() {
             <JsonExtract quiet={false} />
           </div>
 
-          <div data-reveal-item className="min-w-0 p-6 sm:col-span-2 sm:p-8 lg:col-span-1">
+          <div className="min-w-0 p-6 sm:col-span-2 sm:p-8 lg:col-span-1">
             <p className="text-[15px] leading-relaxed">
               <span className="font-medium text-m-ink">Browser actions.</span>{' '}
               <span className="text-m-ink/64">Click, type, scroll, wait, press and extract on any page, in one request.</span>

@@ -13,14 +13,14 @@ export function ScrollMotion() {
 
     if (reduceMotion) {
       document.documentElement.classList.remove('has-motion');
-      gsap.set('[data-reveal], [data-reveal-item]', { autoAlpha: 1, clearProps: 'transform' });
+      gsap.set('[data-reveal]', { autoAlpha: 1, clearProps: 'transform' });
       return;
     }
 
     document.documentElement.classList.add('has-motion');
 
     const failsafe = window.setTimeout(() => {
-      document.querySelectorAll<HTMLElement>('[data-reveal], [data-reveal-item]').forEach((el) => {
+      document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => {
         if (window.getComputedStyle(el).visibility === 'hidden') {
           gsap.set(el, { autoAlpha: 1, clearProps: 'transform' });
         }
@@ -34,25 +34,7 @@ export function ScrollMotion() {
     gsap.ticker.lagSmoothing(0);
 
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('[data-reveal-group]').forEach((group) => {
-        const items = group.querySelectorAll('[data-reveal-item]');
-        if (!items.length) return;
-        gsap.set(group, { autoAlpha: 1 });
-        gsap.fromTo(
-          items,
-          { y: 20, autoAlpha: 0 },
-          {
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.5,
-            ease: 'power3.out',
-            stagger: 0.06,
-            scrollTrigger: { trigger: group, start: 'top 85%', once: true },
-          },
-        );
-      });
-
-      gsap.utils.toArray<HTMLElement>('[data-reveal]:not([data-reveal-item])').forEach((el) => {
+      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
         gsap.set(el, { autoAlpha: 1 });
         gsap.fromTo(
           el,

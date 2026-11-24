@@ -1,6 +1,6 @@
 import * as React from 'react';
 import type { Metadata } from 'next';
-import { CHANGELOG, formatDate, groupBySeries, kindNote, versionId, type ChangelogEntry } from '@/lib/changelog';
+import { CHANGELOG, CHANGELOG_EMPTY, formatDate, groupBySeries, kindNote, versionId, type ChangelogEntry } from '@/lib/changelog';
 
 export const metadata: Metadata = {
   title: 'Changelog',
@@ -8,34 +8,40 @@ export const metadata: Metadata = {
 };
 
 const SERIES = groupBySeries();
-const NEWEST = CHANGELOG[0]!;
+const NEWEST = CHANGELOG[0];
 
 export default function ChangelogPage() {
   return (
     <div className="mx-auto max-w-container px-4 pb-24 pt-16 lg:pt-24">
       <div className="mx-auto max-w-[720px] animate-fade-up">
         <h1 className="text-[36px] font-normal leading-[1.05] tracking-tighter lg:text-[48px]">Changelog</h1>
-        <p className="mt-5 text-[16px] leading-relaxed text-m-ink/72">
-          Every released version of Helix, newest first. The latest is {NEWEST.version}, from {formatDate(NEWEST.date)}.
-          Where a version was never tagged, or a tag belongs to another project, its entry says so.
-        </p>
-        <details className="mt-8 rounded-card border border-m-border-muted">
-          <summary className="flex min-h-[44px] cursor-pointer items-center px-4 text-[14px] font-medium text-m-ink">
-            Jump to a Series
-          </summary>
-          <ul className="grid grid-cols-3 border-t border-m-border-muted sm:grid-cols-5">
-            {SERIES.map((series) => (
-              <li key={series.id}>
-                <a
-                  href={`#${series.id}`}
-                  className="flex min-h-[44px] items-center px-4 font-mono text-[13px] text-m-ink/72 transition-colors duration-fast ease-out-strong hover:text-m-ink focus-visible:text-m-ink"
-                >
-                  {series.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </details>
+        {NEWEST ? (
+          <>
+            <p className="mt-5 text-[16px] leading-relaxed text-m-ink/72">
+              Every released version of Helix, newest first. The latest is {NEWEST.version}, from {formatDate(NEWEST.date)}.
+              Where a version was never tagged, or a tag belongs to another project, its entry says so.
+            </p>
+            <details className="mt-8 rounded-card border border-m-border-muted">
+              <summary className="flex min-h-[44px] cursor-pointer items-center px-4 text-[14px] font-medium text-m-ink">
+                Jump to a Series
+              </summary>
+              <ul className="grid grid-cols-3 border-t border-m-border-muted sm:grid-cols-5">
+                {SERIES.map((series) => (
+                  <li key={series.id}>
+                    <a
+                      href={`#${series.id}`}
+                      className="flex min-h-[44px] items-center px-4 font-mono text-[13px] text-m-ink/72 transition-colors duration-fast ease-out-strong hover:text-m-ink focus-visible:text-m-ink"
+                    >
+                      {series.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          </>
+        ) : (
+          <p className="mt-5 text-[16px] leading-relaxed text-m-ink/72">{CHANGELOG_EMPTY}</p>
+        )}
       </div>
 
       <div className="mx-auto mt-14 max-w-[720px] space-y-14">

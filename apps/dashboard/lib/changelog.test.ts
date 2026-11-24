@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { resolveMarkdownTwin } from './markdown-twins';
 import {
   CHANGELOG,
+  CHANGELOG_EMPTY,
   compareSemver,
   formatDate,
   groupBySeries,
@@ -33,9 +35,9 @@ describe('CHANGELOG data', () => {
     }
   });
 
-  it('starts at the root manifest version', async () => {
+  it('never lists a version above the root manifest version', async () => {
     const { default: pkg } = await import('../package.json');
-    expect(CHANGELOG[0]?.version).toBe(pkg.version);
+    if (CHANGELOG[0]) expect(compareSemver(CHANGELOG[0].version, pkg.version)).toBeLessThanOrEqual(0);
   });
 
   it('gives every minor and major release a lead', () => {
@@ -76,15 +78,16 @@ describe('validateChangelog', () => {
 
 describe('helpers', () => {
   it('builds anchor ids and series labels', () => {
-    expect(versionId('2.3.2')).toBe('v2-3-2');
+    expect(versionId('1.2.3')).toBe('v1-2-3');
     expect(seriesOf('1.10.3')).toBe('1.10');
   });
 
   it('groups by minor series without reordering', () => {
-    const groups = groupBySeries(CHANGELOG);
-    expect(groups.flatMap((g) => g.entries.map((e) => e.version))).toEqual(CHANGELOG.map((e) => e.version));
-    expect(groups[0]).toMatchObject({ label: '2.3', id: 'series-2-3' });
-    expect(groups.find((g) => g.label === '1.11')?.entries.map((e) => e.version)).toEqual(['1.11.3', '1.11.2', '1.11.1', '1.11.0']);
+    const list = [entry({ version: '1.2.1' }), entry({ version: '1.2.0' }), entry({ version: '1.1.0' })];
+    const groups = groupBySeries(list);
+    expect(groups.flatMap((g) => g.entries.map((e) => e.version))).toEqual(['1.2.1', '1.2.0', '1.1.0']);
+    expect(groups[0]).toMatchObject({ label: '1.2', id: 'series-1-2' });
+    expect(groups[1]?.entries.map((e) => e.version)).toEqual(['1.1.0']);
   });
 
   it('formats dates without a locale or time zone', () => {
@@ -93,5 +96,15 @@ describe('helpers', () => {
 
   it('compares versions numerically, not as text', () => {
     expect(compareSemver('1.10.0', '1.9.2')).toBeGreaterThan(0);
+  });
+});
+
+describe('with no entries', () => {
+  it('validates, groups to nothing and shows one plain sentence in the markdown twin', async () => {
+    expect(validateChangelog([])).toEqual([]);
+    expect(groupBySeries([])).toEqual([]);
+    const text = (await resolveMarkdownTwin('changelog')) ?? '';
+    expect(text).toContain(CHANGELOG_EMPTY);
+    expect(text).not.toMatch(/^## /m);
   });
 });

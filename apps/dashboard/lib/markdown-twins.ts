@@ -5,7 +5,7 @@ import { ENDPOINT_DOCS, docsCurlExample, docsEndpointList, agentSurfaceDocs, AGE
 import { MCP_URL, SITE_URL } from './mode';
 import { generateCode } from './codegen';
 import type { Endpoint } from './endpoints';
-import { CHANGELOG, formatDate, kindNote } from './changelog';
+import { CHANGELOG, CHANGELOG_EMPTY, formatDate, kindNote } from './changelog';
 
 
 const AGENT_BLOCK = [
@@ -148,6 +148,7 @@ function agentSurfaceMarkdown(): Record<string, string> {
 function changelogMarkdown(): string {
   return [
     frontmatter('Changelog', 'Every released version of Helix, newest first, with its date and what changed for you.'),
+    ...(CHANGELOG.length === 0 ? [CHANGELOG_EMPTY, ''] : []),
     ...CHANGELOG.flatMap((e) => [
       `## ${e.version}`,
       `${formatDate(e.date)}. ${kindNote(e)}.`,

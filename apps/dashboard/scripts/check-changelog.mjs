@@ -11,6 +11,16 @@ const { CHANGELOG, validateChangelog } = await import(new URL('../lib/changelog.
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 28 });
 const problems = validateChangelog(CHANGELOG);
 
+if (CHANGELOG.length === 0) {
+  if (problems.length > 0) {
+    console.error(`changelog check failed (${problems.length}):`);
+    for (const p of problems) console.error(`  - ${p}`);
+    process.exit(1);
+  }
+  console.log('changelog ok: no entries');
+  process.exit(0);
+}
+
 const tags = new Map(
   git('tag', '--list', 'v*')
     .split('\n')

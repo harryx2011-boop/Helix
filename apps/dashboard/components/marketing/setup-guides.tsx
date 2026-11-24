@@ -8,6 +8,7 @@ import { AsciiOrbit } from '@/components/shared/ascii-fields';
 import { CodePanel, CodeBlock } from '@/components/shared/code-panel';
 import { AnimatedCode } from '@/components/shared/animated-code';
 import { Segmented } from '@/components/shared/segmented';
+import { CLI_DEFAULT_MCP_URL, mcpSnippet } from '@/lib/connect';
 import { SKILL_MD_PATH, setupPrompt } from '@/lib/setup-prompt';
 
 type SetupLang = 'python' | 'node' | 'curl' | 'cli' | 'agent';
@@ -127,9 +128,14 @@ export function SetupGuides() {
   const [active, setActive] = React.useState<SetupLang>('python');
   const [wireMode, setWireMode] = React.useState<'skill' | 'mcp'>('skill');
   const [fetchMode, setFetchMode] = React.useState<FetchMode>('skill');
+  const [mcpClient, setMcpClient] = React.useState<McpClient>('Claude Code');
   const tab = LANG_TABS.find((t) => t.id === active) ?? LANG_TABS[0]!;
   const isAgent = tab.id === 'agent';
-  const snippet = isAgent ? (wireMode === 'skill' ? CLI_INIT_SNIPPET : MCP_SNIPPET) : tab.snippet;
+  const mcp = mcpSnippet(mcpClient, { apiKey: 'helix-YOUR_KEY', mcpUrl: CLI_DEFAULT_MCP_URL });
+  const isMcp = isAgent && wireMode === 'mcp';
+  const snippet = isAgent ? (isMcp ? mcp.lines.join('
+') : CLI_INIT_SNIPPET) : tab.snippet;
+  const panelLabel = isMcp ? mcp.target : tab.panelLabel;
 
   return (
     <section className="bg-m-bg-lighter px-6 py-16 sm:px-10">
@@ -165,12 +171,17 @@ export function SetupGuides() {
         <div data-reveal className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
           <CodePanel
             chrome="terminal"
-            label={tab.panelLabel}
+            label={panelLabel}
             copyText={snippet}
             tabs={isAgent ? <PanelToggle options={WIRE_OPTIONS} value={wireMode} onChange={setWireMode} /> : undefined}
           >
+            {isMcp && (
+              <div className="mb-3">
+                <PanelToggle options={MCP_CLIENTS} value={mcpClient} onChange={setMcpClient} />
+              </div>
+            )}
             <AnimatedCode
-              key={`setup-${active}-${isAgent ? wireMode : ''}`}
+              key={`setup-${active}-${isAgent ? wireMode : ''}-${isMcp ? mcpClient : ''}`}
               code={snippet}
               mode="reveal"
               lineMs={45}

@@ -3,8 +3,6 @@ export const BRAND_MARKS = {
   macos: { src: '/marks/apple.svg', mono: true },
   linux: { src: '/marks/linux.svg' },
   'claude-code': { src: '/agents/claude-code.png' },
-  'claude-desktop': { src: '/agents/claude-code.png' },
-  codex: { src: '/agents/codex.png' },
   cursor: { src: '/agents/cursor.png' },
 } as const;
 

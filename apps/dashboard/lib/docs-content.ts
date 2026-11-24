@@ -171,9 +171,9 @@ export function agentSurfaceDocs(opts: { mcpUrl: string; siteUrl: string }): Rec
       sections: [
         {
           title: 'Connect',
-          body: `The API serves MCP over streamable HTTP at \`/mcp\`, on the same host as the REST API (\`${mcpUrl}\`). It takes the same bearer key as every other request; there is no separate login.`,
+          body: `The API serves MCP over streamable HTTP at \`/mcp\`, on the same host as the REST API (\`${mcpUrl}\`). It takes the same bearer key as every other request; there is no separate login. Any MCP client that speaks streamable HTTP can connect, such as Claude Code, Codex or Cursor.`,
           code: {
-            label: 'claude mcp add',
+            label: 'any MCP client',
             text: generateCode('mcp', { endpoint: 'scrape', body: EXAMPLE_REQUEST.scrape, mcpUrl }),
           },
         },
@@ -186,8 +186,8 @@ export function agentSurfaceDocs(opts: { mcpUrl: string; siteUrl: string }): Rec
           body: 'A tool call is the HTTP request. It passes through the same key check, rate limit and request validation, and returns the same envelope: `{ success: true, data }` or `{ success: false, failure: { reason, signals } }`. A request the API rejects (400, 401, 404, 429) comes back as a tool error carrying the API\'s JSON body, so the agent sees the field and the reason rather than a bare status.',
         },
         {
-          title: 'Other clients',
-          body: `Cursor reads \`~/.cursor/mcp.json\`, Codex \`~/.codex/config.toml\`, Windsurf \`~/.codeium/windsurf/mcp_config.json\`. The connect sheet on the Overview page prints the exact entry for each with your key filled in, and \`helix init\` writes them for you.`,
+          title: 'Per client',
+          body: `Claude Code takes \`claude mcp add --transport http helix ${mcpUrl} --header "Authorization: Bearer helix-YOUR_KEY"\`. Codex reads \`~/.codex/config.toml\`, Cursor \`~/.cursor/mcp.json\`, Windsurf \`~/.codeium/windsurf/mcp_config.json\`. The connect sheet on the Overview page prints the exact entry for each with your key filled in, and \`helix init\` writes them for you.`,
           code: { label: '~/.cursor/mcp.json', text: JSON.stringify({ mcpServers: { helix: { url: mcpUrl, headers: { Authorization: 'Bearer helix-YOUR_KEY' } } } }, null, 2) },
         },
       ],
@@ -349,7 +349,7 @@ export function agentsIndexDoc(): ReferenceDoc {
       },
       {
         title: 'CLI connector',
-        body: '`@helix/cli` detects installed agent harnesses (Claude Code, Cursor, Codex, Windsurf) and writes their MCP config plus a SKILL.md in one command: `npx -y @helix/cli@latest init --all -k helix-YOUR_KEY`. Not yet published to npm — build it from a checkout with `pnpm --filter @helix/cli build` and run `node packages/cli/dist/bin.js init --all -k helix-YOUR_KEY` in its place. Full detail on `/docs/cli`.',
+        body: '`@helix/cli` detects installed agent harnesses (Claude Code, Codex, Cursor, Windsurf) and writes their MCP config plus a SKILL.md in one command: `npx -y @helix/cli@latest init --all -k helix-YOUR_KEY`. Not yet published to npm — build it from a checkout with `pnpm --filter @helix/cli build` and run `node packages/cli/dist/bin.js init --all -k helix-YOUR_KEY` in its place. Full detail on `/docs/cli`.',
         code: { label: 'terminal', text: 'npx -y @helix/cli@latest init --all -k helix-YOUR_KEY' },
       },
       {

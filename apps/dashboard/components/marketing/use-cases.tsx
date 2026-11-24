@@ -62,8 +62,9 @@ const CASES: UseCase[] = [
       [PL('$ '), K('npx'), PL(' -y @helix/cli@latest init --all')],
       [],
       [PL('✓ claude-code  '), PL('mcp + SKILL.md')],
-      [PL('✓ cursor       '), PL('mcp')],
-      [PL('✓ windsurf     '), PL('mcp')],
+      [PL('✓ codex        '), PL('mcp + SKILL.md')],
+      [PL('✓ cursor       '), PL('mcp + SKILL.md')],
+      [PL('✓ windsurf     '), PL('mcp + SKILL.md')],
     ],
   },
   {

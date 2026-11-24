@@ -59,10 +59,10 @@ export function generateCode(lang: Lang, opts: Opts): string {
       ].join('\n');
     case 'mcp':
       return [
-        `claude mcp add --transport http helix ${opts.mcpUrl ?? 'https://mcp.helix.dev/v1'} \\`,
-        `  --header "Authorization: Bearer ${key}"`,
+        `URL:    ${opts.mcpUrl ?? 'https://mcp.helix.dev/v1'}`,
+        `Header: Authorization: Bearer ${key}`,
         '',
-        `# then, in your agent:`,
+        `# add both to your MCP client, then in your agent:`,
         `# use the ${tool} tool with ${JSON.stringify(opts.body)}`,
       ].join('\n');
   }

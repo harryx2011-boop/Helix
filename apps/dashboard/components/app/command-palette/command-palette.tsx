@@ -184,7 +184,7 @@ function PaletteBody({ selectedEndpoints }: { selectedEndpoints: readonly string
         group: 'actions',
         title: 'Copy setup prompt',
         subtitle: 'Paste into a coding agent to wire Helix in',
-        keywords: ['agent', 'skill', 'claude', 'cursor', 'clipboard'],
+        keywords: ['agent', 'skill', 'claude', 'codex', 'cursor', 'clipboard'],
         icon: Terminal,
         run: async () => {
           try {
@@ -195,7 +195,7 @@ function PaletteBody({ selectedEndpoints }: { selectedEndpoints: readonly string
           }
         },
       },
-      { id: 'action:connect', group: 'actions', title: 'Set up an agent', keywords: ['mcp', 'connect', 'cli', 'claude code', 'cursor'], icon: Plug, run: go('/app?connect=1') },
+      { id: 'action:connect', group: 'actions', title: 'Set up an agent', keywords: ['mcp', 'connect', 'cli', 'claude code', 'codex', 'cursor'], icon: Plug, run: go('/app?connect=1') },
       { id: 'action:open-docs', group: 'actions', title: 'Open docs', keywords: ['documentation', 'reference', 'help'], icon: BookOpen, run: go('/docs') },
       { id: 'action:toggle-sidebar', group: 'actions', title: 'Toggle sidebar', keywords: ['collapse', 'expand', 'navigation', 'menu'], icon: PanelLeft, run: requestSidebarToggle },
     );

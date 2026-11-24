@@ -1,5 +1,5 @@
 
-export const CONNECT_CLIENTS = ['Claude Code', 'Cursor', 'Codex', 'Windsurf', 'Generic'] as const;
+export const CONNECT_CLIENTS = ['Claude Code', 'Codex', 'Cursor', 'Windsurf', 'Generic'] as const;
 export type ConnectClient = (typeof CONNECT_CLIENTS)[number];
 
 export const CLI_DEFAULT_MCP_URL = 'https://mcp.helix.dev/v1';

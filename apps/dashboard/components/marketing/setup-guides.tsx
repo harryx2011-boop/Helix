@@ -133,8 +133,7 @@ export function SetupGuides() {
   const isAgent = tab.id === 'agent';
   const mcp = mcpSnippet(mcpClient, { apiKey: 'helix-YOUR_KEY', mcpUrl: CLI_DEFAULT_MCP_URL });
   const isMcp = isAgent && wireMode === 'mcp';
-  const snippet = isAgent ? (isMcp ? mcp.lines.join('
-') : CLI_INIT_SNIPPET) : tab.snippet;
+  const snippet = isAgent ? (isMcp ? mcp.lines.join('\n') : CLI_INIT_SNIPPET) : tab.snippet;
   const panelLabel = isMcp ? mcp.target : tab.panelLabel;
 
   return (

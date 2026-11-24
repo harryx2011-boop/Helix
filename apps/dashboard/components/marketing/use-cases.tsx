@@ -35,7 +35,7 @@ const CASES: UseCase[] = [
       [PL('  '), K('"scrapeOptions"'), P(':'), PL(' '), P('{'), K('"formats"'), P(':'), PL(' '), P('['), S('"markdown"'), P(']'), PL(' '), P('}')],
       [P('}')],
       [],
-      [PL('5 results · 5 pages read · 41 KB markdown')],
+      [PL('5 results, 5 pages read, 41 KB markdown')],
     ],
   },
   {
@@ -50,7 +50,7 @@ const CASES: UseCase[] = [
       [PL('  '), K('"formats"'), P(':'), PL(' '), P('['), S('"markdown"'), P(']')],
       [P('}')],
       [],
-      [K('"tier"'), P(':'), PL(' '), S('"plain"'), PL('  ·  200  ·  312ms')],
+      [K('"tier"'), P(':'), PL(' '), S('"plain"'), PL(', 200, 312ms')],
     ],
   },
   {

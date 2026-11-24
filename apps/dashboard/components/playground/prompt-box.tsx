@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { ArrowRight, Code2, FileText, Loader2, Paperclip, Play, Search, SlidersHorizontal, X } from 'lucide-react';
+import { Code2, FileText, Loader2, Paperclip, Play, Search, SlidersHorizontal, X } from 'lucide-react';
 import type { Format } from '@/lib/api';
 import { RUNNABLE, TAB_GROUPS, runnableById, type RunnableEndpointDef } from '@/lib/catalog';
 import type { RunnableEndpoint as Endpoint } from '@/lib/endpoints';
@@ -472,8 +472,6 @@ export function PromptBox({
               <span key={loading ? 'busy' : 'idle'} className={cn('flex h-4 w-4 items-center justify-center', !reduceMotion && 'animate-fade-in')}>
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                ) : variant === 'hero' ? (
-                  <ArrowRight className="h-4 w-4" aria-hidden />
                 ) : (
                   <Play className="h-4 w-4" aria-hidden />
                 )}

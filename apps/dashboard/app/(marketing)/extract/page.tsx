@@ -62,7 +62,7 @@ Starter               0    [812, 869]
 Pro                  79    [1204, 1261]
 Enterprise         null    dropped ─ no span
 
-2 rows · 1 field dropped`,
+2 rows, 1 field dropped`,
       }}
       features={[
         {
@@ -75,7 +75,7 @@ Enterprise         null    dropped ─ no span
           icon: ShieldCheck,
           lead: 'Ungrounded fields are dropped.',
           body: 'A field the source does not support is returned in `dropped` with a reason, never invented to fill the schema.',
-          evidence: 'fields by outcome · sample instance',
+          evidence: 'fields by outcome, sample instance',
           meters: [
             { label: 'grounded', value: 88, accent: true },
             { label: 'dropped', value: 12 },
@@ -91,7 +91,7 @@ Enterprise         null    dropped ─ no span
           icon: Layers,
           lead: 'Rows across a URL set.',
           body: 'Pass a list of URLs and the same schema applies to all of them, returning one table instead of many documents.',
-          evidence: 'urls[] · 1 schema · n rows',
+          evidence: 'urls[], 1 schema, n rows',
           meterSize: 'thin',
           meters: [
             { label: 'urls', value: 24, accent: true },

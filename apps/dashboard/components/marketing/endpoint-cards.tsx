@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
 import { endpointById } from '@/lib/catalog';
 import type { Endpoint } from '@/lib/endpoints';
 import { cn } from '@/lib/utils';
@@ -49,7 +48,6 @@ export function EndpointCards({ items, className }: EndpointCardsProps) {
             <span className="mt-2 max-w-[240px] text-[14px] leading-relaxed text-m-ink/64">{item.blurb}</span>
             <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-violet transition-colors duration-150 ease-out group-hover:text-violet-hover">
               Learn more
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5" aria-hidden />
             </span>
           </Link>
         );

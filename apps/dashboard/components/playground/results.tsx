@@ -4,6 +4,7 @@ import * as React from 'react';
 import {
   ArrowLeft,
   Braces,
+  Bug,
   Check,
   CircleCheck,
   CircleX,
@@ -13,7 +14,6 @@ import {
   Image as ImageIcon,
   Link2,
   Share2,
-  Sparkles,
   type LucideIcon,
 } from 'lucide-react';
 import type {
@@ -325,7 +325,7 @@ function Chrome({ endpoint, subject, status, facts = [], title = 'Result', count
           {hint && <p className="truncate text-xs text-muted-foreground">{hint}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Pill icon={debugCopied ? Check : Sparkles} onClick={() => copyDebug(JSON.stringify(debug, null, 2))}>
+          <Pill icon={debugCopied ? Check : Bug} onClick={() => copyDebug(JSON.stringify(debug, null, 2))}>
             {debugCopied ? 'Copied' : 'Debug issue'}
           </Pill>
           {downloads.map((d) => (

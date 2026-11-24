@@ -117,7 +117,7 @@ export function LadderExplainer({ playKey, className }: LadderExplainerProps) {
         {frame.reason}
       </p>
       <p className="mt-3 text-m-ink/32">
-        ● attempted · ○ skipped · ▸ in flight · · not yet reached
+        ● attempted, ○ skipped, ▸ in flight, · not yet reached
       </p>
     </div>
   );

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, type LucideIcon } from '@/components/icons/lucide';
+import { type LucideIcon } from '@/components/icons/lucide';
 import { cn } from '@/lib/utils';
 import { IconTile } from './icon-tile';
 
@@ -45,7 +45,6 @@ export function BentoCard({ icon, lead, body, span, href, linkLabel, children, c
             className="group mt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-violet transition-colors duration-150 ease-out hover:text-violet-hover"
           >
             {linkLabel}
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5" aria-hidden />
           </Link>
         )}
       </div>

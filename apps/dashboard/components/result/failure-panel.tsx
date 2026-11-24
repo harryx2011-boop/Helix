@@ -28,7 +28,7 @@ const REASON_COPY: Record<FailureReason, ReasonCopy> = {
       'The response was an interstitial (Cloudflare, DataDome, PerimeterX, or similar) — never returned as content, per Helix’s failure semantics.',
     nextStep: (f) =>
       f.escalationAvailable
-        ? 'Challenges are usually cleared by a real browser. Retry with tier `chromium`, and pair it with a proxy if the IP itself is flagged.'
+        ? 'Challenges are usually cleared by a full browser. Retry with tier `chromium`, and pair it with a proxy if the IP itself is flagged.'
         : 'Already at the highest tier and still challenged. Rotate the browser profile or proxy exit IP — the challenge is keyed to the identity, not the tier.',
   },
   timeout: {

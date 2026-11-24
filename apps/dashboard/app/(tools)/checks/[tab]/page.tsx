@@ -11,7 +11,7 @@ const DESCRIPTIONS: Record<string, string> = {
   robots: 'Check whether a crawl would be allowed to fetch a URL, using the same robots cache a crawl consults.',
   diff: 'Compare two pieces of text, or two URLs, with the same diff Monitor runs on every check.',
   pdf: 'Find out whether a PDF needs OCR before paying to parse it.',
-  selector: 'Test a CSS or XPath selector against a real page and copy the request body that uses it.',
+  selector: 'Test a CSS or XPath selector against a fetched page and copy the request body that uses it.',
 };
 
 export function generateStaticParams() {

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight } from '@/components/icons/lucide';
 import { PillButton } from '@/components/shared/pill-button';
 import { HeroField } from '@/components/marketing/hero-field';
 import { GithubMark } from '@/components/marketing/github-mark';
@@ -85,7 +84,7 @@ export default function DownloadPage() {
           href="/self-host"
           className="mt-6 inline-flex items-center gap-1.5 text-[14px] text-m-ink/72 transition-colors duration-150 ease-out hover:text-m-ink"
         >
-          Prefer Docker or the hosted services? Read the self-host guide <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+          Prefer Docker or the hosted services? Read the self-host guide
         </Link>
       </section>
     </div>

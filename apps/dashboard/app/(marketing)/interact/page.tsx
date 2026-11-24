@@ -53,7 +53,7 @@ export default function InteractPage() {
 → Keyboard available at $49.99`,
       }}
       features={[
-        { icon: MousePointerClick, lead: 'A real action set.', body: 'Navigate, click, type, press, scroll, wait and screenshot, in sequence.', evidence: 'action mix · sample session', meters: [
+        { icon: MousePointerClick, lead: 'A set of seven actions.', body: 'Navigate, click, type, press, scroll, wait and screenshot, in sequence.', evidence: 'action mix, sample session', meters: [
           { label: 'click', value: 42, accent: true },
           { label: 'type', value: 27 },
           { label: 'wait', value: 19 },

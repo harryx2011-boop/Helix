@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Terminal } from '@/components/icons/lucide';
+import { Terminal } from '@/components/icons/lucide';
 import { PillButton } from '@/components/shared/pill-button';
 import { CodePanel, CodeBlock } from '@/components/shared/code-panel';
 import { HeroField } from '@/components/marketing/hero-field';
@@ -83,7 +83,7 @@ export default function SelfHostPage() {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <PillButton href={GITHUB_URL} variant="primary">
-              View on GitHub <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              View on GitHub
             </PillButton>
             <PillButton href="/architecture" variant="secondary">
               Read the architecture
@@ -180,7 +180,7 @@ export default function SelfHostPage() {
         <div className="relative mx-auto max-w-[720px] py-10 text-center">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <PillButton href="/download" variant="primary">
-              Get the app <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+              Get the app
             </PillButton>
             <PillButton href={GITHUB_URL} variant="secondary">
               <Terminal className="h-3.5 w-3.5" aria-hidden /> View on GitHub

@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Bot, Braces, Code2, Plug, SquareTerminal, Terminal } from 'lucide-react';
+import { Bot, Braces, Code2, Plug, SquareTerminal, Terminal } from 'lucide-react';
 import { FrameBand } from './section-frame';
 import { AsciiOrbit } from '@/components/shared/ascii-fields';
 import { CodePanel, CodeBlock } from '@/components/shared/code-panel';
@@ -204,7 +204,6 @@ export function SetupGuides() {
               className="group mt-4 flex w-fit items-center gap-1.5 text-[13px] font-medium text-violet transition-colors duration-150 ease-out hover:text-violet-hover"
             >
               View the docs
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5" aria-hidden />
             </Link>
           </div>
 
@@ -228,7 +227,6 @@ export function SetupGuides() {
               className="group mt-4 flex w-fit items-center gap-1.5 text-[13px] font-medium text-violet transition-colors duration-150 ease-out hover:text-violet-hover"
             >
               {FETCH_LINK[fetchMode].label}
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 ease-out group-hover:translate-x-0.5" aria-hidden />
             </Link>
           </div>
         </div>

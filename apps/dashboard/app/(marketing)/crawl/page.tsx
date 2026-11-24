@@ -56,17 +56,17 @@ export default function CrawlPage() {
         ├─ /blog/tag/x    excluded
         └─ /pricing        queued
 
-42 / 100 pages · status: running`,
+42 / 100 pages, status: running`,
       }}
       features={[
-        { icon: Gauge, lead: 'Per-host concurrency ramps and backs off.', body: 'Pin a fixed delay when you would rather not adapt.', evidence: 'per-host concurrency · sample instance', meters: [
+        { icon: Gauge, lead: 'Per-host concurrency ramps and backs off.', body: 'Pin a fixed delay when you would rather not adapt.', evidence: 'per-host concurrency, sample instance', meters: [
           { label: 'example.com', value: 75, accent: true },
           { label: 'docs.example', value: 38 },
           { label: 'cdn.example', value: 12 },
         ] },
         { icon: GitBranch, lead: 'Link by link, outward from the seed.', body: 'maxDepth: 3 means three links from the seed; sitemaps seed the frontier too.', evidence: '"maxDepth": 3, "limit": 100' },
         { icon: ShieldHalf, lead: 'robots.txt is honoured by default.', body: 'Disallowed URLs are reported as robots_denied, not silently dropped.', evidence: '"status": "robots_denied"' },
-        { icon: Calculator, lead: 'Nothing is fetched.', body: 'estimate: true returns projected pages, time and tokens.', evidence: '"estimate": true · projection', meterSize: 'thin', meters: [
+        { icon: Calculator, lead: 'Nothing is fetched.', body: 'estimate: true returns projected pages, time and tokens.', evidence: '"estimate": true, projection', meterSize: 'thin', meters: [
           { label: 'pages', value: 100, accent: true, display: '100' },
           { label: 'time', value: 62, display: '~42 s' },
           { label: 'tokens', value: 81, display: '118 k' },

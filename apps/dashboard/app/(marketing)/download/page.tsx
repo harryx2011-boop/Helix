@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { PillButton } from '@/components/shared/pill-button';
 import { HeroField } from '@/components/marketing/hero-field';
 import { GithubMark } from '@/components/marketing/github-mark';
-import { CodePanel } from '@/components/shared/code-panel';
+import { FirstRun } from '@/components/marketing/first-run';
+import { PlatformNote } from '@/components/marketing/platform-note';
 
 export const metadata: Metadata = {
   title: 'Run it locally',
@@ -48,18 +49,12 @@ export default function DownloadPage() {
               Get the source
             </PillButton>
           </div>
-          <p className="mt-4 text-[14px] text-m-ink/72">Windows 10 and 11, 64-bit.</p>
+          <PlatformNote className="mt-4 text-[14px] text-m-ink/72" />
         </section>
       </div>
 
       <section className="mx-auto mt-16 max-w-[720px] animate-fade-up [animation-delay:60ms]">
-        <CodePanel chrome="terminal" label="Helix — first run" copyText={SETUP.join('\n')}>
-          <pre className="whitespace-pre-wrap font-mono text-[11px] leading-relaxed sm:text-[13px]">
-            {SETUP.map((line) => (
-              <div key={line}>{`> ${line}`}</div>
-            ))}
-          </pre>
-        </CodePanel>
+        <FirstRun steps={SETUP} />
         <p className="mt-3 text-[14px] leading-relaxed text-m-ink/72">
           The last command prints a link. Open that link, not the bare address: the key at its end is what lets your
           browser in, and it changes on every start. Press Ctrl+C in the terminal to stop Helix.

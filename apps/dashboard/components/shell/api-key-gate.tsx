@@ -7,18 +7,26 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { AsciiNoise } from '@/components/shared/ascii-fields';
+import { DrawnCheck } from '@/components/shared/drawn-check';
+import { cn } from '@/lib/utils';
+
+const CONNECTED_MS = 450;
 
 export function ApiKeyGate({ children }: { children: React.ReactNode }) {
   const { apiKey, setApiKey } = useApiKey();
   const [draft, setDraft] = React.useState('');
+  const [connected, setConnected] = React.useState(false);
+  const timer = React.useRef<number | undefined>(undefined);
+  React.useEffect(() => () => window.clearTimeout(timer.current), []);
 
   if (apiKey) return <>{children}</>;
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
     const trimmed = draft.trim();
-    if (trimmed.length === 0) return;
-    setApiKey(trimmed);
+    if (trimmed.length === 0 || connected) return;
+    setConnected(true);
+    timer.current = window.setTimeout(() => setApiKey(trimmed), CONNECTED_MS);
   };
 
   return (
@@ -53,6 +61,7 @@ export function ApiKeyGate({ children }: { children: React.ReactNode }) {
               placeholder="helix-..."
               value={draft}
               onChange={(event) => setDraft(event.target.value)}
+              readOnly={connected}
               autoFocus
               spellCheck={false}
               autoComplete="off"
@@ -62,9 +71,37 @@ export function ApiKeyGate({ children }: { children: React.ReactNode }) {
             No key yet? Any key minted with <code>HELIX_BOOTSTRAP_KEY</code> or
             through the Keys screen on this instance will work here.
           </p>
-          <Button type="submit" disabled={draft.trim().length === 0}>
-            Connect
+          <Button
+            type="submit"
+            disabled={draft.trim().length === 0}
+            aria-disabled={connected || undefined}
+            className="transition-[background-color,transform] duration-150 ease-out active:scale-[0.97]"
+          >
+            <span className="grid">
+              <span
+                aria-hidden={connected}
+                className={cn(
+                  'col-start-1 row-start-1 transition-[opacity,transform,filter] duration-150 ease-out-strong',
+                  connected && 'translate-y-1 opacity-0 blur-[2px]',
+                )}
+              >
+                Connect
+              </span>
+              <span
+                aria-hidden={!connected}
+                className={cn(
+                  'col-start-1 row-start-1 inline-flex items-center justify-center gap-1.5 transition-[opacity,transform,filter] duration-150 ease-out-strong',
+                  !connected && '-translate-y-1 opacity-0 blur-[2px]',
+                )}
+              >
+                <DrawnCheck drawn={connected} className="h-4 w-4 shrink-0" />
+                Connected
+              </span>
+            </span>
           </Button>
+          <span aria-live="polite" className="sr-only">
+            {connected ? 'Connected. Opening the app.' : ''}
+          </span>
         </form>
       </DialogContent>
     </Dialog>

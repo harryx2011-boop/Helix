@@ -4,24 +4,11 @@ import * as React from 'react';
 import { RotateCcw } from '@/components/icons/lucide';
 import { CodePanel } from '@/components/shared/code-panel';
 import { CopyGlyph } from '@/components/shared/copy-glyph';
+import { DrawnCheck } from '@/components/shared/drawn-check';
 import { useCopy } from '@/lib/use-copy';
 import { cn } from '@/lib/utils';
 
 type Status = 'idle' | 'progress' | 'complete' | 'failed';
-
-function DrawnCheck({ drawn }: { drawn: boolean }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4 shrink-0 text-success" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
-      <path
-        d="M5 13l4 4L19 7"
-        pathLength={1}
-        strokeDasharray={1}
-        strokeDashoffset={drawn ? 0 : 1}
-        className="transition-[stroke-dashoffset] duration-300 ease-out-strong"
-      />
-    </svg>
-  );
-}
 
 function statusText(status: Status, done: number, total: number): string {
   if (status === 'failed') return 'The clipboard is blocked here. Select a line and press Ctrl+C, or try its button again.';

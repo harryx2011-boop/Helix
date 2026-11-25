@@ -68,7 +68,7 @@ export function FirstRun({ steps }: { steps: readonly string[] }) {
                     <DrawnCheck drawn={isDone} />
                   </span>
                 </span>
-                <code className={cn('min-w-0 flex-1 whitespace-pre-wrap break-all transition-colors duration-150 ease-out', isDone && 'text-muted-foreground')}>
+                <code className={cn('min-w-0 flex-1 whitespace-pre-wrap break-words transition-colors duration-150 ease-out', isDone && 'text-muted-foreground')}>
                   {line}
                 </code>
                 <button

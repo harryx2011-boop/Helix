@@ -1,0 +1,15 @@
+{
+  "$schema": "synapse-q/notes@1",
+  "file": "apps/dashboard/lib/key-check.ts",
+  "description": null,
+  "notes": [
+    {
+      "id": "n1",
+      "symbol": "checkApiKey",
+      "line": 13,
+      "offset": 0,
+      "text": "Proves a key with the cheapest authenticated read the API has: GET /v1/usage returns the caller's own usage and nothing else. The auth hook answers 401 for any key it does not know and answers 429 only after it has verified the key, so a 429 still means the key is real. A fetch that throws is offline, never a bad key.",
+      "kind": "doc"
+    }
+  ]
+}

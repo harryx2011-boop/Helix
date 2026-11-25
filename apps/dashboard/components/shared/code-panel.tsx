@@ -18,9 +18,12 @@ interface CodePanelProps {
 
 const CodePanelToneContext = React.createContext(false);
 
+const PATH_LABEL = /^~?\/(?:.*\/)?([^/]+)$/;
+
 export function CodePanel({ chrome, label, tabs, children, className, copyText, onCopied, lines }: CodePanelProps) {
   const { state, copy } = useCopy();
   const isTerminal = chrome === 'terminal';
+  const fileName = label ? PATH_LABEL.exec(label)?.[1] : undefined;
 
   async function handleCopy() {
     if (!copyText) return;
@@ -53,7 +56,14 @@ export function CodePanel({ chrome, label, tabs, children, className, copyText, 
               isTerminal ? 'text-muted-foreground' : 'bg-m-bg text-m-ink/56',
             )}
           >
-            {label}
+            {fileName ? (
+              <>
+                <span className="sm:hidden">{fileName}</span>
+                <span className="hidden sm:inline">{label}</span>
+              </>
+            ) : (
+              label
+            )}
           </span>
         )}
         {tabs && <div className="ml-auto flex items-center gap-1">{tabs}</div>}

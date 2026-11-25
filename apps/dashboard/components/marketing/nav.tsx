@@ -85,8 +85,8 @@ export function Nav({ stars = null }: NavProps) {
         onBlur={onRootBlur}
         className="relative mx-auto flex h-16 max-w-container items-center justify-between px-4"
       >
-        <span aria-hidden="true" className="absolute left-0 top-0 h-3 w-3 border-b border-l border-violet/40" />
-        <span aria-hidden="true" className="absolute right-0 top-0 h-3 w-3 border-b border-r border-violet/40" />
+        <span aria-hidden="true" className="absolute left-0 top-0 hidden h-3 w-3 border-b border-l border-violet/40 sm:block" />
+        <span aria-hidden="true" className="absolute right-0 top-0 hidden h-3 w-3 border-b border-r border-violet/40 sm:block" />
 
         <Link href="/" aria-label="Helix home" onMouseEnter={close} className="flex items-center">
           <Logo className="h-12 w-auto text-m-ink" />

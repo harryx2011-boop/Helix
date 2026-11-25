@@ -74,8 +74,8 @@ export function SetupPrompt({ className }: { className?: string }) {
                 key={key}
                 aria-hidden={state !== key}
                 className={cn(
-                  'col-start-1 row-start-1 whitespace-nowrap transition-[opacity,transform,filter] duration-150 ease-out-strong',
-                  state !== key && 'translate-y-1 opacity-0 blur-[2px]',
+                  'col-start-1 row-start-1 whitespace-nowrap transition-opacity ease-out-strong motion-reduce:transition-none',
+                  state === key ? 'delay-75 duration-150 motion-reduce:delay-0' : 'opacity-0 duration-75',
                 )}
               >
                 {COPY_LABELS[key]}
@@ -111,7 +111,7 @@ export function SetupPrompt({ className }: { className?: string }) {
                 </button>
               </DropdownMenuTrigger>
             </TooltipTrigger>
-            <TooltipContent data-surface="marketing" className="border-0 bg-m-ink font-sans text-[12px] text-m-surface">
+            <TooltipContent side="bottom" sideOffset={8} data-surface="marketing" className="border-0 bg-m-ink font-sans text-[12px] text-m-surface">
               {OPEN_LABEL}
             </TooltipContent>
           </Tooltip>

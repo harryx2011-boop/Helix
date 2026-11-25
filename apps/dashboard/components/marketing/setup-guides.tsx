@@ -145,7 +145,7 @@ export function SetupGuides() {
       <FrameBand step="04" icon={Plug} />
 
       <div className="py-16">
-        <div data-reveal className="relative">
+        <div className="relative">
           <AsciiOrbit
             cols={44}
             rows={17}
@@ -162,7 +162,7 @@ export function SetupGuides() {
           </div>
         </div>
 
-        <div data-reveal className="mt-10">
+        <div className="mt-10">
           <Segmented
             items={LANG_TABS.map((t) => ({ id: t.id, label: t.label, icon: t.icon }))}
             value={active}
@@ -171,7 +171,7 @@ export function SetupGuides() {
           />
         </div>
 
-        <div data-reveal className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
           <CodePanel
             chrome="terminal"
             label={panelLabel}
@@ -198,7 +198,6 @@ export function SetupGuides() {
         </div>
 
         <div
-          data-reveal
           className="mt-5 grid grid-cols-1 divide-y divide-m-border-muted overflow-hidden rounded-panel border border-m-border-muted bg-m-surface shadow-card-sm lg:grid-cols-2 lg:divide-x lg:divide-y-0"
         >
           <div className="flex min-w-0 flex-col p-5 sm:p-6">

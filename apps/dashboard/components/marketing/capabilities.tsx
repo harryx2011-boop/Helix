@@ -204,7 +204,7 @@ export function Capabilities() {
       <FrameBand step="01" icon={Braces} />
 
       <div className="py-16">
-        <div data-reveal className="relative mx-auto max-w-[640px] px-6 py-6 text-center">
+        <div className="relative mx-auto max-w-[640px] px-6 py-6 text-center">
           <AsciiNoise
             cols={120}
             rows={18}
@@ -223,7 +223,7 @@ export function Capabilities() {
 
         <EndpointCards items={CARDS} className="mt-10" />
 
-        <div data-reveal className="mt-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div className="mt-12 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="min-w-0 overflow-x-auto">
             <Segmented items={TAB_ITEMS} value={active} onChange={setActive} aria-label="Capability" />
           </div>
@@ -235,7 +235,7 @@ export function Capabilities() {
           </Link>
         </div>
 
-        <div data-reveal className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
           <CodePanel chrome="terminal" label={def.path} copyText={REQUEST[active]}>
             <AnimatedCode key={`req-${active}`} code={REQUEST[active]} mode="reveal" lineMs={45} playOnView className="text-foreground" />
           </CodePanel>

@@ -37,7 +37,7 @@ export function ClosingCta() {
         className="absolute bottom-6 right-[3%] hidden lg:block [mask-image:linear-gradient(to_left,black_60%,transparent)]"
       />
 
-      <div data-reveal className="relative mx-auto flex max-w-container flex-col items-center py-16 text-center">
+      <div className="relative mx-auto flex max-w-container flex-col items-center py-16 text-center">
         <h2 className="max-w-[560px] text-[28px] font-normal leading-[1.1] tracking-tighter sm:text-[36px]">
           Ready to run it?
         </h2>

@@ -18,7 +18,6 @@ export interface EndpointCardsProps {
 export function EndpointCards({ items, className }: EndpointCardsProps) {
   return (
     <div
-      data-reveal-group
       className={cn(
         'grid grid-cols-1 overflow-hidden rounded-panel border border-m-border-muted bg-m-surface shadow-card-sm sm:grid-cols-2 lg:grid-cols-4',
         className,
@@ -31,7 +30,6 @@ export function EndpointCards({ items, className }: EndpointCardsProps) {
           <Link
             key={def.id}
             href={def.route}
-            data-reveal-item
             className={cn(
               'group flex min-w-0 flex-col items-center border-m-border-faint px-6 py-8 text-center transition-colors duration-200 ease-out hover:bg-m-ink/[0.031]',
               'focus-visible:bg-m-ink/[0.031] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet/40',

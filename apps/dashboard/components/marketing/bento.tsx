@@ -27,7 +27,6 @@ export function BentoCard({ icon, lead, body, span, href, linkLabel, children, c
   const hero = span === 'hero';
   return (
     <div
-      data-reveal-item
       className={cn(
         'flex min-w-0 flex-col border-m-border-faint p-6 transition-colors duration-200 ease-out hover:bg-m-ink/[0.031] sm:p-7',
         SPAN_CLASS[span],

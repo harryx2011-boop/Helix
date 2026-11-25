@@ -127,7 +127,7 @@ export function CapabilityPage({ endpoint, h1, subhead, mock, features, request,
       </section>
 
       <section className="mx-auto mt-20 max-w-[960px]">
-        <div data-reveal-group className="grid grid-cols-1 overflow-hidden rounded-panel border border-m-border-muted bg-m-surface shadow-card-sm sm:grid-cols-6">
+        <div className="grid grid-cols-1 overflow-hidden rounded-panel border border-m-border-muted bg-m-surface shadow-card-sm sm:grid-cols-6">
           {features.map((feature, i) => (
             <FeatureCell key={i} {...feature} index={i} />
           ))}

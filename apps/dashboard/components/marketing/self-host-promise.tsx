@@ -63,7 +63,7 @@ function ClaimTabs() {
   const claim = CLAIMS.find((c) => c.id === active) ?? CLAIMS[0]!;
 
   return (
-    <div data-reveal className="mt-8">
+    <div className="mt-8">
       <div className="overflow-x-auto">
         <Segmented items={CLAIM_TAB_ITEMS} value={active} onChange={setActive} aria-label="Self-host claim" className="mx-auto" />
       </div>
@@ -86,7 +86,7 @@ export function SelfHostPromise() {
       <FrameBand step="05" icon={Server} />
 
       <div className="relative py-16">
-        <div data-reveal className="relative mx-auto max-w-[760px] px-6 py-6 text-center">
+        <div className="relative mx-auto max-w-[760px] px-6 py-6 text-center">
           <AmbientCode
             count={16}
             seed={23}
@@ -111,7 +111,7 @@ export function SelfHostPromise() {
           </div>
         </div>
 
-        <div data-reveal className="mt-12">
+        <div className="mt-12">
           <TerminalReplay />
         </div>
 

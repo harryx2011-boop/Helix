@@ -96,7 +96,7 @@ export function UseCases() {
       <FrameBand step="06" icon={Bot} />
 
       <div className="relative py-16">
-        <div data-reveal className="relative mx-auto max-w-[640px] px-6 py-6 text-center">
+        <div className="relative mx-auto max-w-[640px] px-6 py-6 text-center">
           <AsciiNoise
             cols={120}
             rows={18}
@@ -115,7 +115,7 @@ export function UseCases() {
           </div>
         </div>
 
-        <div data-reveal className="mt-10 grid w-full min-w-0 max-w-full grid-cols-1 gap-8 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-10">
+        <div className="mt-10 grid w-full min-w-0 max-w-full grid-cols-1 gap-8 lg:grid-cols-[minmax(0,360px)_1fr] lg:gap-10">
           <div className="flex min-w-0 flex-col gap-1">
             {CASES.map((c, i) => {
               const isActive = i === active;

@@ -1,0 +1,84 @@
+{
+  "gate-1440-failed-focus": {
+    "id": "api-key",
+    "value": "helix-demo-key-0000",
+    "invalid": "true"
+  },
+  "gate-1440-dialog": {
+    "filled": {
+      "top": 292,
+      "height": 315
+    },
+    "checking": {
+      "top": 292,
+      "height": 315
+    },
+    "failed": {
+      "top": 292,
+      "height": 315
+    },
+    "offline": {
+      "top": 292,
+      "height": 315
+    },
+    "connected": {
+      "top": 292,
+      "height": 315
+    }
+  },
+  "sheet-1440": {
+    "Claude Code": {
+      "top": 159,
+      "height": 583
+    },
+    "Codex": {
+      "top": 159,
+      "height": 583
+    },
+    "Cursor": {
+      "top": 159,
+      "height": 583
+    }
+  },
+  "gate-390-failed-focus": {
+    "id": "api-key",
+    "value": "helix-demo-key-0000",
+    "invalid": "true"
+  },
+  "gate-390-dialog": {
+    "filled": {
+      "top": 264,
+      "height": 315
+    },
+    "checking": {
+      "top": 264,
+      "height": 315
+    },
+    "failed": {
+      "top": 264,
+      "height": 315
+    },
+    "offline": {
+      "top": 264,
+      "height": 315
+    },
+    "connected": {
+      "top": 264,
+      "height": 315
+    }
+  },
+  "sheet-390": {
+    "Claude Code": {
+      "top": 76,
+      "height": 692
+    },
+    "Codex": {
+      "top": 76,
+      "height": 692
+    },
+    "Cursor": {
+      "top": 76,
+      "height": 692
+    }
+  }
+}

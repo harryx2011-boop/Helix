@@ -49,6 +49,7 @@ import { registerRobots } from './routes/robots.js';
 import { registerInternal } from './routes/internal.js';
 import { registerStatus } from './routes/status.js';
 import { StatusSampler } from './status/sampler.js';
+import { API_VERSION } from './status/checks.js';
 import { registerSettings } from './routes/settings.js';
 import { readOverrides } from './settings/store.js';
 import { registerInteract } from './routes/interact.js';

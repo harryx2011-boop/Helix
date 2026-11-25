@@ -42,7 +42,7 @@ function ClientPanel({ client, apiKey }: { client: ConnectClient; apiKey: string
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
+          <span className="font-mono text-[11px] text-muted-foreground">
             MCP · {client} · {snippet.target}
           </span>
           <CopyButton text={snippet.lines.join('\n')} label={`${client} MCP config`} />
@@ -51,7 +51,7 @@ function ClientPanel({ client, apiKey }: { client: ConnectClient; apiKey: string
       </div>
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <span className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">CLI · writes the same, plus SKILL.md</span>
+          <span className="font-mono text-[11px] text-muted-foreground">CLI · writes the same, plus SKILL.md</span>
           <CopyButton text={cli} label="CLI command" />
         </div>
         <CodeBlock lines={[cli]} />
@@ -69,7 +69,7 @@ export function ConnectSheet({ open, onOpenChange, apiKey }: { open: boolean; on
           <DialogDescription>Connect an agent harness to Helix over MCP, or let the CLI write the config for every harness it finds.</DialogDescription>
         </DialogHeader>
         <Tabs defaultValue={CONNECT_CLIENTS[0]} className="w-full">
-          <TabsList className="grid w-full grid-cols-5 rounded-pill">
+          <TabsList className="grid h-auto w-full grid-cols-3 gap-1 rounded-card sm:grid-cols-5 sm:rounded-pill">
             {CONNECT_CLIENTS.map((c) => (
               <TabsTrigger key={c} value={c} className="rounded-pill text-xs">
                 {c}

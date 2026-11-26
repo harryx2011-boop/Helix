@@ -1,0 +1,228 @@
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { Nav } from './nav';
+import { NAV_MENUS } from './nav/menus';
+import { DOCS_ROWS } from './nav/nav-rows';
+import { PREVIEW_IDS, WIRE_PREVIEWS, previewById, requestText } from './nav/wire-previews';
+
+vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
+
+beforeAll(() => {
+  HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
+    this.setAttribute('open', '');
+  };
+  HTMLDialogElement.prototype.close = function close(this: HTMLDialogElement) {
+    if (!this.hasAttribute('open')) return;
+    this.removeAttribute('open');
+    this.dispatchEvent(new Event('close'));
+  };
+});
+
+beforeEach(() => {
+  vi.useFakeTimers();
+});
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+  document.documentElement.style.overflow = '';
+});
+
+const trigger = (name: string) => screen.getByRole('button', { name });
+const panel = (id: string) => document.getElementById(`nav-${id}-panel`) as HTMLElement;
+const row = (id: string) => document.querySelector<HTMLAnchorElement>(`[data-preview="${id}"]`) as HTMLAnchorElement;
+const heading = (id: string) => panel(id).querySelector('h3')?.textContent;
+const keyboardClick = (el: HTMLElement) => fireEvent.click(el, { detail: 0 });
+const mouse = { pointerType: 'mouse' } as const;
+
+describe('Nav, desktop menus', () => {
+  it('S1: the menus are a registry of three disclosure buttons, not role=menu', () => {
+    render(<Nav stars="1.2k" />);
+    expect(NAV_MENUS.map((m) => m.id)).toEqual(['apis', 'docs', 'tools']);
+    for (const { id, label } of NAV_MENUS) {
+      const button = trigger(label);
+      expect(button.getAttribute('aria-expanded')).toBe('false');
+      expect(button.getAttribute('aria-controls')).toBe(`nav-${id}-panel`);
+      expect(button.getAttribute('aria-haspopup')).toBeNull();
+    }
+    expect(document.querySelector('[role="menu"], [role="menuitem"]')).toBeNull();
+  });
+
+  it('S2: Enter or Space (a keyboard click) opens APIs on the default endpoint', () => {
+    render(<Nav />);
+    keyboardClick(trigger('APIs'));
+    expect(trigger('APIs').getAttribute('aria-expanded')).toBe('true');
+    expect(panel('apis').getAttribute('data-open')).toBe('true');
+    expect(panel('apis').getAttribute('data-instant')).toBe('true');
+    expect(heading('apis')).toBe('Scrape');
+  });
+
+  it('S3: Down on the trigger enters the list at the shown endpoint, and Down, Up, Home and End move the preview', () => {
+    render(<Nav />);
+    keyboardClick(trigger('APIs'));
+    fireEvent.keyDown(trigger('APIs'), { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(row('scrape'));
+
+    fireEvent.keyDown(row('scrape'), { key: 'ArrowDown' });
+    expect(document.activeElement).toBe(row('document'));
+    expect(heading('apis')).toBe('Document');
+    expect(panel('apis').textContent).toContain(requestText(previewById('document')).split('\n')[0]);
+
+    fireEvent.keyDown(row('document'), { key: 'ArrowUp' });
+    fireEvent.keyDown(row('scrape'), { key: 'ArrowUp' });
+    expect(document.activeElement).toBe(row('map'));
+
+    fireEvent.keyDown(row('map'), { key: 'End' });
+    expect(document.activeElement).toBe(row(PREVIEW_IDS[PREVIEW_IDS.length - 1]!));
+    expect(heading('apis')).toBe('Agent');
+    fireEvent.keyDown(row('agent'), { key: 'Home' });
+    expect(document.activeElement).toBe(row(PREVIEW_IDS[0]!));
+    expect(heading('apis')).toBe('Search');
+  });
+
+  it('S4: only the shown row is a tab stop, so Tab leaves the list in order', () => {
+    render(<Nav />);
+    keyboardClick(trigger('APIs'));
+    const stops = [...panel('apis').querySelectorAll<HTMLAnchorElement>('ul a')].filter((a) => a.tabIndex === 0);
+    expect(stops.map((a) => a.dataset.preview)).toEqual(['scrape']);
+    const tabbable = [...panel('apis').querySelectorAll<HTMLElement>('a, pre')].filter((el) => el.tabIndex === 0);
+    expect(tabbable.map((el) => el.tagName)).toEqual(['A', 'PRE', 'PRE', 'A']);
+  });
+
+  it('S5: Escape closes the panel and returns focus to its trigger', () => {
+    render(<Nav />);
+    keyboardClick(trigger('APIs'));
+    fireEvent.keyDown(trigger('APIs'), { key: 'ArrowDown' });
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(trigger('APIs').getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(trigger('APIs'));
+  });
+
+  it('S6: a press outside closes the panel, a press inside does not', () => {
+    render(<Nav />);
+    keyboardClick(trigger('Docs'));
+    fireEvent.pointerDown(panel('docs'));
+    expect(trigger('Docs').getAttribute('aria-expanded')).toBe('true');
+    fireEvent.pointerDown(document.body);
+    expect(trigger('Docs').getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('S7: hovering a row switches the preview only after the pointer rests on it', () => {
+    render(<Nav />);
+    fireEvent.pointerEnter(trigger('APIs'), mouse);
+    expect(trigger('APIs').getAttribute('aria-expanded')).toBe('true');
+    expect(panel('apis').getAttribute('data-instant')).toBe('false');
+
+    fireEvent.pointerMove(row('crawl'), mouse);
+    act(() => void vi.advanceTimersByTime(40));
+    fireEvent.pointerMove(row('interact'), mouse);
+    act(() => void vi.advanceTimersByTime(60));
+    expect(heading('apis')).toBe('Scrape');
+    act(() => void vi.advanceTimersByTime(60));
+    expect(heading('apis')).toBe('Interact');
+  });
+
+  it('S8: leaving the list for the preview keeps what was shown', () => {
+    render(<Nav />);
+    fireEvent.pointerEnter(trigger('APIs'), mouse);
+    fireEvent.pointerMove(row('map'), mouse);
+    act(() => void vi.advanceTimersByTime(120));
+    const intoPreview = panel('apis').querySelector('h3');
+    fireEvent.pointerLeave(row('map').closest('ul') as HTMLElement, { ...mouse, relatedTarget: intoPreview });
+    expect(heading('apis')).toBe('Map');
+  });
+
+  it('S9: reopening starts again from the default endpoint', () => {
+    render(<Nav />);
+    keyboardClick(trigger('APIs'));
+    fireEvent.keyDown(trigger('APIs'), { key: 'ArrowDown' });
+    fireEvent.keyDown(row('scrape'), { key: 'End' });
+    fireEvent.keyDown(document, { key: 'Escape' });
+    keyboardClick(trigger('APIs'));
+    expect(heading('apis')).toBe('Scrape');
+  });
+
+  it('S10: every endpoint row links to its product page and the preview links to its docs', () => {
+    render(<Nav />);
+    keyboardClick(trigger('APIs'));
+    for (const p of WIRE_PREVIEWS) expect(row(p.id).getAttribute('href')).toBe(p.route);
+    const docs = screen.getByRole('link', { name: 'Scrape docs' });
+    expect(docs.getAttribute('href')).toBe('/docs/scrape');
+  });
+
+  it('S11: Docs and Tools open in the same shell and list their links', () => {
+    render(<Nav />);
+    keyboardClick(trigger('Docs'));
+    expect(panel('docs').getAttribute('data-open')).toBe('true');
+    expect(panel('docs').querySelectorAll('a')).toHaveLength(DOCS_ROWS.length);
+    keyboardClick(trigger('Tools'));
+    expect(panel('docs').getAttribute('data-open')).toBe('false');
+    expect(panel('tools').getAttribute('data-open')).toBe('true');
+    expect(panel('tools').querySelector('a[href="/status"]')).not.toBeNull();
+  });
+
+  it('S12: GitHub keeps its star count and the app button stays', () => {
+    render(<Nav stars="1.2k" />);
+    const github = screen.getAllByRole('link', { name: 'Helix on GitHub, 1.2k stars' });
+    expect(github.length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: /Open app|Get the app/ }).length).toBeGreaterThan(0);
+  });
+});
+
+describe('Nav, phone menu', () => {
+  const dialog = () => document.getElementById('nav-phone') as HTMLDialogElement;
+
+  it('S13: the menu button opens a modal sheet, locks page scroll and names it a dialog', () => {
+    render(<Nav />);
+    const open = trigger('Open menu');
+    expect(open.getAttribute('aria-haspopup')).toBe('dialog');
+    fireEvent.click(open);
+    expect(dialog().hasAttribute('open')).toBe(true);
+    expect(open.getAttribute('aria-expanded')).toBe('true');
+    expect(document.documentElement.style.overflow).toBe('hidden');
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Close menu', hidden: true }));
+  });
+
+  it('S14: it lists every endpoint with its sentence, the docs, and docks the app button', () => {
+    render(<Nav stars="1.2k" />);
+    fireEvent.click(trigger('Open menu'));
+    const sheet = dialog();
+    for (const p of WIRE_PREVIEWS) {
+      expect(sheet.querySelector(`a[href="${p.route}"]`)?.textContent).toContain(p.sentence);
+    }
+    for (const row of DOCS_ROWS) expect(sheet.querySelector(`a[href="${row.href}"]`)).not.toBeNull();
+    const dock = sheet.lastElementChild as HTMLElement;
+    expect(dock.querySelector('a[href^="/app"], a[href="/download"]')).not.toBeNull();
+    expect(dock.className).toContain('env(safe-area-inset-bottom');
+    expect(sheet.querySelector('[role="tab"], [role="tablist"]')).toBeNull();
+  });
+
+  it('S15: the close button closes the sheet, returns focus to the menu button and unlocks scroll', async () => {
+    render(<Nav />);
+    fireEvent.click(trigger('Open menu'));
+    fireEvent.click(screen.getByRole('button', { name: 'Close menu', hidden: true }));
+    await act(async () => void vi.advanceTimersByTime(0));
+    expect(dialog().hasAttribute('open')).toBe(false);
+    expect(document.activeElement).toBe(trigger('Open menu'));
+    expect(document.documentElement.style.overflow).toBe('');
+  });
+
+  it('S16: a close from the browser (Escape fires close) does the same', async () => {
+    render(<Nav />);
+    fireEvent.click(trigger('Open menu'));
+    await act(async () => dialog().close());
+    expect(trigger('Open menu').getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(trigger('Open menu'));
+  });
+
+  it('S17: tap targets are at least 44 px', () => {
+    render(<Nav />);
+    fireEvent.click(trigger('Open menu'));
+    const targets = [
+      trigger('Open menu'),
+      screen.getByRole('button', { name: 'Close menu', hidden: true }),
+      ...dialog().querySelectorAll<HTMLElement>('ul a'),
+    ];
+    for (const el of targets) expect(el.className, el.textContent ?? el.ariaLabel ?? '').toMatch(/min-h-11|h-11/);
+  });
+});

@@ -16,6 +16,7 @@
 - **P2+P3 warm Chrome (2026-11-19):** with headed Chrome, a host's browser stays open between renders (`apps/scrape/helix_scrape/warm.py`): one shared event loop thread, one guard proxy per warm browser reset per render, at most `HELIX_SCRAPE_MAX_RENDERS` open, least recently used idle one closed first, closed after `HELIX_SCRAPE_WARM_IDLE_S` (120 s; 0 = old behaviour), closed on any failed render and on shutdown. Headless renders still get their own browser (no cookie sharing across callers). `render.py` page-record and error helpers moved to `render_record.py`. Measured: repeat renders 169-281 ms against 1,071-1,493 ms. Spec `docs/specs/warm-browser.md` S35-S46; scrape pytest 200 passed, ruff and mypy clean. The live 7403 service runs the old code until it restarts.
 - **Not done yet:** see the plan's Progress table. The version is 1.0.0 and nothing is tagged or published at it yet. Tilion (hosted agent browsers) studied, not installed: `docs/research/2026-11-18-tilion.md`.
 
+> **2026-11-26: top nav rebuilt as Wire Preview (`restart/1.0.0`, local commits, not pushed, not yet run in the VM).** Harry's pick after the first three nav directions came out in the wrong look: the APIs menu is a list of endpoints on the left and, on the right, a true request and response for the endpoint in focus, plus a docs link; the phone has its own full-height menu (a native `dialog`). Code: `apps/dashboard/components/marketing/nav.tsx` (server component, composes) and `components/marketing/nav/` (`wire-previews.ts` the table, `preview-rules.ts` the pure which-preview rule, `menus.ts` the registry of menus, `desktop-menus.tsx`, `apis-panel.tsx`, `panel-shell.tsx`, `phone-menu.tsx`, small parts). `nav-menus.tsx` is gone. Every request and response field in the table is held to `openapi.yaml` by `wire-previews.test.tsx` (status codes from the route replies: crawl 202, monitor 201); no timing, byte or token figure is shown. Hover has a 90 ms rest delay, keyboard moves never animate, the panel opens in 150 ms (opacity and transform, origin at the trigger). The marketing surface is light only, so there is no dark variant to check. Notes: `docs/design/comps/2026-11-26/wire-preview/notes.md`. Open: typecheck, the test suite and the frames have not run yet (the VM upload guard counted `.env.example` as a tracked env file and stopped the run); `openapi.yaml` says keys start `hx_` while the code issues `helix-` (the preview shows `helix-YOUR_KEY`).
 > **2026-11-25: art director's fix list applied to the download, copy, key and connect-sheet screens (`restart/1.0.0`).** The key screen now checks the key before it says Connected: `lib/key-check.ts` calls `GET /v1/usage?hours=1` (the cheapest authenticated read; the auth hook answers 401 for an unknown key and 429 only after it verified one, so 429 counts as accepted). States: working (spinner, field read-only), failed ("That key was not accepted. Check it and try again.", field keeps text and focus), offline and server-error messages, Connected only after a 2xx. Checked against a real API in the boat VM: right key 200, wrong key 401 `Invalid API key.`. ASCII noise and the bearer-token wording are gone from the key screen. Marketing failed-copy red now uses the light `--destructive` on the marketing surface (contrast 2.59 to over 4.5). First-run caption reserves room for its longest text (no 18 px shift), says "All N steps copied. Paste and run them in order...", 12 px type and 40 px tap targets at 390. Connect sheet: all client panels share one grid cell so the card keeps one height; commands wrap; Copy button keeps one width across Copy, Copied, Copy failed. Home hero copy label swap exits in 75 ms before the new label enters; its tooltip opens below. 390 px: code-panel path shows the file name only, banner link no longer splits, nav corner ticks hidden. Left for Harry: fake window dots in code panels, three names for the download action, the home-page ASCII, bracket labels and numbered bands. Frames: `docs/design/comps/2026-11-24/wording-motion/frames/` (new key-screen and connect-sheet state frames; captured in the boat VM with a stubbed `/v1/usage`, not in the Electron window).
 > **2026-11-25: wording-and-motion pass closed on `restart/1.0.0` (main merged, no conflicts).** Model-agnostic wording, copy-button states, setup-prompt client picker, download first-run steps (commits `30f8511`..`9868ecd`), plus: first-run steps wrap at spaces (`break-all` split `web:ui` at 390 px), playground code left-aligned on phones, the key screen's Connect button shows a drawn check for 450 ms before the app opens (`api-key-gate.tsx`, shared `drawn-check.tsx`), Set Up an Agent tabs wrap to two rows at 390 px, and `API_VERSION` import restored in `apps/api/src/index.ts` (the API threw at start without it). Scroll entrances: only `hero.tsx` carries `data-reveal` (5); in-view demos (`playOnView` code typing, meter, scroll strip, hard-parts, install sequence) still start on scroll. Not mounted anywhere: `components/app/local-setup-offer.tsx`. Still open: ASCII fields and bracket labels on the home page, numbered section bands, ASCII noise behind the key screen. Frames and capture script: `docs/design/comps/2026-11-24/wording-motion/` (94 frames, 1440 and 390; captured in the boat VM, not in the Electron window). Checks in the VM: dashboard 21 files / 153 tests pass; api 3 files / 36 tests fail (the known pool tests); typecheck clean except `apps/desktop` (known, "vitest" not found).
 > **2026-11-24: one entrance per page (Harry's rule: scroll fades, the hero only).** Removed `data-reveal`, `data-reveal-group` and `data-reveal-item` from every marketing section and page except `components/marketing/hero.tsx`; `scroll-motion.tsx` and `globals.css` now act on `[data-reveal]` only (Lenis smooth scroll unchanged). Typecheck run, not checked in a browser.
@@ -70,64 +71,6 @@ Interact (`apps/api/src/routes/interact.ts`, `browser/sessions.ts`, `browser/int
 - Tokens: WEBSITE.md §3. Marketing = Firecrawl-structured light theme in violet; app = DESIGN.md dark.
 - Claims guard (WEBSITE.md §11) applies to every user-facing string.
 - Stage by name, commit to main, no AI co-author trailer.
-
-## Modularity (2026-09-14)
-
-Audited against the `## Code` rule in `~/.claude/CLAUDE.md` (full playbook:
-`~/.claude/reference/modular-code.md`). Every number below was verified by command.
-Scope note: `apps/persona` left this repo in `1978166` and was excluded.
-
-- **MEDIUM — two parallel webhook implementations.** `apps/api/src/monitor/webhooks.ts` (191
-  lines) and `apps/api/src/webhooks/dispatcher.ts` (296) + `signature.ts` (48) are independent
-  implementations of one capability: HMAC-sign, deliver, exponential backoff, dead-letter,
-  private-target refusal. `monitor/webhooks.ts:33` reimplements `signPayload` **byte-for-byte**
-  from `signature.ts:12` —
-  `createHmac('sha256', secret).update(\`${timestamp}.${body}\`).digest('hex')` — and imports
-  `createHmac` directly at line 1 rather than importing the seam. It carries its own
-  `BACKOFF_SECONDS` table too. At 535 lines this is well past the "few duplicated lines is
-  fine" exemption. Fix: a shared `webhooks/core.ts` both construct against, leaving the two
-  callers differing only in row-source query and event-type union.
-  **Resolved in two steps.** `6ec5fc1` (2026-09-23): one `signPayload`, imported from
-  `webhooks/signature.ts`. 2026-09-24: one retry policy. `BACKOFF_SECONDS` is gone; both
-  dispatchers use `retryDelayMs` and `WEBHOOK_MAX_ATTEMPTS` (20) from `webhooks/deliveries.ts`,
-  and `HELIX_WEBHOOK_MAX_ATTEMPTS` now governs monitor deliveries too. Deliberate behaviour
-  change: monitor webhooks went from 10 attempts over ~4 days to 20 over ~3 days. The two
-  dispatchers still differ in row source and retryability rules (monitor retries a 4xx; crawl
-  dead-letters it); merging those was not asked for.
-- **MEDIUM — `packages/sdk-ts/src/client.ts`.** 482 lines, **43** hand-written methods, one per
-  API operation. Commit `fee9da1` ("the SDK finally reaches every endpoint") is direct evidence
-  the tax was paid in arrears. The neighbouring `apps/api/src/mcp/` derives every MCP tool from
-  `openapi.yaml` with zero hand-written registration — the same spec could populate the SDK.
-  Mitigating: `HelixClient` is itself a stable narrow seam; the defect is how it is populated.
-  **Resolved 2026-09-24 (SDK 1.6.2).** `src/client.ts` is generated by
-  `packages/sdk-ts/codegen/generate.ts`, which reads `openapi.yaml` through the MCP loader
-  (`apps/api/src/mcp/spec.ts`: `loadSpec`, `deref`, `flattenAllOf`). `codegen/methods.ts` is the
-  registry: one row per method, holding only what the spec cannot say (public name, `types.ts`
-  types, argument shapes); request mechanics are in `src/transport.ts`. Every spec operation is a
-  row or sits in `NOT_IN_SDK` with a reason, or generation fails. `src/codegen.test.ts` (and
-  `npm run check:generated`, and a new `sdk` CI job) fails when the spec, the table, `client.ts`
-  or the README's method table drift. Public surface compared through the TypeScript checker:
-  identical. Behaviour changes: path segments are now `encodeURIComponent`-encoded; a
-  `metadataScrub` aborted by the caller now rethrows the `AbortError` like every other method
-  (it was wrapped as `HelixApiError` status 0); `parse` upload parts follow the spec's field
-  order. Still hand-written: `types.ts` (1,168 lines, not yet generated from the spec).
-  13 spec operations have no SDK method yet, listed in `NOT_IN_SDK`.
-- **LOW — `apps/extract/helix_extract/schema_gen.py:22`** imports `_anthropic_supports_output_format`,
-  `_openai_wire_credentials`, `_resolve` from `llm.py`'s private namespace. Co-churn is real.
-  Fix: promote to a public `provider_resolution.py`.
-- **Not a finding —** `apps/api/src/providers/{cloud-models,verify}.ts` `switch (provider)`
-  blocks are compiler-exhaustive TypeScript union switches with genuinely distinct per-arm
-  logic and 1-2 commits of churn. Abstracting now would be speculative.
-
-**Already right — copy these.** `apps/dashboard/lib/catalog.ts:41` is the model:
-`ENDPOINTS: readonly EndpointDef[]` is the single registry, and marketing pages, sidebar,
-playground tabs, docs CTAs and SKILL.md generation are all `.filter()`/`.map()` derivations of
-it. `apps/api/src/mcp/` generates tools from the OpenAPI spec. `routes/document.ts:23`
-dispatches through an `OPERATIONS` dict plus Fastify `inject()` rather than re-implementing
-each operation. `search/providers.ts:415` is a clean `SearchProvider` seam with a
-three-way factory. `apps/api/src/index.ts:16` — one `registerX(app)` per route module, pure
-composition with no conditional logic.
-- **Sitemap and robots (2026-10-17):** `apps/dashboard/app/sitemap.ts` already listed the public marketing and docs pages; added `app/robots.ts` (allow `/`, disallow `/api/` and `/app/`, names `${SITE_URL}/sitemap.xml`). Live https://helixapi-dev.vercel.app/robots.txt returned 404 before.
 
 ## Task Manager names (2026-10-24, branch `fix/process-names`)
 

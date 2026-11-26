@@ -1,0 +1,8 @@
+Wire Preview, notes before building (2026-11-26)
+
+1. Helix's own here: the marketing surface is light only (`[data-surface='marketing']`): `bg-m-bg` ground, `bg-m-surface` panels, `text-m-ink` with its alpha steps, hairlines `border-m-border-faint` and `-muted`, one violet (`violet`, `violet-deep`, `violet-8`/`-12` washes), `shadow-card`.
+2. Type is Geist Sans for the menu and Geist Mono only for the request, the response and the status number; weights 400, 450 and 500 only (`font-medium`, `font-semibold`); sizes come from Tailwind's scale (`text-sm`, `text-xs`, `text-xl`).
+3. Shapes: `rounded-card` (6px) for rows and code blocks, `rounded-panel` (8px) for the floating panel, `rounded-pill` for the app button (`PillButton`). Motion keys: `duration-fast` (150ms) and `ease-out-strong`, transform and opacity only.
+4. Taken from the rejected comp, structure only: the APIs menu is a list on the left and a preview on the right (name, one sentence, request, response with its status, a docs link); focus or hover changes the preview; the phone gets its own full-height menu with the app button docked at the bottom.
+5. Left behind: the dot-matrix status numeral (Doto), the segmented tabs on the phone (fake controls), the `Discover/Extract/Act` tab labels, the icon tile on every row, mono uppercase group labels (groups are separated by space), the Open Source card and the duplicate surface rows (MCP, CLI, SDKs move to Docs, where they already lived).
+6. True data: every request and response field is checked against `openapi.yaml` (the contract `apps/api` is served from) by a test; the status codes come from the route replies (crawl 202, monitor 201, the rest 200). No latency, token or count figures appear in any preview.

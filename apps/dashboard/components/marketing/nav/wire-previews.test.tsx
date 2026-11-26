@@ -151,6 +151,13 @@ describe('wire previews against the contract', () => {
     });
   }
 
+  it('shows the key prefix the API accepts, read from the key check', () => {
+    const source = readFileSync(join(REPO, 'apps', 'api', 'src', 'core', 'api-keys.ts'), 'utf8');
+    const prefix = /const PREFIX = '([^']+)'/.exec(source)?.[1];
+    expect(prefix).toBe('helix-');
+    for (const preview of WIRE_PREVIEWS) expect(requestText(preview)).toContain(`Authorization: Bearer ${prefix}`);
+  });
+
   it('keeps invented figures out: no timing, byte, token or total field in any response', () => {
     const banned = /timingMs|bytes|tokens|usage|latency|estimated|total|count/i;
     for (const preview of WIRE_PREVIEWS) expect(responseText(preview), preview.id).not.toMatch(banned);

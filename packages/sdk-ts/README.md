@@ -11,7 +11,7 @@ pnpm add @helix/sdk
 ```ts
 import { HelixClient } from '@helix/sdk';
 
-const helix = new HelixClient({ apiKey: 'hx_...' });
+const helix = new HelixClient({ apiKey: 'helix-...' });
 
 const result = await helix.scrape({ url: 'https://example.com' });
 if (result.success) {
@@ -24,7 +24,7 @@ if (result.success) {
 `baseUrl` defaults to `http://localhost:7400/v1`, matching the local self-hosted default. Point it at your deployment for anything else:
 
 ```ts
-const helix = new HelixClient({ baseUrl: 'https://helix.yourcompany.com/v1', apiKey: 'hx_...' });
+const helix = new HelixClient({ baseUrl: 'https://helix.yourcompany.com/v1', apiKey: 'helix-...' });
 ```
 
 ## Failure semantics

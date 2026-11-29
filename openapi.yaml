@@ -15,7 +15,7 @@ info:
 
     Two distinct concepts, never conflated:
 
-    - **Helix API keys** (`Authorization: Bearer hx_...`) authenticate *you* to this
+    - **Helix API keys** (`Authorization: Bearer helix-...`) authenticate *you* to this
       Helix instance. Create as many as you like, one per project, each revocable.
     - **Provider credentials** (LLM, embedding, proxy, vector store) belong to the
       operator and are set through environment variables on the server. Helix calls
@@ -2568,7 +2568,7 @@ components:
     ApiKey:
       type: http
       scheme: bearer
-      bearerFormat: hx_...
+      bearerFormat: helix-...
       description: |
         A Helix API key. Create as many as you need, one per project; each can be
         revoked independently and carries its own rate limit and usage counter.

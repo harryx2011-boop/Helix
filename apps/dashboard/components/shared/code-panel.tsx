@@ -44,11 +44,6 @@ export function CodePanel({ chrome, label, tabs, children, className, copyText, 
           isTerminal ? 'border-border' : 'border-m-border-faint',
         )}
       >
-        <span className="flex gap-1.5">
-          <span className={cn('h-2.5 w-2.5 rounded-full', isTerminal ? 'bg-white/15' : 'bg-m-ink/12')} />
-          <span className={cn('h-2.5 w-2.5 rounded-full', isTerminal ? 'bg-white/15' : 'bg-m-ink/12')} />
-          <span className={cn('h-2.5 w-2.5 rounded-full', isTerminal ? 'bg-white/15' : 'bg-m-ink/12')} />
-        </span>
         {label && (
           <span
             className={cn(

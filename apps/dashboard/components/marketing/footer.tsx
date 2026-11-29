@@ -32,7 +32,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Tools',
     links: [
-      { label: 'Get the app', href: '/download' },
+      { label: 'Get the source', href: '/download' },
       { label: 'Canvas', href: '/canvas' },
     ],
   },

@@ -75,7 +75,7 @@ export function HeroPanel({ id }: { id?: string }) {
           disabled={false}
           formats={formats}
           onFormatsChange={selectFormats}
-          submitLabel="Get the app"
+          submitLabel="Get the source"
         />
       </div>
 

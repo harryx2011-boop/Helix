@@ -104,7 +104,7 @@ export default function BatchPage() {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <PillButton href="/download" variant="primary">
-              Get the app
+              Get the source
             </PillButton>
             <PillButton href="/docs/api-reference" variant="secondary">
               Read the docs

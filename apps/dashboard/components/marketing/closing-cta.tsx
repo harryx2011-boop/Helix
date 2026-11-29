@@ -47,7 +47,7 @@ export function ClosingCta() {
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <PillButton href="/download" variant="primary">
-            Get the app
+            Get the source
           </PillButton>
           <PillButton href={GITHUB_URL} variant="secondary">
             <GithubMark className="h-4 w-4" />

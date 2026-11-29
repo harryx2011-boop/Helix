@@ -96,7 +96,7 @@ export function CapabilityPage({ endpoint, h1, subhead, mock, features, request,
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           {isComing || def.runnable ? (
             <PillButton href="/download" variant="primary">
-              Get the app
+              Get the source
             </PillButton>
           ) : (
             <PillButton href={`/docs/${def.id}`} variant="primary">

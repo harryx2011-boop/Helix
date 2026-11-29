@@ -180,7 +180,7 @@ export default function SelfHostPage() {
         <div className="relative mx-auto max-w-[720px] py-10 text-center">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <PillButton href="/download" variant="primary">
-              Get the app
+              Get the source
             </PillButton>
             <PillButton href={GITHUB_URL} variant="secondary">
               <Terminal className="h-3.5 w-3.5" aria-hidden /> View on GitHub

@@ -17,7 +17,7 @@ export const DOCS_ROWS: readonly NavRow[] = [
 ];
 
 export const TOOL_ROWS: readonly NavRow[] = [
-  { label: 'Get the app', href: '/download' },
+  { label: 'Get the source', href: '/download' },
   { label: 'Status', href: '/status' },
 ];
 
@@ -28,5 +28,5 @@ export interface AppCta {
 
 export const APP_CTA: AppCta =
   process.env.NEXT_PUBLIC_HELIX_WEBSITE === '1'
-    ? { href: '/download', label: 'Get the app' }
+    ? { href: '/download', label: 'Get the source' }
     : { href: '/app', label: 'Open app' };

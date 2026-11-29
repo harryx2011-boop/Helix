@@ -165,7 +165,7 @@ describe('Nav, desktop menus', () => {
     render(<Nav stars="1.2k" />);
     const github = screen.getAllByRole('link', { name: 'Helix on GitHub, 1.2k stars' });
     expect(github.length).toBeGreaterThan(0);
-    expect(screen.getAllByRole('link', { name: /Open app|Get the app/ }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: /Open app|Get the source/ }).length).toBeGreaterThan(0);
   });
 });
 

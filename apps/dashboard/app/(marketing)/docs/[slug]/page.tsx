@@ -128,7 +128,7 @@ function EndpointDoc({ def, docs }: { def: EndpointDef; docs: EndpointDocs }) {
           </PillButton>
           {!isComing && def.runnable && (
             <PillButton href="/download" variant="primary">
-              Get the app
+              Get the source
             </PillButton>
           )}
         </div>

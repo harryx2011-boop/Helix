@@ -225,4 +225,24 @@ describe('Nav, phone menu', () => {
     ];
     for (const el of targets) expect(el.className, el.textContent ?? el.ariaLabel ?? '').toMatch(/min-h-11|h-11/);
   });
+
+  it('S18: Tab on the last control wraps to the first and Shift+Tab on the first wraps to the last, so focus never leaves the sheet', () => {
+    render(<Nav />);
+    fireEvent.click(trigger('Open menu'));
+    const items = [...dialog().querySelectorAll<HTMLElement>('a[href], button:not([disabled])')];
+    const first = items[0] as HTMLElement;
+    const last = items[items.length - 1] as HTMLElement;
+    const middle = items[1] as HTMLElement;
+
+    last.focus();
+    expect(fireEvent.keyDown(last, { key: 'Tab' })).toBe(false);
+    expect(document.activeElement).toBe(first);
+
+    expect(fireEvent.keyDown(first, { key: 'Tab', shiftKey: true })).toBe(false);
+    expect(document.activeElement).toBe(last);
+
+    middle.focus();
+    expect(fireEvent.keyDown(middle, { key: 'Tab' })).toBe(true);
+    expect(document.activeElement).toBe(middle);
+  });
 });

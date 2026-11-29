@@ -18,6 +18,7 @@ export interface PhoneMenuProps {
 }
 
 const DESKTOP_QUERY = '(min-width: 1024px)';
+const FOCUSABLE = 'a[href], button:not([disabled])';
 
 const headingClass = 'px-2 pb-1 pt-5 text-sm font-semibold text-m-ink';
 
@@ -61,6 +62,22 @@ export function PhoneMenu({ stars, cta }: PhoneMenuProps) {
     triggerRef.current?.focus();
   };
 
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDialogElement>) => {
+    if (e.key !== 'Tab') return;
+    const items = e.currentTarget.querySelectorAll<HTMLElement>(FOCUSABLE);
+    const first = items[0];
+    const last = items[items.length - 1];
+    const here = document.activeElement;
+    if (!first || !last) return;
+    if (e.shiftKey && (here === first || here === e.currentTarget)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && here === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
   return (
     <>
       <button
@@ -80,6 +97,7 @@ export function PhoneMenu({ stars, cta }: PhoneMenuProps) {
         id="nav-phone"
         aria-label="Menu"
         onClose={onClosed}
+        onKeyDown={onKeyDown}
         className="m-0 h-dvh max-h-none w-screen max-w-none flex-col border-0 bg-m-bg p-0 text-m-ink open:flex"
       >
         <div className="flex h-16 shrink-0 items-center justify-between border-b border-m-border-faint pl-4 pr-2">

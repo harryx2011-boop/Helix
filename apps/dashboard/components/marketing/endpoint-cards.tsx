@@ -7,49 +7,47 @@ import { IconTile } from './icon-tile';
 export interface EndpointCardItem {
   id: Endpoint;
   blurb: string;
-  fresh?: boolean;
 }
 
 export interface EndpointCardsProps {
+  /** The first item is the main one and is shown large; the rest follow as a plain list. */
   items: readonly EndpointCardItem[];
   className?: string;
 }
 
+const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet/40';
+
 export function EndpointCards({ items, className }: EndpointCardsProps) {
+  const rows = items.flatMap((item) => {
+    const def = endpointById(item.id);
+    return def ? [{ item, def }] : [];
+  });
+  const [main, ...rest] = rows;
+  if (!main) return null;
+
   return (
-    <div
-      className={cn(
-        'grid grid-cols-1 overflow-hidden rounded-panel border border-m-border-muted bg-m-surface shadow-card-sm sm:grid-cols-2 lg:grid-cols-4',
-        className,
-      )}
-    >
-      {items.map((item) => {
-        const def = endpointById(item.id);
-        if (!def) return null;
-        return (
-          <Link
-            key={def.id}
-            href={def.route}
-            className={cn(
-              'group flex min-w-0 flex-col items-center border-m-border-faint px-6 py-8 text-center transition-colors duration-200 ease-out hover:bg-m-ink/[0.031]',
-              'focus-visible:bg-m-ink/[0.031] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet/40',
-              'border-b last:border-b-0 sm:[&:nth-child(2n+1)]:border-r sm:[&:nth-last-child(-n+2)]:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0',
-            )}
-          >
-            <IconTile icon={def.icon} size="lg" />
-            <span className="mt-4 flex items-center gap-2 text-[16px] font-medium leading-tight tracking-tight text-m-ink">
-              {def.name}
-              {item.fresh && (
-                <span className="rounded-pill bg-violet-12 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-violet">New</span>
-              )}
-            </span>
-            <span className="mt-2 max-w-[240px] text-[14px] leading-relaxed text-m-ink/64">{item.blurb}</span>
-            <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-violet transition-colors duration-150 ease-out group-hover:text-violet-hover">
-              Learn more
-            </span>
-          </Link>
-        );
-      })}
+    <div className={cn('grid grid-cols-1 gap-10 px-2 sm:px-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:gap-20', className)}>
+      <Link href={main.def.route} className={cn('group flex min-w-0 flex-col items-start rounded-card', FOCUS)}>
+        <IconTile icon={main.def.icon} size="lg" />
+        <span className="mt-5 text-[28px] font-medium leading-tight tracking-tight text-m-ink">{main.def.name}</span>
+        <span className="mt-3 max-w-[460px] text-[18px] leading-relaxed text-m-ink/72">{main.item.blurb}</span>
+        <span className="mt-5 text-[14px] font-medium text-violet transition-colors duration-150 ease-out group-hover:text-violet-hover">
+          Learn more
+        </span>
+      </Link>
+
+      <ul className="flex min-w-0 flex-col gap-7">
+        {rest.map(({ item, def }) => (
+          <li key={def.id}>
+            <Link href={def.route} className={cn('group block min-w-0 rounded-card', FOCUS)}>
+              <span className="text-[16px] font-medium leading-tight tracking-tight text-m-ink transition-colors duration-150 ease-out group-hover:text-violet">
+                {def.name}
+              </span>
+              <span className="mt-1.5 block max-w-[420px] text-[14px] leading-relaxed text-m-ink/64">{item.blurb}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

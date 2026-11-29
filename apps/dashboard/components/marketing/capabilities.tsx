@@ -15,10 +15,10 @@ const TABS = ENDPOINTS.filter((e) => e.product);
 const TAB_ITEMS = TABS.map((t) => ({ id: t.id, label: t.name, icon: t.icon, group: t.group }));
 
 const CARDS: readonly EndpointCardItem[] = [
-  { id: 'search', blurb: 'Search the web and read every result in the same call.' },
   { id: 'scrape', blurb: 'One URL in, clean markdown, JSON or a screenshot out.' },
+  { id: 'search', blurb: 'Search the web and read every result in the same call.' },
   { id: 'interact', blurb: 'A browser session your agent drives: click, type, scroll, extract.' },
-  { id: 'monitor', blurb: 'Re-read on a schedule, get a diff when something changes.', fresh: true },
+  { id: 'monitor', blurb: 'Re-read on a schedule, get a diff when something changes.' },
 ];
 
 const REQUEST: Record<Endpoint, string> = {

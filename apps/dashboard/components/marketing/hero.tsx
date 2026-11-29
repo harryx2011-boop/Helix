@@ -50,7 +50,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div data-reveal className="relative mt-16 w-full min-w-0 max-w-full">
+        <div className="relative mt-16 w-full min-w-0 max-w-full">
           <HeroPanel id="ladder" />
         </div>
       </div>

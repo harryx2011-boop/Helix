@@ -88,7 +88,7 @@ export function HeroPanel({ id }: { id?: string }) {
           <div className="min-w-0 max-w-full px-4 py-4">
             <div className="w-full min-w-0 max-w-full overflow-x-auto">
               {requestDone ? (
-                <AnimatedCode key={`res-${requestKey}`} code={response} mode="scramble" resolveMs={2200} loop playOnView />
+                <AnimatedCode key={`res-${requestKey}`} code={response} mode="scramble" resolveMs={2200} playOnView={false} />
               ) : (
                 <ScrambledPlaceholder code={response} />
               )}

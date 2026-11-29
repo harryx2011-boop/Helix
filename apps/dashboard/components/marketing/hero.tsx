@@ -9,7 +9,6 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden pb-32 pt-20 sm:pt-28">
       <GridCells
-        labels={{ tl: '[ 200 OK ]', tr: '[ SCRAPE ]', bl: '[ .JSON ]', br: '[ .MD ]' }}
         clusters={[
           { col: 1, row: 2, size: 4 },
           { col: 0, row: 4, size: 3, assemble: true },

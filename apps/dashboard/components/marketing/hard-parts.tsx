@@ -4,6 +4,7 @@ import * as React from 'react';
 import { FileStack, Braces, Check, Navigation, MousePointerClick, TextCursorInput, Timer, MoveVertical, Keyboard, Camera } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { FrameBand } from './section-frame';
+import { BrowserBar } from './browser-bar';
 import { CodePanel } from '@/components/shared/code-panel';
 import { mulberry32, useReducedMotion } from '@/components/shared/ambient';
 import { AnimatedCode, type Token } from '@/components/shared/animated-code';
@@ -110,16 +111,9 @@ function DocParse({ quiet }: { quiet: boolean }) {
 
   return (
     <div ref={ref} aria-hidden="true" className="relative mt-6 select-none overflow-hidden rounded-panel border border-m-border-muted bg-m-bg">
-      <div className="flex items-center gap-1.5 border-b border-m-border-faint px-3 py-2">
-        <span className="flex gap-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-m-ink/12" />
-          <span className="h-1.5 w-1.5 rounded-full bg-m-ink/12" />
-          <span className="h-1.5 w-1.5 rounded-full bg-m-ink/12" />
-        </span>
-        <span className="flex-1 truncate rounded-card bg-m-surface px-2 py-0.5 text-center font-mono text-[11px] text-m-ink/48">
-          https://example.com/docs/<span className="text-m-ink/72">{file.name}</span>
-        </span>
-      </div>
+      <BrowserBar>
+        https://example.com/docs/<span className="text-m-ink/72">{file.name}</span>
+      </BrowserBar>
 
       <div className="relative flex items-center justify-center px-6 py-6">
         <div className="relative h-[92px] w-[76px] rounded-card border border-m-border-muted bg-m-surface p-2.5 shadow-card-sm">
@@ -216,16 +210,9 @@ function JsonExtract({ quiet }: { quiet: boolean }) {
 
   return (
     <div ref={ref} aria-hidden="true" className="relative mt-6 select-none overflow-hidden rounded-panel border border-m-border-muted bg-m-bg">
-      <div className="flex items-center gap-1.5 border-b border-m-border-faint px-3 py-2">
-        <span className="flex gap-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-m-ink/12" />
-          <span className="h-1.5 w-1.5 rounded-full bg-m-ink/12" />
-          <span className="h-1.5 w-1.5 rounded-full bg-m-ink/12" />
-        </span>
-        <span className="flex-1 truncate rounded-card bg-m-surface px-2 py-0.5 text-center font-mono text-[11px] text-m-ink/48">
-          https://example.com/pricing
-        </span>
-      </div>
+      <BrowserBar>
+        https://example.com/pricing
+      </BrowserBar>
 
       <div className="grid grid-cols-2 gap-3 px-4 py-4">
         <div className="min-w-0 rounded-card border border-m-border-muted bg-m-surface p-2.5">
@@ -308,16 +295,9 @@ function ActionGrid({ quiet }: { quiet: boolean }) {
 
   return (
     <div ref={ref} aria-hidden="true" className="relative mt-6 select-none overflow-hidden rounded-panel border border-m-border-muted bg-m-bg">
-      <div className="flex items-center gap-1.5 border-b border-m-border-faint px-3 py-2">
-        <span className="flex gap-1">
-          <span className="h-1.5 w-1.5 rounded-full bg-m-ink/12" />
-          <span className="h-1.5 w-1.5 rounded-full bg-m-ink/12" />
-          <span className="h-1.5 w-1.5 rounded-full bg-m-ink/12" />
-        </span>
-        <span className="flex-1 truncate rounded-card bg-m-surface px-2 py-0.5 text-center font-mono text-[11px] text-m-ink/48">
-          https://example.com/shop
-        </span>
-      </div>
+      <BrowserBar>
+        https://example.com/shop
+      </BrowserBar>
 
       <div className="grid grid-cols-4">
         {ACTIONS.map((action, i) => {
@@ -385,29 +365,28 @@ export function HardParts() {
           </div>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-panel border border-m-border-muted bg-m-surface sm:grid-cols-2 lg:grid-cols-3">
-          <div className="min-w-0 border-b border-m-border-muted p-6 sm:border-r sm:p-8 lg:border-b-0">
-            <p className="text-[15px] leading-relaxed">
-              <span className="font-medium text-m-ink">Document parsing.</span>{' '}
-              <span className="text-m-ink/64">PDF, DOCX, PPTX and XLSX come back as markdown, tables intact.</span>
-            </p>
+        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
+          <div className="min-w-0">
+            <h3 className="max-w-[520px] text-[20px] font-medium leading-snug tracking-tight text-m-ink">
+              PDF, DOCX, PPTX and XLSX come back as markdown, tables intact.
+            </h3>
             <DocParse quiet={false} />
           </div>
 
-          <div className="min-w-0 border-b border-m-border-muted p-6 sm:p-8 lg:border-b-0 lg:border-r">
-            <p className="text-[15px] leading-relaxed">
-              <span className="font-medium text-m-ink">JSON extraction.</span>{' '}
-              <span className="text-m-ink/64">Send a schema or a prompt; your own model fills it from the page.</span>
-            </p>
-            <JsonExtract quiet={false} />
-          </div>
+          <div className="flex min-w-0 flex-col gap-12">
+            <div className="min-w-0">
+              <h3 className="text-[16px] font-medium leading-snug tracking-tight text-m-ink">
+                Send a schema or a prompt; your own model fills it from the page.
+              </h3>
+              <JsonExtract quiet={false} />
+            </div>
 
-          <div className="min-w-0 p-6 sm:col-span-2 sm:p-8 lg:col-span-1">
-            <p className="text-[15px] leading-relaxed">
-              <span className="font-medium text-m-ink">Browser actions.</span>{' '}
-              <span className="text-m-ink/64">Click, type, scroll, wait, press and extract on any page, in one request.</span>
-            </p>
-            <ActionGrid quiet={false} />
+            <div className="min-w-0">
+              <h3 className="text-[16px] font-medium leading-snug tracking-tight text-m-ink">
+                Click, type, scroll, wait, press and extract on any page, in one request.
+              </h3>
+              <ActionGrid quiet={false} />
+            </div>
           </div>
         </div>
       </div>

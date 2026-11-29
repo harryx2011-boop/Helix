@@ -1,14 +1,12 @@
 'use client';
 
 import * as React from 'react';
-import { Bot, RefreshCw, Search, UserPlus, Wrench } from 'lucide-react';
+import { Bot } from 'lucide-react';
 import { FrameBand } from './section-frame';
-import { IconTile } from './icon-tile';
 import { CodePanel } from '@/components/shared/code-panel';
 import { AnimatedCode, type Token } from '@/components/shared/animated-code';
 
 interface UseCase {
-  icon: typeof Search;
   title: string;
   body: string;
   label: string;
@@ -22,7 +20,6 @@ const PL = (text: string): Token => ({ kind: 'plain', text });
 
 const CASES: UseCase[] = [
   {
-    icon: Search,
     title: 'Deep research',
     body: 'Search, read every result, follow the citations in one call.',
     label: 'research.sh',
@@ -38,7 +35,6 @@ const CASES: UseCase[] = [
     ],
   },
   {
-    icon: RefreshCw,
     title: 'Fresh context for chats',
     body: 'Pull the live page into context instead of a stale cached index.',
     label: 'scrape.sh',
@@ -53,7 +49,6 @@ const CASES: UseCase[] = [
     ],
   },
   {
-    icon: Wrench,
     title: 'Tools for agents',
     body: 'Every endpoint as an MCP tool. One command wires up the agent.',
     label: 'init.sh',
@@ -66,7 +61,6 @@ const CASES: UseCase[] = [
     ],
   },
   {
-    icon: UserPlus,
     title: 'Onboarding from a URL',
     body: "Read a customer's site during signup, pre-fill their workspace.",
     label: 'onboard.sh',
@@ -118,13 +112,12 @@ export function UseCases() {
                   aria-pressed={isActive}
                   onClick={() => setActive(i)}
                   className={
-                    'flex min-w-0 items-start gap-3 rounded-card border-l-2 px-4 py-3.5 text-left transition-colors duration-fast ease-out ' +
-                    (isActive ? 'border-violet bg-violet-4' : 'border-transparent hover:bg-m-ink/[0.031]')
+                    'flex min-w-0 items-start rounded-card px-4 py-3.5 text-left transition-colors duration-fast ease-out ' +
+                    (isActive ? 'bg-violet-4' : 'hover:bg-m-ink/[0.031]')
                   }
                 >
-                  <IconTile icon={c.icon} />
                   <span className="min-w-0">
-                    <span className="block text-[15px] font-medium leading-tight tracking-tight">{c.title}</span>
+                    <span className={'block text-[15px] font-medium leading-tight tracking-tight ' + (isActive ? 'text-m-ink' : 'text-m-ink/64')}>{c.title}</span>
                     <span className="mt-1 block text-[13px] leading-relaxed text-m-ink/64">{c.body}</span>
                   </span>
                 </button>

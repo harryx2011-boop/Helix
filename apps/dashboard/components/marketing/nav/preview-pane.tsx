@@ -15,7 +15,7 @@ export function PreviewPane({ preview, onNavigate }: PreviewPaneProps) {
         <h3 className="text-xl font-medium leading-tight tracking-tight text-m-ink">{preview.name}</h3>
         <p className="mt-1 text-sm text-m-ink/72">{preview.sentence}</p>
       </div>
-      <CodeBlock label={`${preview.name} request`} text={requestText(preview)} lead={preview.method} className="max-h-[13rem] shrink-0" />
+      <CodeBlock label={`${preview.name} request`} text={requestText(preview)} lead={preview.method} className="shrink-0" />
       <CodeBlock
         label={`${preview.name} response`}
         text={responseText(preview)}

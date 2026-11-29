@@ -12,7 +12,12 @@ export interface CodeBlockProps {
 export function CodeBlock({ label, text, status, lead, className }: CodeBlockProps) {
   const hasLead = Boolean(lead) && text.startsWith(lead as string);
   return (
-    <div className={cn('flex flex-col overflow-hidden rounded-card border border-m-border-faint bg-m-bg', className)}>
+    <div
+      className={cn(
+        'flex flex-col overflow-hidden rounded-card border border-m-border-faint bg-m-bg has-[pre:focus-visible]:ring-2 has-[pre:focus-visible]:ring-inset has-[pre:focus-visible]:ring-violet',
+        className,
+      )}
+    >
       {status && (
         <div className="shrink-0 border-b border-m-border-faint px-3.5 py-1.5 font-mono text-xs tabular-nums text-m-ink">
           {status}
@@ -22,7 +27,7 @@ export function CodeBlock({ label, text, status, lead, className }: CodeBlockPro
         tabIndex={0}
         role="region"
         aria-label={label}
-        className="min-h-0 flex-1 overflow-auto px-3.5 py-3 font-mono text-xs leading-relaxed text-m-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet"
+        className="min-h-0 flex-1 overflow-auto py-3 pl-3.5 pr-6 font-mono text-xs leading-relaxed text-m-ink [mask-image:linear-gradient(to_right,black_calc(100%_-_1.5rem),transparent)] focus-visible:outline-none"
       >
         <code>
           {hasLead ? <span className="text-violet-deep">{lead}</span> : null}

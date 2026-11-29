@@ -169,6 +169,19 @@ describe('Nav, desktop menus', () => {
   });
 });
 
+describe('Nav, code blocks in the APIs panel', () => {
+  it('S21: code scrolls sideways with a fade at the clipped edge, and the request block is not height-capped', () => {
+    render(<Nav />);
+    for (const kind of ['request', 'response']) {
+      const pre = document.querySelector<HTMLElement>(`#nav-apis-panel pre[aria-label$="${kind}"]`) as HTMLElement;
+      expect(pre.className).toMatch(/overflow-auto/);
+      expect(pre.className).toMatch(/mask-image:linear-gradient\(to_right/);
+    }
+    const requestBlock = document.querySelector('#nav-apis-panel pre[aria-label$="request"]')?.parentElement as HTMLElement;
+    expect(requestBlock.className).not.toMatch(/max-h-/);
+  });
+});
+
 describe('Nav, phone menu', () => {
   const dialog = () => document.getElementById('nav-phone') as HTMLDialogElement;
 

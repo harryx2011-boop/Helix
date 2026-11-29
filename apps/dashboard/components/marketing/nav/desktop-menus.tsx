@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { ChevronDown } from '@/components/icons/lucide';
 import { cn } from '@/lib/utils';
 import { NAV_MENUS, type MenuId } from './menus';
+import { placePanel } from './panel-geometry';
 import { PanelShell, type PanelGeometry } from './panel-shell';
 
 const ORIGIN: PanelGeometry = { left: 0, originX: 0 };
@@ -32,8 +33,8 @@ export function DesktopMenus() {
     const menu = NAV_MENUS.find((m) => m.id === id);
     const trigger = triggers.current[id];
     if (menu && trigger) {
-      const left = menu.anchor === 'edge' ? 0 : trigger.offsetLeft;
-      setGeometry((g) => ({ ...g, [id]: { left, originX: trigger.offsetLeft + trigger.offsetWidth / 2 - left } }));
+      const gutter = parseFloat(getComputedStyle(trigger.offsetParent ?? trigger).paddingLeft) || 0;
+      setGeometry((g) => ({ ...g, [id]: placePanel(menu.anchor, trigger, gutter) }));
     }
     setInstant(byKeyboard);
     setOpen(id);

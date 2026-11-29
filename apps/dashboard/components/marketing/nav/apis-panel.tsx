@@ -63,7 +63,7 @@ export function ApisPanel({ open, onNavigate }: PanelProps) {
           )),
         )}
       </ul>
-      <div className="min-h-0 overflow-y-auto">
+      <div className="min-h-0 overflow-y-auto [mask-image:linear-gradient(to_bottom,black_calc(100%_-_1.5rem),transparent)]">
         <PreviewPane preview={previewById(shown)} onNavigate={onNavigate} />
       </div>
     </div>

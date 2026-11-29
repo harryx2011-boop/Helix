@@ -16,6 +16,7 @@ const triggerClass =
 export function DesktopMenus() {
   const [open, setOpen] = React.useState<MenuId | null>(null);
   const [instant, setInstant] = React.useState(false);
+  const [scrimTop, setScrimTop] = React.useState(0);
   const [geometry, setGeometry] = React.useState<Partial<Record<MenuId, PanelGeometry>>>({});
   const navRef = React.useRef<HTMLElement>(null);
   const triggers = React.useRef<Partial<Record<MenuId, HTMLButtonElement | null>>>({});
@@ -36,6 +37,9 @@ export function DesktopMenus() {
       const gutter = parseFloat(getComputedStyle(trigger.offsetParent ?? trigger).paddingLeft) || 0;
       setGeometry((g) => ({ ...g, [id]: placePanel(menu.anchor, trigger, gutter) }));
     }
+    const here = document.activeElement;
+    if (!byKeyboard && here instanceof HTMLElement && here !== trigger && navRef.current?.contains(here)) here.blur();
+    setScrimTop(navRef.current?.closest('header')?.getBoundingClientRect().bottom ?? 0);
     setInstant(byKeyboard);
     setOpen(id);
   };
@@ -87,6 +91,16 @@ export function DesktopMenus() {
       }}
       className="ml-6 hidden items-stretch gap-1 lg:flex"
     >
+      {open && (
+        <div
+          aria-hidden
+          data-nav-scrim
+          style={{ top: scrimTop }}
+          className={cn('pointer-events-none fixed inset-x-0 bottom-0', !instant && 'motion-safe:animate-fade-in')}
+        >
+          <div className="h-full bg-m-bg opacity-90" />
+        </div>
+      )}
       {NAV_MENUS.map(({ id, label, Panel }) => (
         <div key={id} className="flex items-center" onPointerEnter={(e) => e.pointerType === 'mouse' && openMenu(id, false)}>
           <button

@@ -169,6 +169,34 @@ describe('Nav, desktop menus', () => {
   });
 });
 
+describe('Nav, one trigger looks active at a time', () => {
+  it('S22: hovering a trigger drops the keyboard focus ring left on another trigger', () => {
+    render(<Nav />);
+    trigger('Tools').focus();
+    fireEvent.pointerEnter(trigger('APIs'), mouse);
+    expect(document.activeElement).not.toBe(trigger('Tools'));
+    expect(trigger('APIs').getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('S23: hovering the trigger that already has focus keeps focus', () => {
+    render(<Nav />);
+    trigger('Docs').focus();
+    fireEvent.pointerEnter(trigger('Docs'), mouse);
+    expect(document.activeElement).toBe(trigger('Docs'));
+  });
+
+  it('S24: an open menu dims the page behind it so no half-covered text shows past the panel', () => {
+    render(<Nav />);
+    expect(document.querySelector('[data-nav-scrim]')).toBeNull();
+    fireEvent.pointerEnter(trigger('Docs'), mouse);
+    const scrim = document.querySelector('[data-nav-scrim]') as HTMLElement;
+    expect(scrim.getAttribute('aria-hidden')).toBe('true');
+    expect(scrim.className).toContain('pointer-events-none');
+    fireEvent.pointerDown(document.body);
+    expect(document.querySelector('[data-nav-scrim]')).toBeNull();
+  });
+});
+
 describe('Nav, code blocks in the APIs panel', () => {
   it('S21: code scrolls sideways with a fade at the clipped edge, and the request block is not height-capped', () => {
     render(<Nav />);

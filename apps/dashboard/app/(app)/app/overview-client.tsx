@@ -4,9 +4,11 @@ import * as React from 'react';
 import { useAppSession } from '@/components/app/session-provider';
 import Link from 'next/link';
 import { Check, Copy, Eye, EyeOff, FileText, Plug } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { PageFrame, FrameRow, FrameHeading, FrameCells, FrameTag } from '@/components/app/page-frame';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { PageFrame, FrameRow, FrameHeading, FrameCells } from '@/components/app/page-frame';
 import { CharChart } from '@/components/app/char-chart';
 import { ConnectSheet } from '@/components/app/connect-sheet';
 import { HOSTED, MCP_URL, SITE_URL } from '@/lib/mode';
@@ -105,7 +107,7 @@ function ActiveBrowsersRow() {
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2 whitespace-nowrap">
             <span className="text-[15px] font-medium leading-tight text-foreground">Active Browsers</span>
-            <FrameTag tone="accent">live</FrameTag>
+            <Badge variant="success">Live</Badge>
           </div>
           <span className="text-[13px] text-muted-foreground">Interact sessions currently open on this instance</span>
         </div>
@@ -214,11 +216,17 @@ function AgentIntegrations({ initialOpen }: { initialOpen: boolean }) {
           Set up an agent
         </Button>
       </div>
-      <div className="flex flex-col divide-y divide-border border-t border-border">
+      <Tabs defaultValue="skill" className="border-t border-border px-6 py-3">
+        <TabsList className="h-auto bg-transparent p-0">
+          {rows.map((row) => (
+            <TabsTrigger key={row.id} value={row.id}>
+              {row.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
         {rows.map((row) => (
-          <div key={row.id} className="flex items-center justify-between gap-3 px-6 py-3">
+          <TabsContent key={row.id} value={row.id} className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 flex-col gap-0.5">
-              <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">{row.label}</span>
               {row.description && <span className="truncate text-xs text-muted-foreground">{row.description}</span>}
               {row.lines?.map((line) => (
                 <span key={line} className="truncate font-mono text-xs text-foreground">
@@ -253,9 +261,9 @@ function AgentIntegrations({ initialOpen }: { initialOpen: boolean }) {
                 {rowState(row.id) === 'failed' ? 'Copy failed' : rowState(row.id) === 'copied' ? 'Copied' : 'Copy'}
               </Button>
             )}
-          </div>
+          </TabsContent>
         ))}
-      </div>
+      </Tabs>
       <ConnectSheet open={open} onOpenChange={setOpen} apiKey={apiKey} />
     </>
   );

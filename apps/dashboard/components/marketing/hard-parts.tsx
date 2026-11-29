@@ -366,7 +366,7 @@ export function HardParts() {
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-16">
-          <div className="min-w-0">
+          <div className="min-w-0 lg:self-center">
             <h3 className="max-w-[520px] text-[20px] font-medium leading-snug tracking-tight text-m-ink">
               PDF, DOCX, PPTX and XLSX come back as markdown, tables intact.
             </h3>

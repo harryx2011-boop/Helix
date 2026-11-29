@@ -32,3 +32,15 @@ No frame reaches 3 signs, so no frame is marked "redo" on the sign count. The la
 1. The phone sheet does not hold focus. Eighty Tab presses left it, so a keyboard or screen-reader user can reach the page behind the full-screen menu.
 2. The APIs panel at 1024 wide sits flush against the left edge of the screen and off the header grid, and its code blocks are cut (request block loses its closing brace, response block is cut mid-line) with nothing telling the reader they scroll. At 1440 the same blocks lose the end of the long markdown line at the right edge.
 3. State is unclear while hovering: with the APIs panel opened by mouse, the Tools trigger keeps a full keyboard focus ring from the earlier step, so two triggers look selected. Alongside it, the Docs panel leaves a stray piece of the headline showing beside its edge.
+
+## Fixed on 2026-11-29
+
+Code changes only. No frame was re-shot, so each fix below is proven by a test and the typecheck, not by a new frame.
+
+1. Phone sheet focus: the sheet already used `showModal()`. A native modal still lets Tab leave the page for the browser's own controls, so focus ended on the body. The dialog now wraps Tab at both ends (test S18). Re-run the 80-Tab check to confirm in a browser.
+2. APIs panel at 1024: it now starts on the header's left padding instead of the screen edge (`placePanel`, S19 and S20). The request block's 13rem cap is gone, so its closing brace shows. Code blocks fade at the right edge and the pane fades at the bottom; the focus ring moved to the block so the mask does not hide it (S21).
+3. Tools ring and Docs fragment: a hover open now blurs a focused trigger of another menu (S22, S23). An open menu puts a page-colour scrim at 90 percent under the panels, which hides the piece of headline showing past the Docs panel (S24).
+
+Also done today from Harry's critic picks: no fake window dots in code panels, "Get the source" on every link to the download page, and the app sidebar labels in sentence case with the three format names as plain tabs.
+
+Not proven without new frames: the panel's left edge at 1024 and 1440, the fade, the scrim colour and strength, and that the 80-Tab check now passes.

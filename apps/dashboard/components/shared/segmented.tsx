@@ -52,16 +52,13 @@ export function Segmented<T extends string>({ items, value, onChange, className,
       className={cn(
         'relative inline-flex items-end',
         grouped
-          ? 'w-max before:absolute before:inset-x-0 before:bottom-0 before:top-5 before:rounded-pill before:border before:border-m-border-muted before:bg-m-bg'
+          ? 'w-max before:absolute before:inset-0 before:rounded-pill before:border before:border-m-border-muted before:bg-m-bg'
           : 'max-w-full rounded-pill border border-m-border-muted bg-m-bg',
         className,
       )}
     >
       {groups.map((group, gi) => (
         <div key={group.label || gi} className="relative flex min-w-0 flex-col">
-          {grouped && (
-            <span className="mb-1 pl-3.5 font-mono text-[11px] uppercase tracking-wide text-m-ink/48">{group.label}</span>
-          )}
           <div className="flex p-1">
             {group.items.map((item) => {
               const Icon = item.icon;

@@ -5,7 +5,7 @@ import { FileStack, Braces, Check, Navigation, MousePointerClick, TextCursorInpu
 import { cn } from '@/lib/utils';
 import { FrameBand } from './section-frame';
 import { CodePanel } from '@/components/shared/code-panel';
-import { CodeRain, mulberry32, useReducedMotion } from '@/components/shared/ambient';
+import { mulberry32, useReducedMotion } from '@/components/shared/ambient';
 import { AnimatedCode, type Token } from '@/components/shared/animated-code';
 
 function useInView(ref: React.RefObject<Element | null>): boolean {
@@ -373,13 +373,6 @@ export function HardParts() {
 
       <div className="py-16">
         <div className="relative mx-auto max-w-[640px] px-6 py-6 text-center">
-          <CodeRain
-            cols={22}
-            rows={6}
-            density={0.45}
-            seed={73}
-            className="hidden -inset-y-10 -inset-x-24 sm:block [mask-image:radial-gradient(ellipse_at_center,transparent_46%,black_66%,transparent_100%)]"
-          />
           <div className="relative">
             <h2 className="mx-auto max-w-[560px] text-[28px] font-normal leading-[1.1] tracking-tighter sm:text-[36px]">
               The messy parts of the web,

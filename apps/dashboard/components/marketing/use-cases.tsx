@@ -3,7 +3,6 @@
 import * as React from 'react';
 import { Bot, RefreshCw, Search, UserPlus, Wrench } from 'lucide-react';
 import { FrameBand } from './section-frame';
-import { AsciiNoise } from '@/components/shared/ascii-fields';
 import { IconTile } from './icon-tile';
 import { CodePanel } from '@/components/shared/code-panel';
 import { AnimatedCode, type Token } from '@/components/shared/animated-code';
@@ -96,12 +95,6 @@ export function UseCases() {
 
       <div className="relative py-16">
         <div className="relative mx-auto max-w-[640px] px-6 py-6 text-center">
-          <AsciiNoise
-            cols={120}
-            rows={18}
-            seed={131}
-            className="absolute -inset-x-24 -inset-y-10 hidden overflow-hidden opacity-80 sm:block [mask-image:radial-gradient(ellipse_at_center,transparent_40%,black_68%,transparent_100%)]"
-          />
           <div className="relative">
             <h2 className="mx-auto max-w-[560px] text-[28px] font-normal leading-[1.1] tracking-tighter sm:text-[36px]">
               Give your agents

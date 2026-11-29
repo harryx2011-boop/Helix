@@ -1,7 +1,5 @@
 import { HeroPanel } from './hero-panel';
-import { GridCells, AsciiHelix } from '@/components/shared/ambient';
-import { AsciiFluid } from '@/components/shared/ascii-fluid';
-import { AsciiNoise } from '@/components/shared/ascii-fields';
+import { GridCells } from '@/components/shared/ambient';
 import { PillButton } from '@/components/shared/pill-button';
 import { GithubMark } from './github-mark';
 import { SetupPrompt } from './setup-prompt';
@@ -22,25 +20,6 @@ export function Hero() {
         fade="bottom"
       />
 
-      <AsciiNoise
-        cols={150}
-        rows={24}
-        seed={7}
-        className="absolute left-1/2 top-6 hidden -translate-x-1/2 opacity-50 md:block [mask-image:radial-gradient(ellipse_at_center,transparent_26%,black_52%,transparent_78%)]"
-      />
-      <AsciiFluid
-        cols={30}
-        rows={12}
-        seed={71}
-        className="absolute left-0 top-[36%] hidden lg:block [mask-image:linear-gradient(to_right,black_70%,transparent)]"
-      />
-      <AsciiFluid
-        cols={30}
-        rows={12}
-        seed={83}
-        className="absolute right-0 top-[36%] hidden lg:block [mask-image:linear-gradient(to_left,black_70%,transparent)]"
-      />
-
       <div className="mx-auto flex min-w-0 max-w-container flex-col items-center px-4 text-center">
         <h1
           data-reveal
@@ -52,23 +31,6 @@ export function Hero() {
         </h1>
 
         <div className="relative flex flex-col items-center">
-          <AsciiHelix
-            orientation="horizontal"
-            cols={32}
-            rows={13}
-            pitch={22}
-            seed={5}
-            className="absolute right-full top-1/2 hidden -translate-x-6 -translate-y-1/2 lg:block"
-          />
-          <AsciiHelix
-            orientation="horizontal"
-            cols={32}
-            rows={13}
-            pitch={22}
-            seed={9}
-            className="absolute left-full top-1/2 hidden -translate-y-1/2 translate-x-6 lg:block"
-          />
-
           <p data-reveal className="mt-5 max-w-[560px] text-[18px] leading-relaxed text-m-ink/72">
             Scrape, parse, search and crawl — on your own keys.{' '}
             <span className="rounded-card bg-m-ink/[0.039] px-1.5 py-0.5">Completely open source, run it locally.</span>

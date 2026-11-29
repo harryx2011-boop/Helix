@@ -5,7 +5,6 @@ import Link from 'next/link';
 import { Braces } from 'lucide-react';
 import { ENDPOINTS } from '@/lib/catalog';
 import { FrameBand } from './section-frame';
-import { AsciiNoise } from '@/components/shared/ascii-fields';
 import { CodePanel } from '@/components/shared/code-panel';
 import { AnimatedCode } from '@/components/shared/animated-code';
 import { Segmented } from '@/components/shared/segmented';
@@ -205,12 +204,6 @@ export function Capabilities() {
 
       <div className="py-16">
         <div className="relative mx-auto max-w-[640px] px-6 py-6 text-center">
-          <AsciiNoise
-            cols={120}
-            rows={18}
-            seed={41}
-            className="absolute -inset-x-24 -inset-y-10 hidden overflow-hidden opacity-80 sm:block [mask-image:radial-gradient(ellipse_at_center,transparent_40%,black_68%,transparent_100%)]"
-          />
           <div className="relative">
             <h2 className="mx-auto max-w-[560px] text-[28px] font-normal leading-[1.1] tracking-tighter sm:text-[36px]">
               Read, search, and act on the web.

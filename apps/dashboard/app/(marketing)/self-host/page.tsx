@@ -4,7 +4,6 @@ import { Terminal } from '@/components/icons/lucide';
 import { PillButton } from '@/components/shared/pill-button';
 import { CodePanel, CodeBlock } from '@/components/shared/code-panel';
 import { HeroField } from '@/components/marketing/hero-field';
-import { ScrollStrip } from '@/components/marketing/scroll-strip';
 import { AsciiFluid } from '@/components/shared/ascii-fluid';
 import { GITHUB_URL } from '@/lib/github-stars';
 
@@ -110,8 +109,6 @@ export default function SelfHostPage() {
         </div>
       </section>
 
-      <ScrollStrip seed={31} direction="right" className="mt-16" />
-
       <section className="mx-auto mt-16 max-w-[880px] animate-fade-up">
         <h2 id="security" className="text-[28px] font-normal leading-tight tracking-tight lg:text-[36px]">
           Your keys, your bill, your providers.
@@ -135,8 +132,6 @@ export default function SelfHostPage() {
           </CodePanel>
         </div>
       </section>
-
-      <ScrollStrip seed={37} direction="left" className="mt-16" />
 
       <section className="mx-auto mt-16 max-w-[880px] animate-fade-up">
         <h2 className="text-[28px] font-normal leading-tight tracking-tight lg:text-[36px]">

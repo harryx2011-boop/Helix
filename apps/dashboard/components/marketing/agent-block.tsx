@@ -1,11 +1,9 @@
 import { FrameBand } from './section-frame';
-import { ScrollStrip } from './scroll-strip';
 import { AsciiFlow } from '@/components/shared/ascii-fields';
 
 export function AgentBlock() {
   return (
     <>
-    <ScrollStrip seed={19} direction="right" />
     <section className="bg-m-bg-lighter px-6 py-16 sm:px-10">
       <div className="relative">
         <div

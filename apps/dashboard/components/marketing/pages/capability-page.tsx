@@ -5,7 +5,6 @@ import { AnimatedCode, type AnimatedCodeMode } from '@/components/shared/animate
 import { BentoCard, EvidenceChip } from '@/components/marketing/bento';
 import { MeterPanel, type MeterRow } from '@/components/marketing/meter';
 import { HeroField, type HeroMotif } from '@/components/marketing/hero-field';
-import { ScrollStrip } from '@/components/marketing/scroll-strip';
 import { AsciiFlow, AsciiOrbit } from '@/components/shared/ascii-fields';
 import { endpointById } from '@/lib/catalog';
 import type { Endpoint } from '@/lib/endpoints';
@@ -133,8 +132,6 @@ export function CapabilityPage({ endpoint, h1, subhead, mock, features, request,
           ))}
         </div>
       </section>
-
-      <ScrollStrip seed={seed} direction={seed % 2 ? 'left' : 'right'} className="mt-16" />
 
       <section className="mx-auto mt-16 max-w-[960px] animate-fade-up">
         <div className="relative">

@@ -16,7 +16,6 @@ export function ClosingCta() {
         cell={100}
         fade="none"
         density={10}
-        labels={{ tl: '[ SEARCH ]', tr: '[ INTERACT ]', bl: '[ SCRAPE ]', br: '[ CRAWL ]' }}
         clusters={[
           { col: 2, row: 1, size: 3, assemble: true },
           { col: 9, row: 3, size: 4, accent: true, assemble: true },

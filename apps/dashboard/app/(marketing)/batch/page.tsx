@@ -6,7 +6,6 @@ import { AnimatedCode } from '@/components/shared/animated-code';
 import { BentoCard, EvidenceChip } from '@/components/marketing/bento';
 import { MeterPanel } from '@/components/marketing/meter';
 import { HeroField } from '@/components/marketing/hero-field';
-import { ScrollStrip } from '@/components/marketing/scroll-strip';
 import { AsciiFlow } from '@/components/shared/ascii-fields';
 
 export const metadata: Metadata = {
@@ -133,8 +132,6 @@ export default function BatchPage() {
           ))}
         </div>
       </section>
-
-      <ScrollStrip seed={SEED} direction={SEED % 2 ? 'left' : 'right'} className="mt-16" />
 
       <section className="mx-auto mt-16 max-w-[960px] animate-fade-up">
         <div className="relative">

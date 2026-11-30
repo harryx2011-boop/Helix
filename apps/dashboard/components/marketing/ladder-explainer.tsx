@@ -89,7 +89,6 @@ export function LadderExplainer({ playKey, className }: LadderExplainerProps) {
 
   return (
     <div className={cn('min-w-0 max-w-full font-mono text-[12px]', className)}>
-      <p className="mb-2 tracking-wide text-m-ink/48">[ EXPLAINER ]</p>
       <div className="w-full max-w-full min-w-0 overflow-x-auto">
         <div className="grid grid-cols-3 gap-px overflow-hidden rounded-card border border-m-border-muted bg-m-border-muted">
           {TIERS.map((tier, i) => {

@@ -29,7 +29,9 @@ describe('Segmented tab strip', () => {
     renderStrip();
     for (const tab of screen.getAllByRole('tab')) {
       expect(tab.className).toContain('min-h-10');
-      expect(tab.querySelector('svg')?.getAttribute('class')).toContain('hidden sm:block');
+      const icon = tab.querySelector('svg')?.getAttribute('class')?.split(' ') ?? [];
+      expect(icon).toContain('hidden');
+      expect(icon).toContain('sm:block');
     }
   });
 });

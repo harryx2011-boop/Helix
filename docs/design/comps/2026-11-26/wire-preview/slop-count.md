@@ -44,3 +44,27 @@ Code changes only. No frame was re-shot, so each fix below is proven by a test a
 Also done today from Harry's critic picks: no fake window dots in code panels, "Get the source" on every link to the download page, and the app sidebar labels in sentence case with the three format names as plain tabs.
 
 Not proven without new frames: the panel's left edge at 1024 and 1440, the fade, the scrim colour and strength, and that the 80-Tab check now passes.
+
+## After the merge and fixes, 2026-11-30
+
+Branch `restart/1.0.0` after merging `main` (merge commit `edabf1f`), `next dev` on port 3412 from the worktree, headless Chrome, `shoot.mjs` unchanged. Frames are in `frames-after-fixes/` (11 frames plus `run-log.json`); `frames/` keeps the 2026-11-29 shots for comparison. All 11 new frames were opened. The page hydrated and every panel opened. As before, the script records no console or page errors.
+
+The page behind the panel now comes from `main`: no ASCII or code rain, no mono bracket labels, no eyebrows over the tab strip. Harry's "keep all of it" pieces remain (frame band, hero grid, pixel squares).
+
+| Frame | Signs found | Count | Fix check |
+|---|---|---|---|
+| rest-1440 | 20 decoration: pixel squares around the hero (kept by Harry's ruling). No eyebrows, no mono labels. | 1 | Hero button, prompt-box submit and top banner all say "Get the source". |
+| apis-open-first-1440 | None. Pixel squares are faint behind the panel. Panel: 0. | 0 | Panel left edge at x 180 (header container), logo at 192, not the screen edge. Request block shows its closing brace. Long markdown line fades at the right edge; response block fades at the bottom. One focus ring (APIs). |
+| apis-keyboard-middle-1440 | None. | 0 | One focus ring, on Extract. APIs trigger shows a tint only. |
+| docs-open-1440 | None. | 0 | Headline fragment: the bold "r" of "frontier" is gone; a very faint trace remains under the scrim at x 845. Scrim dims the page. |
+| tools-open-1440 | None. | 0 | One focus ring (Tools). Menu reads "Get the source", "Status". |
+| apis-hover-crawl-1440 | None. | 0 | Hover: APIs tint only, Tools has no ring (was two triggers active before). |
+| apis-open-1024 | None. | 0 | Panel left 16, right 914, inside the header padding (was left 0); `run-log.json` panel box agrees. Request block ends with its closing brace. Response block fades at the bottom. |
+| phone-closed-390 | None. | 0 | Banner and both hero buttons say "Get the source". Tab strip still cut at "Parse" (Crawl off screen); not changed by this work. |
+| phone-open-390 | 1 small label ("APIs" group heading, carries grouping). | 0 | No window dots, sentence-case labels. |
+| phone-open-scrolled-390 | 2 small labels ("Docs", "Tools"), at the limit, carry grouping. | 0 | Tools list reads "Get the source". |
+| phone-open-720x450-zoom200 | 1 small label ("APIs"). | 0 | Sheet scrolls, "Open app" dock stays. |
+
+No frame reaches 3 signs. Phone sheet focus: `run-log.json` reports "focus stayed inside the sheet over 80 Tab presses" as `true` (was `false`).
+
+Open items: the phone tab strip clips Crawl; the very faint "r" trace under the Docs panel.

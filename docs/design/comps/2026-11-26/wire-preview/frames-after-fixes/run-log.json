@@ -1,0 +1,195 @@
+[
+  {
+    "name": "frame",
+    "value": "rest-1440"
+  },
+  {
+    "name": "tab to APIs",
+    "value": true
+  },
+  {
+    "name": "after Enter",
+    "value": {
+      "expanded": "true",
+      "open": "true",
+      "visibility": "visible"
+    }
+  },
+  {
+    "name": "shown on open",
+    "value": "Scrape"
+  },
+  {
+    "name": "frame",
+    "value": "apis-open-first-1440"
+  },
+  {
+    "name": "focus after Down from trigger",
+    "value": "scrape"
+  },
+  {
+    "name": "focus after two more Down",
+    "value": "extract"
+  },
+  {
+    "name": "shown by keyboard",
+    "value": "Extract"
+  },
+  {
+    "name": "frame",
+    "value": "apis-keyboard-middle-1440"
+  },
+  {
+    "name": "Tab from list",
+    "value": "Extract request"
+  },
+  {
+    "name": "Tab again",
+    "value": "Extract response"
+  },
+  {
+    "name": "Tab third",
+    "value": "A"
+  },
+  {
+    "name": "after Escape",
+    "value": {
+      "active": "nav-apis-trigger",
+      "state": {
+        "expanded": "false",
+        "open": "false",
+        "visibility": "hidden"
+      }
+    }
+  },
+  {
+    "name": "focus",
+    "value": "nav-docs-trigger"
+  },
+  {
+    "name": "Docs after Space",
+    "value": {
+      "expanded": "true",
+      "open": "true",
+      "visibility": "visible"
+    }
+  },
+  {
+    "name": "frame",
+    "value": "docs-open-1440"
+  },
+  {
+    "name": "Tools after Enter",
+    "value": {
+      "expanded": "true",
+      "open": "true",
+      "visibility": "visible"
+    }
+  },
+  {
+    "name": "frame",
+    "value": "tools-open-1440"
+  },
+  {
+    "name": "hover opens APIs",
+    "value": {
+      "expanded": "true",
+      "open": "true",
+      "visibility": "visible"
+    }
+  },
+  {
+    "name": "shown 40ms after entering Crawl",
+    "value": "Scrape"
+  },
+  {
+    "name": "shown after rest on Crawl",
+    "value": "Crawl"
+  },
+  {
+    "name": "frame",
+    "value": "apis-hover-crawl-1440"
+  },
+  {
+    "name": "outside click closes",
+    "value": {
+      "expanded": "false",
+      "open": "false",
+      "visibility": "hidden"
+    }
+  },
+  {
+    "name": "frame",
+    "value": "apis-open-1024"
+  },
+  {
+    "name": "panel box 1024",
+    "value": {
+      "left": 16,
+      "right": 914,
+      "width": 898,
+      "bottom": 685.5,
+      "docScrollW": 1024
+    }
+  },
+  {
+    "name": "200 percent zoom (720x450) sheet",
+    "value": {
+      "open": true,
+      "scrolls": true,
+      "dockBottom": 450,
+      "vh": 450,
+      "pageScrollW": 720
+    }
+  },
+  {
+    "name": "frame",
+    "value": "phone-open-720x450-zoom200"
+  },
+  {
+    "name": "frame",
+    "value": "phone-closed-390"
+  },
+  {
+    "name": "phone open",
+    "value": {
+      "open": true,
+      "w": 390,
+      "h": 844,
+      "overflow": "hidden",
+      "active": "Close menu",
+      "scrollW": 390
+    }
+  },
+  {
+    "name": "frame",
+    "value": "phone-open-390"
+  },
+  {
+    "name": "frame",
+    "value": "phone-open-scrolled-390"
+  },
+  {
+    "name": "phone Tab 1",
+    "value": "A"
+  },
+  {
+    "name": "phone after Escape",
+    "value": {
+      "open": false,
+      "active": "Open menu",
+      "overflow": ""
+    }
+  },
+  {
+    "name": "phone after Close button",
+    "value": {
+      "open": false,
+      "active": "Open menu"
+    }
+  },
+  {
+    "name": "focus stayed inside the sheet over 80 Tab presses",
+    "value": true
+  }
+]

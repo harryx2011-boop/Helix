@@ -64,3 +64,7 @@ One focus ring per frame in all six desktop frames (trigger or row, never both).
 | phone-open-720x450-zoom200 | 0 | 1 ("APIs") | none |
 
 No frame reaches 3 signs.
+
+## Status after the fix pass
+
+Rows 1 to 6 are fixed and proven on pixels in `frames-after-critic/` (see the last section of `slop-count.md`). Rows 7 to 10 are taste calls and stay for Harry. Not a critic row: the app overview now has an empty cell where the Active Browsers row was removed.

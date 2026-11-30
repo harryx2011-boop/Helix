@@ -68,3 +68,26 @@ The page behind the panel now comes from `main`: no ASCII or code rain, no mono 
 No frame reaches 3 signs. Phone sheet focus: `run-log.json` reports "focus stayed inside the sheet over 80 Tab presses" as `true` (was `false`).
 
 Open items: the phone tab strip clips Crawl; the very faint "r" trace under the Docs panel.
+
+## After the critic pass (frames-after-critic, 2026-11-29)
+
+Branch `restart/1.0.0` after the fixes for `critic.md` rows 1 to 6 and leftovers 3 and 4, `next dev` on port 3412 (headless Chrome, BelowNormal, 4 cores), `shoot.mjs` plus one new frame (the app overview at 1440, with the demo key string `helix-demo-key-0000`, which is not a secret). All 12 frames opened and read. Total CPU before the run 32.9 percent (PowerShell counter) and 39 percent (`resources_now`); 42.6 percent right after the server stopped. The server was stopped by its PID tree (root 7044).
+
+| Frame | Signs found | Small labels | What the pixels show |
+|---|---|---|---|
+| rest-1440 | 1 (20: pixel squares, kept by Harry's ruling) | 0 | Endpoint tabs now set in sans, inactive tabs darker; strip is narrower. |
+| apis-open-first-1440 | 0 | 0 | Page behind the panel is plain page colour. "Scrape docs" is visible under the response block; the response scrolls inside its box (last line half cut, as a scroll cue). One focus ring. |
+| apis-keyboard-middle-1440 | 0 | 0 | Extract ringed and shown, "Extract docs" in view. APIs trigger shows a tint only. |
+| apis-hover-crawl-1440 | 0 | 0 | "Crawl docs" sits under the response block, no empty hole under it. |
+| apis-open-1024 | 0 | 0 | Panel inside the gutter (left 16); "Document docs" in view; no trace of the page. |
+| docs-open-1440 | 0 | 0 | Leftover 1 holds: nothing of the headline, the pixel squares or the grid shows past the panel. |
+| tools-open-1440 | 0 | 0 | Same: plain page below the panel. |
+| phone-closed-390 | 0 | 0 | Leftover 2 holds: Search, Map, Scrape, Parse and Crawl all fit inside the column; each tab is 40 px tall (80 px in the 2x frame); icons are hidden on the phone. |
+| phone-open-390 | 0 | 1 ("APIs") | Unchanged. |
+| phone-open-scrolled-390 | 0 | 2 ("Docs", "Tools") | Unchanged. |
+| phone-open-720x450-zoom200 | 0 | 1 ("APIs") | Unchanged. |
+| app-1440-overview | 0 | 4 (sidebar group headings "Playground", "Utilities", "Instance", "Account") | Leftover 4: SKILL.md, CLI and MCP read as three plain tabs, sentence-case sidebar headings, no "[ LIVE ]", no Active Browsers row. The cell where that row sat is now empty apart from the ASCII art at its bottom (a layout hole, listed for Harry). Four sidebar headings is over the cap of 2 on one screen; they carry grouping, and whether sidebar headings count as chrome was left as Harry's call in `wave3-critic.md`. |
+
+No frame reaches 3 signs. `run-log.json` agrees with the earlier run: Escape returns focus to the trigger, focus stays inside the sheet over 80 Tab presses, the app overview has the sidebar and reports no "active browsers" text.
+
+Leftover 3 (window dots) has no frame: the evidence chip and the browser bar are on inner capability pages and the Hard parts block, outside the 12 frames. It is proven by the test in `components/marketing/window-dots.test.tsx` only.

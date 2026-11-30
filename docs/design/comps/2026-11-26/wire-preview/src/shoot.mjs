@@ -197,6 +197,21 @@ try {
     trapped = trapped && (await evaluate(`document.getElementById('nav-phone').contains(document.activeElement)`));
   }
   note('focus stayed inside the sheet over 80 Tab presses', trapped);
+
+  const appUrl = new URL('/app', siteUrl).href;
+  await viewport(1440, 900);
+  await send('Page.navigate', { url: appUrl });
+  await sleep(4000);
+  await evaluate(`localStorage.setItem('helix.apiKey', 'helix-demo-key-0000'); true`);
+  await send('Page.navigate', { url: appUrl });
+  for (let i = 0; i < 120; i++) {
+    await sleep(500);
+    const ready = await evaluate(`document.readyState === 'complete' && document.body.innerText.includes('Overview')`).catch(() => false);
+    if (ready) break;
+  }
+  await sleep(1500);
+  note('app overview', await evaluate(`({ path: location.pathname, sidebar: !!document.querySelector('nav[aria-label="App navigation"]'), headings: [...document.querySelectorAll('nav[aria-label="App navigation"] h3')].map((h) => h.textContent), activeBrowsersText: /active browsers/i.test(document.body.innerText) })`));
+  await shot('app-1440-overview');
 } finally {
   writeFileSync(join(framesDir, 'run-log.json'), JSON.stringify(log, null, 2));
   ws.close();

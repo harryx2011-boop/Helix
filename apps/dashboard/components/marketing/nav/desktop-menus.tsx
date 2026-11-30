@@ -11,7 +11,7 @@ import { PanelShell, type PanelGeometry } from './panel-shell';
 const ORIGIN: PanelGeometry = { left: 0, originX: 0 };
 
 const triggerClass =
-  'flex items-center gap-1 rounded-card px-3 py-2 text-sm text-m-ink/72 transition-colors duration-fast ease-out-strong hover:text-m-ink focus-visible:text-m-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet data-[open=true]:bg-m-ink/[0.039] data-[open=true]:text-m-ink';
+  'flex items-center gap-1 rounded-card px-3 py-2 text-sm text-m-ink/72 transition-colors duration-fast ease-out-strong hover:text-m-ink focus-visible:text-m-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet data-[open=true]:bg-m-ink/[0.039] data-[open=true]:text-m-ink data-[instant=true]:transition-none';
 
 export function DesktopMenus() {
   const [open, setOpen] = React.useState<MenuId | null>(null);
@@ -112,13 +112,14 @@ export function DesktopMenus() {
             aria-expanded={open === id}
             aria-controls={`nav-${id}-panel`}
             data-open={open === id}
+            data-instant={instant}
             onClick={(e) => (open === id ? close() : openMenu(id, e.detail === 0))}
             onKeyDown={onTriggerKeyDown(id)}
             className={triggerClass}
           >
             {label}
             <ChevronDown
-              className={cn('h-3.5 w-3.5 transition-transform duration-fast ease-out-strong', open === id && 'rotate-180')}
+              className={cn('h-3.5 w-3.5', !instant && 'transition-transform duration-fast ease-out-strong', open === id && 'rotate-180')}
               aria-hidden
             />
           </button>

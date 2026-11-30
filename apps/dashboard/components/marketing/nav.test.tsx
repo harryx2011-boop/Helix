@@ -203,6 +203,21 @@ describe('Nav, one trigger looks active at a time', () => {
     expect(fill.className).toContain('bg-m-bg');
     expect(fill.className).not.toMatch(/opacity-/);
   });
+
+  it('S27: nothing animates on a keyboard action: no chevron turn, no tint fade, no colour fade on list rows', () => {
+    render(<Nav />);
+    const chevron = () => trigger('Docs').querySelector('svg') as unknown as SVGElement;
+    fireEvent.pointerEnter(trigger('Docs'), mouse);
+    expect(chevron().getAttribute('class')).toContain('transition-transform');
+    fireEvent.pointerDown(document.body);
+    keyboardClick(trigger('Docs'));
+    expect(trigger('Docs').getAttribute('data-instant')).toBe('true');
+    expect(trigger('Docs').className).toContain('data-[instant=true]:transition-none');
+    expect(chevron().getAttribute('class')).not.toContain('transition');
+    for (const link of document.querySelectorAll<HTMLElement>('#nav-docs-panel a, #nav-apis-panel a[data-preview]')) {
+      expect(link.className, link.textContent ?? '').not.toMatch(/transition/);
+    }
+  });
 });
 
 describe('Nav, code blocks in the APIs panel', () => {

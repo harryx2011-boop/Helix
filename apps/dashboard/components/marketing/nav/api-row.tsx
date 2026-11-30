@@ -28,7 +28,7 @@ export function ApiRow({ preview, shown, spaced, rowRef, onFocusRow, onAim, onKe
         onPointerMove={(e) => e.pointerType === 'mouse' && onAim()}
         onKeyDown={onKeyDown}
         onClick={onNavigate}
-        className="flex h-9 items-center rounded-card px-3 text-sm font-medium text-m-ink/72 transition-colors duration-fast ease-out-strong data-[shown=true]:bg-violet-8 data-[shown=true]:text-m-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet"
+        className="flex h-9 items-center rounded-card px-3 text-sm font-medium text-m-ink/72 data-[shown=true]:bg-violet-8 data-[shown=true]:text-m-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet"
       >
         <span className="truncate">{preview.name}</span>
       </Link>

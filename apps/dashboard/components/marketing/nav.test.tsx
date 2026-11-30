@@ -216,6 +216,17 @@ describe('Nav, code blocks in the APIs panel', () => {
     const requestBlock = document.querySelector('#nav-apis-panel pre[aria-label$="request"]')?.parentElement as HTMLElement;
     expect(requestBlock.className).not.toMatch(/max-h-/);
   });
+
+  it('S26: the preview fills the panel and the response block scrolls inside itself, so the docs link stays in view', () => {
+    render(<Nav />);
+    const pane = document.querySelector('#nav-apis-panel h3')?.parentElement?.parentElement as HTMLElement;
+    expect(pane.className).toContain('h-full');
+    const responseBlock = document.querySelector('#nav-apis-panel pre[aria-label$="response"]')?.parentElement as HTMLElement;
+    expect(responseBlock.className).toContain('flex-1');
+    expect(responseBlock.className).toMatch(/min-h-/);
+    const docsLink = screen.getByRole('link', { name: 'Scrape docs' });
+    expect(docsLink.className).toContain('shrink-0');
+  });
 });
 
 describe('Nav, phone menu', () => {

@@ -4,7 +4,6 @@ import * as React from 'react';
 import { useAppSession } from '@/components/app/session-provider';
 import Link from 'next/link';
 import { Check, Copy, Eye, EyeOff, FileText, Plug } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -97,26 +96,6 @@ function ExploreRow({ endpoints }: { endpoints: EndpointSummary[] }) {
         </FrameRow>
       )}
     </>
-  );
-}
-
-function ActiveBrowsersRow() {
-  return (
-    <FrameRow flush>
-      <div className="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 whitespace-nowrap">
-            <span className="text-[15px] font-medium leading-tight text-foreground">Active Browsers</span>
-            <Badge variant="success">Live</Badge>
-          </div>
-          <span className="text-[13px] text-muted-foreground">Interact sessions currently open on this instance</span>
-        </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <span className="flex h-8 w-8 items-center justify-center rounded-pill border border-border font-mono text-sm text-foreground">0</span>
-          <span className="text-[13px] text-muted-foreground">of 4 active browsers</span>
-        </div>
-      </div>
-    </FrameRow>
   );
 }
 
@@ -286,18 +265,15 @@ export function OverviewClient({
   }, [connect]);
 
   const connectOpen = connect ?? urlConnect;
-  const interactLive = endpoints.some((e) => e.id === 'interact' && e.status === 'live');
-
   return (
     <PageFrame>
       <ExploreRow endpoints={endpoints} />
       <FrameRow className="h-10">
         <div />
       </FrameRow>
-      <FrameRow flush={!interactLive}>
+      <FrameRow flush>
         <div className="grid min-w-0 lg:grid-cols-[1.4fr_1fr] lg:divide-x lg:divide-border">
           <div className="relative flex min-w-0 flex-col divide-y divide-border overflow-hidden">
-            {interactLive && <ActiveBrowsersRow />}
             <AsciiFluid
               cols={44}
               rows={12}

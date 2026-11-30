@@ -74,16 +74,16 @@ export function Segmented<T extends string>({ items, value, onChange, className,
                   tabIndex={active ? 0 : -1}
                   onClick={() => onChange(item.id)}
                   className={cn(
-                    'relative flex items-center gap-1.5 whitespace-nowrap rounded-pill px-3.5 py-1.5 font-mono text-[13px] transition-colors duration-150 ease-out',
+                    'relative flex items-center gap-1.5 whitespace-nowrap min-h-10 rounded-pill px-3 py-1.5 text-[13px] transition-colors sm:min-h-0 sm:px-3.5 duration-150 ease-out',
                     'before:absolute before:left-0 before:top-1/2 before:h-3.5 before:w-px before:-translate-y-1/2 before:bg-m-border-loud',
                     'first:before:hidden data-[active=true]:before:hidden [[data-active=true]+&]:before:hidden',
                     active
                       ? 'bg-m-surface text-m-ink shadow-card-sm'
-                      : 'text-m-ink/56 hover:text-m-ink/80',
+                      : 'text-m-ink/72 hover:text-m-ink',
                   )}
                 >
                   {item.brand && <BrandMark id={item.brand} className={active ? '' : 'opacity-70'} />}
-                  {Icon && <Icon className={cn('h-3 w-3', active ? 'text-violet' : 'text-m-ink/40')} aria-hidden />}
+                  {Icon && <Icon className={cn('hidden h-3 w-3 sm:block', active ? 'text-violet' : 'text-m-ink/40')} aria-hidden />}
                   {item.label}
                 </button>
               );

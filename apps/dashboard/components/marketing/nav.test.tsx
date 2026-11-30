@@ -195,6 +195,14 @@ describe('Nav, one trigger looks active at a time', () => {
     fireEvent.pointerDown(document.body);
     expect(document.querySelector('[data-nav-scrim]')).toBeNull();
   });
+
+  it('S25: the scrim is fully opaque page colour, so no trace of the page shows past the panel', () => {
+    render(<Nav />);
+    fireEvent.pointerEnter(trigger('Docs'), mouse);
+    const fill = (document.querySelector('[data-nav-scrim]') as HTMLElement).firstElementChild as HTMLElement;
+    expect(fill.className).toContain('bg-m-bg');
+    expect(fill.className).not.toMatch(/opacity-/);
+  });
 });
 
 describe('Nav, code blocks in the APIs panel', () => {

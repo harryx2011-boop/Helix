@@ -98,7 +98,7 @@ export function DesktopMenus() {
           style={{ top: scrimTop }}
           className={cn('pointer-events-none fixed inset-x-0 bottom-0', !instant && 'motion-safe:animate-fade-in')}
         >
-          <div className="h-full bg-m-bg opacity-90" />
+          <div className="h-full bg-m-bg" />
         </div>
       )}
       {NAV_MENUS.map(({ id, label, Panel }) => (

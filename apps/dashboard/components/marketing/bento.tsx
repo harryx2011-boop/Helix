@@ -54,11 +54,8 @@ export function BentoCard({ icon, lead, body, span, href, linkLabel, children, c
 
 export function EvidenceChip({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-1.5">
-      <span className="ml-1 h-2 w-2 shrink-0 rounded-full bg-m-ink/12" aria-hidden />
-      <span className="h-2 w-2 shrink-0 rounded-full bg-m-ink/12" aria-hidden />
-      <span className="h-2 w-2 shrink-0 rounded-full bg-m-ink/12" aria-hidden />
-      <span className="ml-1 min-w-0 flex-1 truncate rounded-card bg-m-bg px-2 py-1 font-mono text-[12px] text-m-ink/56">
+    <div className="flex items-center">
+      <span className="min-w-0 flex-1 truncate rounded-card bg-m-bg px-2 py-1 font-mono text-[12px] text-m-ink/56">
         {children}
       </span>
     </div>

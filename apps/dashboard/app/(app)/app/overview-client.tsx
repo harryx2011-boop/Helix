@@ -15,6 +15,7 @@ import { cliInitCommand } from '@/lib/connect';
 import { CopyGlyph } from '@/components/shared/copy-glyph';
 import { useCopy } from '@/lib/use-copy';
 import { endpointById, PRODUCTS } from '@/lib/catalog';
+import { AsciiFluid } from '@/components/shared/ascii-fluid';
 import { AsciiNoise, AsciiOrbit } from '@/components/shared/ascii-fields';
 
 interface EndpointSummary {
@@ -271,9 +272,20 @@ export function OverviewClient({
         <div />
       </FrameRow>
       <FrameRow flush>
-        <div className="flex min-w-0 flex-col divide-y divide-border">
-          <ApiKeyRow welcome={welcome} />
-          <AgentIntegrations initialOpen={connectOpen} />
+        <div className="grid min-w-0 lg:grid-cols-[1.4fr_1fr] lg:divide-x lg:divide-border">
+          <div className="relative flex min-w-0 flex-col divide-y divide-border overflow-hidden">
+            <AsciiFluid
+              cols={44}
+              rows={12}
+              seed={9}
+              tone="app"
+              className="absolute bottom-0 right-0 hidden !border-0 lg:block [mask-image:linear-gradient(to_left,black_60%,transparent)]"
+            />
+          </div>
+          <div className="flex min-w-0 flex-col divide-y divide-border">
+            <ApiKeyRow welcome={welcome} />
+            <AgentIntegrations initialOpen={connectOpen} />
+          </div>
         </div>
       </FrameRow>
     </PageFrame>

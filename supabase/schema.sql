@@ -37,7 +37,7 @@ CREATE TABLE api_keys (
   id           uuid PRIMARY KEY DEFAULT uuid_generate_v4(),
   name         text        NOT NULL,
   key_hash     text        NOT NULL UNIQUE,   -- sha256; the key itself is shown once, at creation
-  key_prefix   text        NOT NULL,          -- first 8 chars, for display: hx_a1b2c3d4…
+  key_prefix   text        NOT NULL,          -- first 10 chars, for display: helix-a1b2…
   rate_limit   integer     NOT NULL DEFAULT 1000,
   created_at   timestamptz NOT NULL DEFAULT now(),
   last_used_at timestamptz,

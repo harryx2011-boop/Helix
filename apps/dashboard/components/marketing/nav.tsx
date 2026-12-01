@@ -12,7 +12,10 @@ export interface NavProps {
   stars?: string | null;
 }
 
-export function Nav({ stars = null }: NavProps) {
+const countOrNull = (stars: string | null): string | null => (stars && stars !== '0' ? stars : null);
+
+export function Nav({ stars: rawStars = null }: NavProps) {
+  const stars = countOrNull(rawStars);
   return (
     <header className="sticky top-0 z-40 border-b border-m-border-faint bg-m-bg">
       <div className="relative mx-auto flex h-16 max-w-container items-center px-4">

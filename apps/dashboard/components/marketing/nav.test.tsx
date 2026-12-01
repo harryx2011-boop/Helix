@@ -167,6 +167,23 @@ describe('Nav, desktop menus', () => {
     expect(github.length).toBeGreaterThan(0);
     expect(screen.getAllByRole('link', { name: /Open app|Get the source/ }).length).toBeGreaterThan(0);
   });
+
+  it('S28: a star count of 0 is not drawn, in the header or the phone sheet, and a count of 1 is', () => {
+    const githubLinks = () => [...document.querySelectorAll<HTMLAnchorElement>('a[href*="github.com"]')];
+    const { unmount } = render(<Nav stars="0" />);
+    expect(githubLinks()).toHaveLength(2);
+    for (const link of githubLinks()) {
+      expect(link.textContent).not.toContain('0');
+      expect(link.getAttribute('aria-label')).toBe('Helix on GitHub');
+    }
+    unmount();
+
+    render(<Nav stars="1" />);
+    for (const link of githubLinks()) {
+      expect(link.textContent).toContain('1');
+      expect(link.getAttribute('aria-label')).toContain('1 stars');
+    }
+  });
 });
 
 describe('Nav, one trigger looks active at a time', () => {

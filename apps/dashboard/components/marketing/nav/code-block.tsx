@@ -19,7 +19,7 @@ export function CodeBlock({ label, text, status, lead, className }: CodeBlockPro
       )}
     >
       {status && (
-        <div className="shrink-0 border-b border-m-border-faint px-3.5 py-1.5 font-mono text-xs tabular-nums text-m-ink">
+        <div className="shrink-0 border-b border-m-border-faint px-4 py-1.5 font-mono text-xs tabular-nums text-m-ink">
           {status}
         </div>
       )}
@@ -27,7 +27,7 @@ export function CodeBlock({ label, text, status, lead, className }: CodeBlockPro
         tabIndex={0}
         role="region"
         aria-label={label}
-        className="min-h-0 flex-1 overflow-auto py-3 pl-3.5 pr-6 font-mono text-xs leading-relaxed text-m-ink [mask-image:linear-gradient(to_right,black_calc(100%_-_1.5rem),transparent)] focus-visible:outline-none"
+        className="min-h-0 flex-1 overflow-auto py-3 pl-4 pr-6 font-mono text-xs leading-relaxed text-m-ink [mask-image:linear-gradient(to_right,black_calc(100%_-_1.5rem),transparent)] focus-visible:outline-none"
       >
         <code>
           {hasLead ? <span className="text-violet-deep">{lead}</span> : null}

@@ -272,6 +272,17 @@ describe('Nav, code blocks in the APIs panel', () => {
   });
 });
 
+describe('Nav, code block padding', () => {
+  it('S31: code and its status line pad 16 px from the edge, the pane pad step, not 14 px', () => {
+    render(<Nav />);
+    const pre = document.querySelector<HTMLElement>('#nav-apis-panel pre[aria-label$="request"]') as HTMLElement;
+    const status = document.querySelector<HTMLElement>('#nav-apis-panel pre[aria-label$="response"]')?.previousElementSibling as HTMLElement;
+    expect(pre.classList.contains('pl-4')).toBe(true);
+    expect(status.classList.contains('px-4')).toBe(true);
+    for (const el of [pre, status]) expect(el.className).not.toContain('3.5');
+  });
+});
+
 describe('Nav, phone menu', () => {
   const dialog = () => document.getElementById('nav-phone') as HTMLDialogElement;
 

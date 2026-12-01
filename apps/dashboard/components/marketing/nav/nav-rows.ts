@@ -1,4 +1,4 @@
-// Link rows for the Docs and Tools menus, shared by the desktop panels and the phone menu.
+// The Docs rows, the Status link and the app button, shared by the desktop header and the phone menu.
 export interface NavRow {
   label: string;
   href: string;
@@ -16,10 +16,7 @@ export const DOCS_ROWS: readonly NavRow[] = [
   { label: 'llms.txt', href: '/llms.txt' },
 ];
 
-export const TOOL_ROWS: readonly NavRow[] = [
-  { label: 'Get the source', href: '/download' },
-  { label: 'Status', href: '/status' },
-];
+export const STATUS_LINK: NavRow = { label: 'Status', href: '/status' };
 
 export interface AppCta {
   href: string;

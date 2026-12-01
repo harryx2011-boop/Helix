@@ -3,9 +3,8 @@ import type * as React from 'react';
 import { ApisPanel } from './apis-panel';
 import { DocsPanel } from './docs-panel';
 import type { PanelProps } from './panel-shell';
-import { ToolsPanel } from './tools-panel';
 
-export type MenuId = 'apis' | 'docs' | 'tools';
+export type MenuId = 'apis' | 'docs';
 
 export interface NavMenu {
   id: MenuId;
@@ -17,5 +16,4 @@ export interface NavMenu {
 export const NAV_MENUS: readonly NavMenu[] = [
   { id: 'apis', label: 'APIs', anchor: 'edge', Panel: ApisPanel },
   { id: 'docs', label: 'Docs', anchor: 'trigger', Panel: DocsPanel },
-  { id: 'tools', label: 'Tools', anchor: 'trigger', Panel: ToolsPanel },
 ];

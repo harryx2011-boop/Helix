@@ -1,14 +1,19 @@
-// The desktop menu bar: three disclosure triggers, each opening its registered panel.
+// The desktop menu bar: disclosure triggers, each opening its registered panel, then the Status link.
 'use client';
 import * as React from 'react';
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import { ChevronDown } from '@/components/icons/lucide';
 import { cn } from '@/lib/utils';
 import { NAV_MENUS, type MenuId } from './menus';
+import { STATUS_LINK } from './nav-rows';
 import { placePanel } from './panel-geometry';
 import { PanelShell, type PanelGeometry } from './panel-shell';
 
 const ORIGIN: PanelGeometry = { left: 0, originX: 0 };
+
+const linkClass =
+  'flex items-center rounded-card px-3 py-2 text-sm text-m-ink/72 transition-colors duration-fast ease-out-strong hover:text-m-ink focus-visible:text-m-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet focus-visible:transition-none';
 
 const triggerClass =
   'flex items-center gap-1 rounded-card px-3 py-2 text-sm text-m-ink/72 transition-colors duration-fast ease-out-strong hover:text-m-ink focus-visible:text-m-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet data-[open=true]:bg-m-ink/[0.039] data-[open=true]:text-m-ink data-[instant=true]:transition-none';
@@ -134,6 +139,14 @@ export function DesktopMenus() {
           </PanelShell>
         </div>
       ))}
+      <Link
+        href={STATUS_LINK.href}
+        onFocus={close}
+        onPointerEnter={(e) => e.pointerType === 'mouse' && close()}
+        className={cn(linkClass, 'self-center')}
+      >
+        {STATUS_LINK.label}
+      </Link>
     </nav>
   );
 }

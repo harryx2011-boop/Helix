@@ -1,4 +1,4 @@
-// A plain list of links for the Docs and Tools menus.
+// A plain list of links for the Docs menu.
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import type { NavRow } from './nav-rows';

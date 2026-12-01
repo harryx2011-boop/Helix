@@ -2,7 +2,7 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { Nav } from './nav';
 import { NAV_MENUS } from './nav/menus';
-import { DOCS_ROWS } from './nav/nav-rows';
+import { DOCS_ROWS, STATUS_LINK } from './nav/nav-rows';
 import { PREVIEW_IDS, WIRE_PREVIEWS, previewById, requestText } from './nav/wire-previews';
 
 vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
@@ -36,9 +36,9 @@ const keyboardClick = (el: HTMLElement) => fireEvent.click(el, { detail: 0 });
 const mouse = { pointerType: 'mouse' } as const;
 
 describe('Nav, desktop menus', () => {
-  it('S1: the menus are a registry of three disclosure buttons, not role=menu', () => {
+  it('S1: the menus are a registry of two disclosure buttons, not role=menu', () => {
     render(<Nav stars="1.2k" />);
-    expect(NAV_MENUS.map((m) => m.id)).toEqual(['apis', 'docs', 'tools']);
+    expect(NAV_MENUS.map((m) => m.id)).toEqual(['apis', 'docs']);
     for (const { id, label } of NAV_MENUS) {
       const button = trigger(label);
       expect(button.getAttribute('aria-expanded')).toBe('false');
@@ -150,15 +150,26 @@ describe('Nav, desktop menus', () => {
     expect(docs.getAttribute('href')).toBe('/docs/scrape');
   });
 
-  it('S11: Docs and Tools open in the same shell and list their links', () => {
+  it('S11: Docs opens in the same shell and lists its links', () => {
     render(<Nav />);
     keyboardClick(trigger('Docs'));
     expect(panel('docs').getAttribute('data-open')).toBe('true');
     expect(panel('docs').querySelectorAll('a')).toHaveLength(DOCS_ROWS.length);
-    keyboardClick(trigger('Tools'));
+  });
+
+  it('S29: Tools is gone: no menu, no source row, and Status is a plain link in the header', () => {
+    render(<Nav />);
+    expect(screen.queryByRole('button', { name: 'Tools' })).toBeNull();
+    expect(document.getElementById('nav-tools-panel')).toBeNull();
+    const primary = screen.getByRole('navigation', { name: 'Primary' });
+    expect(primary.querySelector('a[href="/download"]')).toBeNull();
+    const status = screen.getByRole('link', { name: STATUS_LINK.label });
+    expect(status.getAttribute('href')).toBe('/status');
+    expect(primary.contains(status)).toBe(true);
+    expect(status.getAttribute('aria-expanded')).toBeNull();
+    keyboardClick(trigger('Docs'));
+    fireEvent.focus(status);
     expect(panel('docs').getAttribute('data-open')).toBe('false');
-    expect(panel('tools').getAttribute('data-open')).toBe('true');
-    expect(panel('tools').querySelector('a[href="/status"]')).not.toBeNull();
   });
 
   it('S12: GitHub keeps its star count and the app button stays', () => {
@@ -189,9 +200,9 @@ describe('Nav, desktop menus', () => {
 describe('Nav, one trigger looks active at a time', () => {
   it('S22: hovering a trigger drops the keyboard focus ring left on another trigger', () => {
     render(<Nav />);
-    trigger('Tools').focus();
+    trigger('Docs').focus();
     fireEvent.pointerEnter(trigger('APIs'), mouse);
-    expect(document.activeElement).not.toBe(trigger('Tools'));
+    expect(document.activeElement).not.toBe(trigger('Docs'));
     expect(trigger('APIs').getAttribute('aria-expanded')).toBe('true');
   });
 
@@ -275,7 +286,7 @@ describe('Nav, phone menu', () => {
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Close menu', hidden: true }));
   });
 
-  it('S14: it lists every endpoint with its sentence, the docs, and docks the app button', () => {
+  it('S14: it lists every endpoint, the docs and Status, and docks the app button', () => {
     render(<Nav stars="1.2k" />);
     fireEvent.click(trigger('Open menu'));
     const sheet = dialog();
@@ -283,6 +294,9 @@ describe('Nav, phone menu', () => {
       expect(sheet.querySelector(`a[href="${p.route}"]`)?.textContent).toContain(p.sentence);
     }
     for (const row of DOCS_ROWS) expect(sheet.querySelector(`a[href="${row.href}"]`)).not.toBeNull();
+    expect(sheet.querySelector(`a[href="${STATUS_LINK.href}"]`)).not.toBeNull();
+    expect([...sheet.querySelectorAll('h2')].map((h) => h.textContent)).toEqual(['APIs', 'Docs']);
+    expect(sheet.querySelector('a[href="/download"]')).toBeNull();
     const dock = sheet.lastElementChild as HTMLElement;
     expect(dock.querySelector('a[href^="/app"], a[href="/download"]')).not.toBeNull();
     expect(dock.className).toContain('env(safe-area-inset-bottom');

@@ -8,7 +8,7 @@ import { Logo } from '@/components/shell/logo';
 import { PillButton } from '@/components/shared/pill-button';
 import { GITHUB_URL } from '@/lib/github-stars';
 import { GithubMark } from '../github-mark';
-import { DOCS_ROWS, TOOL_ROWS, type AppCta } from './nav-rows';
+import { DOCS_ROWS, STATUS_LINK, type AppCta } from './nav-rows';
 import { PhoneRow } from './phone-row';
 import { PREVIEW_GROUPS } from './wire-previews';
 
@@ -129,11 +129,8 @@ export function PhoneMenu({ stars, cta }: PhoneMenuProps) {
               <PhoneRow key={row.href} href={row.href} label={row.label} onNavigate={dismiss} />
             ))}
           </ul>
-          <h2 className={headingClass}>Tools</h2>
-          <ul>
-            {TOOL_ROWS.filter((row) => row.href !== cta.href).map((row) => (
-              <PhoneRow key={row.href} href={row.href} label={row.label} onNavigate={dismiss} />
-            ))}
+          <ul className="mt-2 border-t border-m-border-faint pt-2">
+            <PhoneRow href={STATUS_LINK.href} label={STATUS_LINK.label} onNavigate={dismiss} />
           </ul>
         </div>
         <div className="flex shrink-0 items-center gap-3 border-t border-m-border-faint bg-m-bg px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">

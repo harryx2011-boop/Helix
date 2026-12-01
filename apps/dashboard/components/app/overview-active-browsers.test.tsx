@@ -22,4 +22,16 @@ describe('App overview', () => {
     expect(screen.queryAllByText(/of 4/)).toHaveLength(0);
     expect(screen.queryAllByText('Live')).toHaveLength(0);
   });
+
+  it('S2: the API key and agent cells fill the row, with no empty cell left where Active Browsers was', () => {
+    render(<OverviewClient endpoints={endpoints} welcome={false} />);
+    let row = screen.getByRole('heading', { name: 'API Key' });
+    while (row.parentElement && !row.parentElement.className.includes('max-w-[1180px]')) row = row.parentElement;
+    expect(row.querySelector('[class*="grid-cols"]')).toBeNull();
+    expect(row.querySelector('[class*="divide-x"]')).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Agent Integrations' })).toBeTruthy();
+    const cells = [...(row.firstElementChild as HTMLElement).children];
+    expect(cells.length).toBeGreaterThan(1);
+    for (const cell of cells) expect(cell.textContent, cell.className).not.toBe('');
+  });
 });

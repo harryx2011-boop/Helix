@@ -286,12 +286,12 @@ describe('Nav, phone menu', () => {
     expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Close menu', hidden: true }));
   });
 
-  it('S14: it lists every endpoint, the docs and Status, and docks the app button', () => {
+  it('S14: it lists every endpoint by name, the docs and Status, and docks the app button', () => {
     render(<Nav stars="1.2k" />);
     fireEvent.click(trigger('Open menu'));
     const sheet = dialog();
     for (const p of WIRE_PREVIEWS) {
-      expect(sheet.querySelector(`a[href="${p.route}"]`)?.textContent).toContain(p.sentence);
+      expect(sheet.querySelector(`a[href="${p.route}"]`)?.textContent).toBe(p.name);
     }
     for (const row of DOCS_ROWS) expect(sheet.querySelector(`a[href="${row.href}"]`)).not.toBeNull();
     expect(sheet.querySelector(`a[href="${STATUS_LINK.href}"]`)).not.toBeNull();
@@ -301,6 +301,24 @@ describe('Nav, phone menu', () => {
     expect(dock.querySelector('a[href^="/app"], a[href="/download"]')).not.toBeNull();
     expect(dock.className).toContain('env(safe-area-inset-bottom');
     expect(sheet.querySelector('[role="tab"], [role="tablist"]')).toBeNull();
+  });
+
+  it('S30: group headings are 16 px semibold ink and rows are lighter, so the two levels differ by weight and colour, and no row carries a sentence', () => {
+    render(<Nav />);
+    fireEvent.click(trigger('Open menu'));
+    const heading = dialog().querySelector('h2') as HTMLElement;
+    const rowLabel = dialog().querySelector('ul a span') as HTMLElement;
+    const classes = (el: HTMLElement) => el.className.split(/\s+/);
+    expect(classes(heading)).toEqual(expect.arrayContaining(['text-base', 'font-semibold', 'text-m-ink']));
+    expect(classes(heading)).not.toContain('text-sm');
+    expect(classes(rowLabel)).toContain('text-base');
+    expect(classes(rowLabel)).toContain('text-m-ink/72');
+    expect(classes(rowLabel)).not.toContain('font-semibold');
+    expect(classes(rowLabel)).not.toContain('font-medium');
+    expect(classes(rowLabel)).not.toContain('font-bold');
+    for (const link of dialog().querySelectorAll<HTMLElement>('ul a')) {
+      expect(link.querySelectorAll('span'), link.textContent ?? '').toHaveLength(1);
+    }
   });
 
   it('S15: the close button closes the sheet, returns focus to the menu button and unlocks scroll', async () => {

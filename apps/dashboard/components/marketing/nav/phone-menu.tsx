@@ -20,7 +20,7 @@ export interface PhoneMenuProps {
 const DESKTOP_QUERY = '(min-width: 1024px)';
 const FOCUSABLE = 'a[href], button:not([disabled])';
 
-const headingClass = 'px-2 pb-1 pt-5 text-sm font-semibold text-m-ink';
+const headingClass = 'px-2 pb-1 pt-5 text-base font-semibold text-m-ink';
 
 export function PhoneMenu({ stars, cta }: PhoneMenuProps) {
   const [open, setOpen] = React.useState(false);
@@ -119,7 +119,7 @@ export function PhoneMenu({ stars, cta }: PhoneMenuProps) {
           {PREVIEW_GROUPS.map((group) => (
             <ul key={group[0]?.id} className="mb-2">
               {group.map((p) => (
-                <PhoneRow key={p.id} href={p.route} label={p.name} detail={p.sentence} onNavigate={dismiss} />
+                <PhoneRow key={p.id} href={p.route} label={p.name} onNavigate={dismiss} />
               ))}
             </ul>
           ))}
